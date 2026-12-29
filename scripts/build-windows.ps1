@@ -1,0 +1,24 @@
+param([string]$SourceDir = (Split-Path -Parent $PSScriptRoot), [switch]$SkipPrepare)
+$ErrorActionPreference = "Stop"
+Set-StrictMode -Version Latest
+$SourceDir = (Resolve-Path -LiteralPath $SourceDir).Path
+$logs = Join-Path $SourceDir "build-logs\windows"
+$null = New-Item -ItemType Directory -Force -Path $logs
+Start-Transcript -Path (Join-Path $logs "build.log") -Force
+try {
+    if (!$SkipPrepare) { & (Join-Path $PSScriptRoot "prepare-windows-resources.ps1") -SourceDir $SourceDir }
+    Push-Location -LiteralPath $SourceDir
+    try {
+        & rustup target add x86_64-pc-windows-msvc
+        if ($LASTEXITCODE) { throw "rustup target install failed" }
+        & cargo test --manifest-path (Join-Path $SourceDir "src-tauri\Cargo.toml") --target x86_64-pc-windows-msvc --locked
+        if ($LASTEXITCODE) { throw "cargo tests failed" }
+        # Pin CLI; resources and WebView2 offline installer are embedded by Tauri.
+        & npx --yes --package "@tauri-apps/cli@2.13.1" tauri build --target x86_64-pc-windows-msvc --config (Join-Path $SourceDir "src-tauri\tauri.windows.conf.json") --ci
+        if ($LASTEXITCODE) { throw "Tauri Windows NSIS build failed" }
+        $output = Join-Path $SourceDir "src-tauri\target\x86_64-pc-windows-msvc\release\bundle\nsis"
+        Get-ChildItem -LiteralPath $output -Filter "*setup.exe" | ForEach-Object {
+            Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName
+        } | Format-List | Out-File -LiteralPath (Join-Path $logs "artifacts.txt")
+    } finally { Pop-Location }
+} finally { Stop-Transcript }

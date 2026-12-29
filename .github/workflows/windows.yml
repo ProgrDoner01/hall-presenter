@@ -1,0 +1,56 @@
+name: Windows setup and real Windows converter tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare licensed offline Windows converter resources
+        shell: pwsh
+        run: ./scripts/prepare-windows-resources.ps1
+      - name: Check formatting, types and unit/media tests on Windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:PATH = "$PWD/src-tauri/resources/windows;$PWD/src-tauri/resources/windows/bin;$PWD/src-tauri/resources/windows/LibreOffice/program;$env:PATH"
+          $env:HALL_FIXTURES = "$PWD/tests/fixtures"
+          Push-Location src-tauri
+          cargo fmt --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo clippy --locked --all-targets -- -D warnings
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cargo test --locked -- --nocapture
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Pop-Location
+          node --check ui/app.js
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Build offline per-user USB setup
+        shell: pwsh
+        run: ./scripts/build-windows.ps1 -SkipPrepare
+      - name: Check installed-runtime media path and broken files
+        shell: pwsh
+        run: ./tests/windows-smoke.ps1 -Executable ./src-tauri/target/x86_64-pc-windows-msvc/release/hall-presenter.exe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Hall-Presenter-Windows-x64
+          path: |
+            src-tauri/target/**/release/bundle/nsis/*-setup.exe
+            test-output/
+          if-no-files-found: warn

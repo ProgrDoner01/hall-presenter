@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "description": "Small original synthetic offline fixtures, not an application acceptance test.",
+  "format_extensions": [
+    "jpg",
+    "png",
+    "webp",
+    "gif",
+    "pdf",
+    "pptx",
+    "ppt",
+    "mp4",
+    "webm",
+    "mp3",
+    "wav"
+  ],
+  "valid_file_count": 12,
+  "broken_file_count": 11,
+  "tools": {
+    "libreoffice": "LibreOffice 7.4.7.2 40(Build:2)",
+    "ffmpeg": "ffmpeg version 5.1.9-0+deb12u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "python": "Python 3.14.11"
+  },
+  "fixtures": [
+    {
+      "path": "valid/break.webp",
+      "extension": "webp",
+      "valid": true,
+      "bytes": 15596,
+      "sha256": "d68638b7cf59380fec3712fab0330d7e05cf226d4317b6b6ba03334215f9c39e",
+      "metadata": {
+        "width": 1280,
+        "height": 720,
+        "frames": 1,
+        "mode": "RGB"
+      },
+      "validation": [
+        "Pillow decoded every frame"
+      ],
+      "expected_application_behavior": "Import without changing the original; preview before Show."
+    },
+    {
+      "path": "valid/forum-handout.pdf",
+      "extension": "pdf",
+      "valid": true,
+      "bytes": 5706,
+      "sha256": "5b42195bdd8b4aefcf0d5100ad3481aa64a58b56cdfcf008c738f72074754ccb",
+      "metadata": {
+        "pages": 6
+      },
+      "validation": [
+        "pypdf page count",
+        "pdfinfo",
+        "Poppler rendered first and last pages"
+      ],
+      "expected_application_behavior": "Import without changing the original; preview before Show."
+    },
+    {
+      "path": "valid/forum-slides.ppt",
+      "extension": "ppt",
+      "valid": true,
+      "bytes": 475648,
+      "sha256": "d12a8dc5ee4e8fd0456613d15161b76b972e7265178f6f3b18b2e05e0ae7add2",
+      "metadata": {
+        "slides": 4
+      },
+      "validation": [
+        "LibreOffice exported PDF with 4 pages",
+        "Poppler rendered converted slide 3"
+      ],
+      "expected_application_behavior": "Import without changing the original; preview before Show."
+    },
+    {
+      "path": "valid/forum-slides.pptx",
+      "extension": "pptx",
+      "valid": true,
+      "bytes": 32578,
+      "sha256": "5d092c0a56781b819398726cc006d790db6576d0fa5b0a4b26983a930c76b890",
+      "metadata": {
+        "slides": 4
+      },
+      "validation": [
+        "LibreOffice exported PDF with 4 pages",
+        "Poppler rendered converted slide 3"
+      ],
+      "expected_application_behavior": "Import without changing the original; preview before Show."
+    },
+    {
+      "path": "valid/navigation-200-pages.pdf",
+      "extension": "pdf",
+      "valid": true,
+      "bytes": 155083,
+      "sha256": "1aee197e0be2a223462530ee098eab34c092adb83407f9512b6f7b05eef9c475",
+      "metadata": {
+        "pages": 200
+      },
+      "validation": [
+        "pypdf page count",
+        "pdfinfo",
+        "Poppler rendered first and last pages"
+      ],
+      "expected_application_behavior": "Import without changing the original; preview before Show."
+    },
+    {
+      "path": "valid/quiet-tone.mp3",
+      "extension": "mp3",
+      "valid": true,
+      "bytes": 48946,
+      "sha256": "ef2893724648a1996199957eff2ff1ff9d7eb796fe29c725a014d800fd78d6b3",
+      "metadata": {
+        "duration_seconds": 4.04898,
+        "streams": [
+          {
+            "codec_type": "audio",
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ]
+      },
+      "validation": [
+        "ffprobe stream metadata",
+        "ffmpeg full-stream decode"
+      ],
+      "expected_application_behavior": "Import without changing the original; preview before Show."
+    },
+    {
+      "path": "valid/quiet-tone.wav",
+      "extension": "wav",
+      "valid": true,
+      "bytes": 705678,
+      "sha256": "d5f977195f09e07ff4fc3318df217680b7c34ba262d031435c2b69cbb799bbf1",
+      "metadata": {
+        "duration_seconds": 4.0,
+        "streams": [
+          {
+            "codec_type": "audio",
+            "codec_name": "pcm_s16le",
+            "sample_rate": "44100",
+            "channels": 2
+          }
+        ]
+      },
+      "validation": [
+        "ffprobe stream metadata",
+        "ffmpeg full-stream decode"
+      ],
+      "expected_application_behavior": "Import without changing the original; preview before Show."
+    },
+    {
+      "path": "valid/seating-animation.gif",
+      "extension": "gif",
+      "valid": true,
+      "bytes": 82652,
+      "sha256": "56712123e6399c598e4c9da1b1782a0c6d853924e83e1256bd70de2dd0092483",
+      "metadata": {
+        "width": 640,
+        "height": 360,
+        "frames": 5,
+        "mode": "P"
+      },
+      "validation": [
+        "Pillow decoded every frame"
+      ],
+      "expected_application_behavior": "Import without changing the original; preview before Show."
+    },
+    {
+      "path": "valid/transparency.png",
+      "extension": "png",
+      "valid": true,
+      "bytes": 30129,
+      "sha256": "046bd7de06c589e8da24566931a612c687de548f01a08cbd96c55fe83e65d09e",
+      "metadata": {
+        "width": 1280,
+        "height": 720,
+        "frames": 1,
+        "mode": "RGBA"
+      },
+      "validation": [
+        "Pillow decoded every frame"
+      ],
+      "expected_application_behavior": "Import without changing the original; preview before Show."
+    },
+    {
+      "path": "valid/welcome-motion.mp4",
+      "extension": "mp4",
+      "valid": true,
+      "bytes": 59028,
+      "sha256": "892ecacec53856415b09563a1a4be3a105db0b70f2b8a1f0e1635acb4b182cff",
+      "metadata": {
+        "duration_seconds": 6.0,
+        "streams": [
+          {
+            "codec_type": "video",
+            "codec_name": "h264",
+            "width": 640,
+            "height": 360
+          },
+          {
+            "codec_type": "audio",
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "channels": 1
+          }
+        ]
+      },
+      "validation": [
+        "ffprobe stream metadata",
+        "ffmpeg full-stream decode"
+      ],
+      "expected_application_behavior": "Import without changing the original; preview before Show."
+    },
+    {
+      "path": "valid/welcome-motion.webm",
+      "extension": "webm",
+      "valid": true,
+      "bytes": 136396,
+      "sha256": "b480da2c065a1a88786e6e20739da269f2f0bfd8825b295fa0cf5df55f7ac8ce",
+      "metadata": {
+        "duration_seconds": 6.024,
+        "streams": [
+          {
+            "codec_type": "video",
+            "codec_name": "vp9",
+            "width": 640,
+            "height": 360
+          },
+          {
+            "codec_type": "audio",
+            "codec_name": "opus",
+            "sample_rate": "48000",
+            "channels": 1
+          }
+        ]
+      },
+      "validation": [
+        "ffprobe stream metadata",
+        "ffmpeg full-stream decode"
+      ],
+      "expected_application_behavior": "Import without changing the original; preview before Show."
+    },
+    {
+      "path": "valid/welcome.jpg",
+      "extension": "jpg",
+      "valid": true,
+      "bytes": 52206,
+      "sha256": "25e7963a75ebb7b6d3615d2a26d4e8cbc1f431e287c3d2c1cc3d85ded37ccf6c",
+      "metadata": {
+        "width": 1280,
+        "height": 720,
+        "frames": 1,
+        "mode": "RGB"
+      },
+      "validation": [
+        "Pillow decoded every frame"
+      ],
+      "expected_application_behavior": "Import without changing the original; preview before Show."
+    },
+    {
+      "path": "broken/invalid-container.gif",
+      "extension": "gif",
+      "valid": false,
+      "bytes": 59,
+      "sha256": "2bbc7054c145a74aec180a0a1ef6a27d0cce02ecee638c18dfce9c1cbc622171",
+      "validation": [
+        "Rejected by format decoder/container signature check"
+      ],
+      "expected_application_behavior": "Reject or warn on operator screen only; keep current hall content unchanged."
+    },
+    {
+      "path": "broken/invalid-container.jpg",
+      "extension": "jpg",
+      "valid": false,
+      "bytes": 59,
+      "sha256": "4ae5df749f590d7194f97add63e4956a50143d8ccf732e03b2b79c02f92e394c",
+      "validation": [
+        "Rejected by format decoder/container signature check"
+      ],
+      "expected_application_behavior": "Reject or warn on operator screen only; keep current hall content unchanged."
+    },
+    {
+      "path": "broken/invalid-container.mp3",
+      "extension": "mp3",
+      "valid": false,
+      "bytes": 59,
+      "sha256": "262e87a24778167baeaa51694a4acd3cf0d0fa6f5ccf067713c61a5f21402d7b",
+      "validation": [
+        "Rejected by format decoder/container signature check"
+      ],
+      "expected_application_behavior": "Reject or warn on operator screen only; keep current hall content unchanged."
+    },
+    {
+      "path": "broken/invalid-container.mp4",
+      "extension": "mp4",
+      "valid": false,
+      "bytes": 59,
+      "sha256": "19adc1e4dc63820b7785cd3e0e5bfaaedbefcbbc83bf63000486830222333a76",
+      "validation": [
+        "Rejected by format decoder/container signature check"
+      ],
+      "expected_application_behavior": "Reject or warn on operator screen only; keep current hall content unchanged."
+    },
+    {
+      "path": "broken/invalid-container.pdf",
+      "extension": "pdf",
+      "valid": false,
+      "bytes": 59,
+      "sha256": "04a9e6acd87ab427a596109737303d5fcf26f968f73a391341a31d54028c4cf9",
+      "validation": [
+        "Rejected by format decoder/container signature check"
+      ],
+      "expected_application_behavior": "Reject or warn on operator screen only; keep current hall content unchanged."
+    },
+    {
+      "path": "broken/invalid-container.png",
+      "extension": "png",
+      "valid": false,
+      "bytes": 59,
+      "sha256": "07841b402c96eb53f66352a9ea9f97f827f647f9660c94dcb476d252d4d472d2",
+      "validation": [
+        "Rejected by format decoder/container signature check"
+      ],
+      "expected_application_behavior": "Reject or warn on operator screen only; keep current hall content unchanged."
+    },
+    {
+      "path": "broken/invalid-container.ppt",
+      "extension": "ppt",
+      "valid": false,
+      "bytes": 59,
+      "sha256": "00c08e59328c296d9982c9c79a8f7e7deb29642af506af76275bbfebf0ec3c5f",
+      "validation": [
+        "Rejected by format decoder/container signature check"
+      ],
+      "expected_application_behavior": "Reject or warn on operator screen only; keep current hall content unchanged."
+    },
+    {
+      "path": "broken/invalid-container.pptx",
+      "extension": "pptx",
+      "valid": false,
+      "bytes": 60,
+      "sha256": "45106bd67420ec67e24191e9c37ed64afa309ed6f4004d28e8595e23ff7734d9",
+      "validation": [
+        "Rejected by format decoder/container signature check"
+      ],
+      "expected_application_behavior": "Reject or warn on operator screen only; keep current hall content unchanged."
+    },
+    {
+      "path": "broken/invalid-container.wav",
+      "extension": "wav",
+      "valid": false,
+      "bytes": 59,
+      "sha256": "71d7d9a0b819392f4a5c946a0414260dec8094dfc2e8a2f1567c54c38c04e600",
+      "validation": [
+        "Rejected by format decoder/container signature check"
+      ],
+      "expected_application_behavior": "Reject or warn on operator screen only; keep current hall content unchanged."
+    },
+    {
+      "path": "broken/invalid-container.webm",
+      "extension": "webm",
+      "valid": false,
+      "bytes": 60,
+      "sha256": "ff02376071ea21dc8e5c69c5097b99d1c54ef1257285336a47fbe2f9d2f61a1c",
+      "validation": [
+        "Rejected by format decoder/container signature check"
+      ],
+      "expected_application_behavior": "Reject or warn on operator screen only; keep current hall content unchanged."
+    },
+    {
+      "path": "broken/invalid-container.webp",
+      "extension": "webp",
+      "valid": false,
+      "bytes": 60,
+      "sha256": "ad026bf87651163775a4b0cf8a05d4d9eaca9b87be30442b4b63ed0d6e5b35d0",
+      "validation": [
+        "Rejected by format decoder/container signature check"
+      ],
+      "expected_application_behavior": "Reject or warn on operator screen only; keep current hall content unchanged."
+    }
+  ],
+  "limits": [
+    "No Hall Presenter application was run by this generator.",
+    "ffmpeg decode does not establish WebKit/GStreamer codec availability.",
+    "LibreOffice page count does not establish exact PowerPoint rendering.",
+    "No 4-hour soak, unplug/reconnect, latency, performance or release-completeness result is implied."
+  ]
+}

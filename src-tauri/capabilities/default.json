@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "desktop",
+  "description": "Local offline presenter windows",
+  "windows": [
+    "main",
+    "hall",
+    "identify-*"
+  ],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "core:window:allow-destroy"
+  ]
+}

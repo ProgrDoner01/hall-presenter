@@ -1,0 +1,15 @@
+target/
+node_modules/
+*.AppImage
+*.pkg.tar.zst
+test-output/
+src-tauri/resources/windows/
+src-tauri/target/
+release/
+*.exe
+*.msi
+*.7z
+*.cab
+
+.windows-downloads/
+build-logs/

@@ -1,0 +1,1 @@
+{"desktop":{"identifier":"desktop","description":"Local offline presenter windows","local":true,"windows":["main","hall","identify-*"],"permissions":["core:default","core:event:default","core:window:allow-destroy"]}}

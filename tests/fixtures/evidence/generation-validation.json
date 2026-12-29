@@ -1,0 +1,490 @@
+{
+  "result": "all fixture assertions completed",
+  "commands": [
+    {
+      "command": [
+        "libreoffice",
+        "-env:UserInstallation=file:///tmp/hall-fixture-lo",
+        "--headless",
+        "--convert-to",
+        "ppt:MS PowerPoint 97",
+        "--outdir",
+        "/workspace/test-fixtures/valid",
+        "/workspace/test-fixtures/valid/forum-slides.pptx"
+      ],
+      "exit_code": 0,
+      "stdout": "convert /workspace/test-fixtures/valid/forum-slides.pptx -> /workspace/test-fixtures/valid/forum-slides.ppt using filter : MS PowerPoint 97\n",
+      "stderr": "Warning: failed to launch javaldx - java may not function correctly\n"
+    },
+    {
+      "command": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-y",
+        "-f",
+        "lavfi",
+        "-i",
+        "sine=frequency=440:sample_rate=44100:duration=4",
+        "-af",
+        "volume=0.07,afade=t=in:d=0.2,afade=t=out:st=3.6:d=0.4",
+        "-ac",
+        "2",
+        "-c:a",
+        "pcm_s16le",
+        "/workspace/test-fixtures/valid/quiet-tone.wav"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/workspace/test-fixtures/valid/quiet-tone.wav",
+        "-c:a",
+        "libmp3lame",
+        "-b:a",
+        "96k",
+        "/workspace/test-fixtures/valid/quiet-tone.mp3"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-y",
+        "-loop",
+        "1",
+        "-i",
+        "/workspace/test-fixtures/valid/welcome.jpg",
+        "-f",
+        "lavfi",
+        "-i",
+        "sine=frequency=660:sample_rate=48000:duration=6",
+        "-t",
+        "6",
+        "-vf",
+        "scale=640:360,drawbox=x=mod(t*90\\,640):y=330:w=50:h=12:color=white:t=fill",
+        "-af",
+        "volume=0.05,afade=t=in:d=0.2,afade=t=out:st=5.5:d=0.5",
+        "-r",
+        "24",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "fast",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "64k",
+        "-movflags",
+        "+faststart",
+        "/workspace/test-fixtures/valid/welcome-motion.mp4"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        "/workspace/test-fixtures/valid/welcome-motion.mp4",
+        "-c:v",
+        "libvpx-vp9",
+        "-b:v",
+        "180k",
+        "-deadline",
+        "realtime",
+        "-cpu-used",
+        "6",
+        "-c:a",
+        "libopus",
+        "-b:a",
+        "48k",
+        "/workspace/test-fixtures/valid/welcome-motion.webm"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfinfo",
+        "/workspace/test-fixtures/valid/forum-handout.pdf"
+      ],
+      "exit_code": 0,
+      "stdout": "Title:           Hall Presenter synthetic page-navigation fixture\nSubject:         unspecified\nKeywords:        \nAuthor:          Hall Presenter fixture generator\nCreator:         anonymous\nProducer:        ReportLab PDF Library - (opensource)\nCreationDate:    Sat Jan  1 05:00:00 2022 UTC\nModDate:         Sat Jan  1 05:00:00 2022 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           6\nEncrypted:       no\nPage size:       960 x 540 pts\nPage rot:        0\nFile size:       5706 bytes\nOptimized:       no\nPDF version:     1.4\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to",
+        "960",
+        "-singlefile",
+        "-png",
+        "/workspace/test-fixtures/valid/forum-handout.pdf",
+        "/workspace/test-fixtures/evidence/forum-handout-page-1"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "6",
+        "-l",
+        "6",
+        "-scale-to",
+        "960",
+        "-singlefile",
+        "-png",
+        "/workspace/test-fixtures/valid/forum-handout.pdf",
+        "/workspace/test-fixtures/evidence/forum-handout-page-6"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "libreoffice",
+        "-env:UserInstallation=file:///tmp/hall-fixture-lo",
+        "--headless",
+        "--convert-to",
+        "pdf",
+        "--outdir",
+        "/tmp/tmprtvgwoiw",
+        "/workspace/test-fixtures/valid/forum-slides.ppt"
+      ],
+      "exit_code": 0,
+      "stdout": "convert /workspace/test-fixtures/valid/forum-slides.ppt -> /tmp/tmprtvgwoiw/forum-slides.pdf using filter : impress_pdf_Export\n",
+      "stderr": "Warning: failed to launch javaldx - java may not function correctly\n"
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-scale-to",
+        "960",
+        "-singlefile",
+        "-png",
+        "/tmp/tmprtvgwoiw/forum-slides.pdf",
+        "/workspace/test-fixtures/evidence/ppt-converted-slide-3"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "libreoffice",
+        "-env:UserInstallation=file:///tmp/hall-fixture-lo",
+        "--headless",
+        "--convert-to",
+        "pdf",
+        "--outdir",
+        "/tmp/tmp2n_nqi_3",
+        "/workspace/test-fixtures/valid/forum-slides.pptx"
+      ],
+      "exit_code": 0,
+      "stdout": "convert /workspace/test-fixtures/valid/forum-slides.pptx -> /tmp/tmp2n_nqi_3/forum-slides.pdf using filter : impress_pdf_Export\n",
+      "stderr": "Warning: failed to launch javaldx - java may not function correctly\n"
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-scale-to",
+        "960",
+        "-singlefile",
+        "-png",
+        "/tmp/tmp2n_nqi_3/forum-slides.pdf",
+        "/workspace/test-fixtures/evidence/pptx-converted-slide-3"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfinfo",
+        "/workspace/test-fixtures/valid/navigation-200-pages.pdf"
+      ],
+      "exit_code": 0,
+      "stdout": "Title:           Hall Presenter synthetic page-navigation fixture\nSubject:         unspecified\nKeywords:        \nAuthor:          Hall Presenter fixture generator\nCreator:         anonymous\nProducer:        ReportLab PDF Library - (opensource)\nCreationDate:    Sat Jan  1 05:00:00 2022 UTC\nModDate:         Sat Jan  1 05:00:00 2022 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           200\nEncrypted:       no\nPage size:       960 x 540 pts\nPage rot:        0\nFile size:       155083 bytes\nOptimized:       no\nPDF version:     1.4\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to",
+        "960",
+        "-singlefile",
+        "-png",
+        "/workspace/test-fixtures/valid/navigation-200-pages.pdf",
+        "/workspace/test-fixtures/evidence/navigation-200-pages-page-1"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "200",
+        "-l",
+        "200",
+        "-scale-to",
+        "960",
+        "-singlefile",
+        "-png",
+        "/workspace/test-fixtures/valid/navigation-200-pages.pdf",
+        "/workspace/test-fixtures/evidence/navigation-200-pages-page-200"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_streams",
+        "-show_format",
+        "-of",
+        "json",
+        "/workspace/test-fixtures/valid/quiet-tone.mp3"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n    \"streams\": [\n        {\n            \"index\": 0,\n            \"codec_name\": \"mp3\",\n            \"codec_long_name\": \"MP3 (MPEG audio layer 3)\",\n            \"codec_type\": \"audio\",\n            \"codec_tag_string\": \"[0][0][0][0]\",\n            \"codec_tag\": \"0x0000\",\n            \"sample_fmt\": \"fltp\",\n            \"sample_rate\": \"44100\",\n            \"channels\": 2,\n            \"channel_layout\": \"stereo\",\n            \"bits_per_sample\": 0,\n            \"r_frame_rate\": \"0/0\",\n            \"avg_frame_rate\": \"0/0\",\n            \"time_base\": \"1/14112000\",\n            \"start_pts\": 353600,\n            \"start_time\": \"0.025057\",\n            \"duration_ts\": 57139200,\n            \"duration\": \"4.048980\",\n            \"bit_rate\": \"96000\",\n            \"disposition\": {\n                \"default\": 0,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0\n            },\n            \"tags\": {\n                \"encoder\": \"Lavc59.37\"\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/workspace/test-fixtures/valid/quiet-tone.mp3\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"format_name\": \"mp3\",\n        \"format_long_name\": \"MP2/3 (MPEG audio layer 2/3)\",\n        \"start_time\": \"0.025057\",\n        \"duration\": \"4.048980\",\n        \"size\": \"48946\",\n        \"bit_rate\": \"96707\",\n        \"probe_score\": 51,\n        \"tags\": {\n            \"encoder\": \"Lavf59.27.100\"\n        }\n    }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-xerror",
+        "-i",
+        "/workspace/test-fixtures/valid/quiet-tone.mp3",
+        "-f",
+        "null",
+        "-"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_streams",
+        "-show_format",
+        "-of",
+        "json",
+        "/workspace/test-fixtures/valid/quiet-tone.wav"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n    \"streams\": [\n        {\n            \"index\": 0,\n            \"codec_name\": \"pcm_s16le\",\n            \"codec_long_name\": \"PCM signed 16-bit little-endian\",\n            \"codec_type\": \"audio\",\n            \"codec_tag_string\": \"[1][0][0][0]\",\n            \"codec_tag\": \"0x0001\",\n            \"sample_fmt\": \"s16\",\n            \"sample_rate\": \"44100\",\n            \"channels\": 2,\n            \"bits_per_sample\": 16,\n            \"r_frame_rate\": \"0/0\",\n            \"avg_frame_rate\": \"0/0\",\n            \"time_base\": \"1/44100\",\n            \"duration_ts\": 176400,\n            \"duration\": \"4.000000\",\n            \"bit_rate\": \"1411200\",\n            \"disposition\": {\n                \"default\": 0,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/workspace/test-fixtures/valid/quiet-tone.wav\",\n        \"nb_streams\": 1,\n        \"nb_programs\": 0,\n        \"format_name\": \"wav\",\n        \"format_long_name\": \"WAV / WAVE (Waveform Audio)\",\n        \"duration\": \"4.000000\",\n        \"size\": \"705678\",\n        \"bit_rate\": \"1411356\",\n        \"probe_score\": 99,\n        \"tags\": {\n            \"encoder\": \"Lavf59.27.100\"\n        }\n    }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-xerror",
+        "-i",
+        "/workspace/test-fixtures/valid/quiet-tone.wav",
+        "-f",
+        "null",
+        "-"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_streams",
+        "-show_format",
+        "-of",
+        "json",
+        "/workspace/test-fixtures/valid/welcome-motion.mp4"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n    \"streams\": [\n        {\n            \"index\": 0,\n            \"codec_name\": \"h264\",\n            \"codec_long_name\": \"H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10\",\n            \"profile\": \"High\",\n            \"codec_type\": \"video\",\n            \"codec_tag_string\": \"avc1\",\n            \"codec_tag\": \"0x31637661\",\n            \"width\": 640,\n            \"height\": 360,\n            \"coded_width\": 640,\n            \"coded_height\": 360,\n            \"closed_captions\": 0,\n            \"film_grain\": 0,\n            \"has_b_frames\": 2,\n            \"sample_aspect_ratio\": \"1:1\",\n            \"display_aspect_ratio\": \"16:9\",\n            \"pix_fmt\": \"yuv420p\",\n            \"level\": 30,\n            \"color_range\": \"tv\",\n            \"color_space\": \"bt470bg\",\n            \"chroma_location\": \"center\",\n            \"field_order\": \"progressive\",\n            \"refs\": 1,\n            \"is_avc\": \"true\",\n            \"nal_length_size\": \"4\",\n            \"id\": \"0x1\",\n            \"r_frame_rate\": \"24/1\",\n            \"avg_frame_rate\": \"24/1\",\n            \"time_base\": \"1/12288\",\n            \"start_pts\": 0,\n            \"start_time\": \"0.000000\",\n            \"duration_ts\": 73728,\n            \"duration\": \"6.000000\",\n            \"bit_rate\": \"15248\",\n            \"bits_per_raw_sample\": \"8\",\n            \"nb_frames\": \"144\",\n            \"extradata_size\": 51,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"VideoHandler\",\n                \"vendor_id\": \"[0][0][0][0]\",\n                \"encoder\": \"Lavc59.37.100 libx264\"\n            }\n        },\n        {\n            \"index\": 1,\n            \"codec_name\": \"aac\",\n            \"codec_long_name\": \"AAC (Advanced Audio Coding)\",\n            \"profile\": \"LC\",\n            \"codec_type\": \"audio\",\n            \"codec_tag_string\": \"mp4a\",\n            \"codec_tag\": \"0x6134706d\",\n            \"sample_fmt\": \"fltp\",\n            \"sample_rate\": \"48000\",\n            \"channels\": 1,\n            \"channel_layout\": \"mono\",\n            \"bits_per_sample\": 0,\n            \"id\": \"0x2\",\n            \"r_frame_rate\": \"0/0\",\n            \"avg_frame_rate\": \"0/0\",\n            \"time_base\": \"1/48000\",\n            \"start_pts\": 0,\n            \"start_time\": \"0.000000\",\n            \"duration_ts\": 288000,\n            \"duration\": \"6.000000\",\n            \"bit_rate\": \"55768\",\n            \"nb_frames\": \"283\",\n            \"extradata_size\": 5,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0\n            },\n            \"tags\": {\n                \"language\": \"und\",\n                \"handler_name\": \"SoundHandler\",\n                \"vendor_id\": \"[0][0][0][0]\"\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/workspace/test-fixtures/valid/welcome-motion.mp4\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\",\n        \"format_long_name\": \"QuickTime / MOV\",\n        \"start_time\": \"0.000000\",\n        \"duration\": \"6.000000\",\n        \"size\": \"59028\",\n        \"bit_rate\": \"78704\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"major_brand\": \"isom\",\n            \"minor_version\": \"512\",\n            \"compatible_brands\": \"isomiso2avc1mp41\",\n            \"encoder\": \"Lavf59.27.100\"\n        }\n    }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-xerror",
+        "-i",
+        "/workspace/test-fixtures/valid/welcome-motion.mp4",
+        "-f",
+        "null",
+        "-"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_streams",
+        "-show_format",
+        "-of",
+        "json",
+        "/workspace/test-fixtures/valid/welcome-motion.webm"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n    \"streams\": [\n        {\n            \"index\": 0,\n            \"codec_name\": \"vp9\",\n            \"codec_long_name\": \"Google VP9\",\n            \"profile\": \"Profile 0\",\n            \"codec_type\": \"video\",\n            \"codec_tag_string\": \"[0][0][0][0]\",\n            \"codec_tag\": \"0x0000\",\n            \"width\": 640,\n            \"height\": 360,\n            \"coded_width\": 640,\n            \"coded_height\": 360,\n            \"closed_captions\": 0,\n            \"film_grain\": 0,\n            \"has_b_frames\": 0,\n            \"sample_aspect_ratio\": \"1:1\",\n            \"display_aspect_ratio\": \"16:9\",\n            \"pix_fmt\": \"yuv420p\",\n            \"level\": -99,\n            \"color_range\": \"tv\",\n            \"color_space\": \"bt470bg\",\n            \"chroma_location\": \"center\",\n            \"field_order\": \"progressive\",\n            \"refs\": 1,\n            \"r_frame_rate\": \"24/1\",\n            \"avg_frame_rate\": \"24/1\",\n            \"time_base\": \"1/1000\",\n            \"start_pts\": 7,\n            \"start_time\": \"0.007000\",\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0\n            },\n            \"tags\": {\n                \"HANDLER_NAME\": \"VideoHandler\",\n                \"VENDOR_ID\": \"[0][0][0][0]\",\n                \"ENCODER\": \"Lavc59.37.100 libvpx-vp9\",\n                \"DURATION\": \"00:00:06.007000000\"\n            }\n        },\n        {\n            \"index\": 1,\n            \"codec_name\": \"opus\",\n            \"codec_long_name\": \"Opus (Opus Interactive Audio Codec)\",\n            \"codec_type\": \"audio\",\n            \"codec_tag_string\": \"[0][0][0][0]\",\n            \"codec_tag\": \"0x0000\",\n            \"sample_fmt\": \"fltp\",\n            \"sample_rate\": \"48000\",\n            \"channels\": 1,\n            \"channel_layout\": \"mono\",\n            \"bits_per_sample\": 0,\n            \"r_frame_rate\": \"0/0\",\n            \"avg_frame_rate\": \"0/0\",\n            \"time_base\": \"1/1000\",\n            \"start_pts\": -7,\n            \"start_time\": \"-0.007000\",\n            \"extradata_size\": 19,\n            \"disposition\": {\n                \"default\": 1,\n                \"dub\": 0,\n                \"original\": 0,\n                \"comment\": 0,\n                \"lyrics\": 0,\n                \"karaoke\": 0,\n                \"forced\": 0,\n                \"hearing_impaired\": 0,\n                \"visual_impaired\": 0,\n                \"clean_effects\": 0,\n                \"attached_pic\": 0,\n                \"timed_thumbnails\": 0,\n                \"captions\": 0,\n                \"descriptions\": 0,\n                \"metadata\": 0,\n                \"dependent\": 0,\n                \"still_image\": 0\n            },\n            \"tags\": {\n                \"HANDLER_NAME\": \"SoundHandler\",\n                \"VENDOR_ID\": \"[0][0][0][0]\",\n                \"ENCODER\": \"Lavc59.37.100 libopus\",\n                \"DURATION\": \"00:00:06.024000000\"\n            }\n        }\n    ],\n    \"format\": {\n        \"filename\": \"/workspace/test-fixtures/valid/welcome-motion.webm\",\n        \"nb_streams\": 2,\n        \"nb_programs\": 0,\n        \"format_name\": \"matroska,webm\",\n        \"format_long_name\": \"Matroska / WebM\",\n        \"start_time\": \"-0.007000\",\n        \"duration\": \"6.024000\",\n        \"size\": \"136396\",\n        \"bit_rate\": \"181136\",\n        \"probe_score\": 100,\n        \"tags\": {\n            \"COMPATIBLE_BRANDS\": \"isomiso2avc1mp41\",\n            \"MAJOR_BRAND\": \"isom\",\n            \"MINOR_VERSION\": \"512\",\n            \"ENCODER\": \"Lavf59.27.100\"\n        }\n    }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-xerror",
+        "-i",
+        "/workspace/test-fixtures/valid/welcome-motion.webm",
+        "-f",
+        "null",
+        "-"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "/workspace/test-fixtures/broken/invalid-container.mp3"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[mp3 @ 0x55f12bce3d40] Failed to read frame size: Could not seek to 1082.\n/workspace/test-fixtures/broken/invalid-container.mp3: Invalid argument\n"
+    },
+    {
+      "command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "/workspace/test-fixtures/broken/invalid-container.mp4"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "[mov,mp4,m4a,3gp,3g2,mj2 @ 0x5647ce33ad40] moov atom not found\n/workspace/test-fixtures/broken/invalid-container.mp4: Invalid data found when processing input\n"
+    },
+    {
+      "command": [
+        "pdfinfo",
+        "/workspace/test-fixtures/broken/invalid-container.pdf"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Syntax Warning: May not be a PDF file (continuing anyway)\nSyntax Error: Couldn't find trailer dictionary\nSyntax Error: Couldn't find trailer dictionary\nSyntax Error: Couldn't read xref table\n"
+    },
+    {
+      "command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "/workspace/test-fixtures/broken/invalid-container.wav"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "/workspace/test-fixtures/broken/invalid-container.wav: Invalid data found when processing input\n"
+    },
+    {
+      "command": [
+        "ffprobe",
+        "-v",
+        "error",
+        "/workspace/test-fixtures/broken/invalid-container.webm"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Truncating packet of size 3148 to 56\n[matroska,webm @ 0x55e100b4fd40] EBML header parsing failed\n/workspace/test-fixtures/broken/invalid-container.webm: Invalid data found when processing input\n"
+    },
+    {
+      "command": [
+        "libreoffice",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "LibreOffice 7.4.7.2 40(Build:2)\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ffmpeg",
+        "-version"
+      ],
+      "exit_code": 0,
+      "stdout": "ffmpeg version 5.1.9-0+deb12u1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with gcc 12 (Debian 12.2.0-14+deb12u1)\nconfiguration: --prefix=/usr --extra-version=0+deb12u1 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --enable-gnutls --enable-ladspa --enable-libaom --enable-libass --enable-libbluray --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libjack --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-libpulse --enable-librabbitmq --enable-librist --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-libzmq --enable-libzvbi --enable-lv2 --enable-omx --enable-openal --enable-opencl --enable-opengl --enable-sdl2 --disable-sndio --enable-libjxl --enable-pocketsphinx --enable-librsvg --enable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-libx264 --enable-libplacebo --enable-librav1e --enable-shared\nlibavutil      57. 28.100 / 57. 28.100\nlibavcodec     59. 37.100 / 59. 37.100\nlibavformat    59. 27.100 / 59. 27.100\nlibavdevice    59.  7.100 / 59.  7.100\nlibavfilter     8. 44.100 /  8. 44.100\nlibswscale      6.  7.100 /  6.  7.100\nlibswresample   4.  7.100 /  4.  7.100\nlibpostproc    56.  6.100 / 56.  6.100\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/coworker-deps/.venv/bin/python",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Python 3.14.11\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "architecture": "x86_64",
+  "libreoffice": {
+    "version": "26.8.4",
+    "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.4/win/x86_64/LibreOffice_26.8.4_Win_x86-64.msi",
+    "sha256": "ee44cbdb322e78eb730ccc4f6a3363443f71918b8ac7970dd3297a44da4588db",
+    "archive": "libreoffice.msi",
+    "license": "MPL-2.0 with bundled third-party licenses"
+  },
+  "poppler": {
+    "version": "26.09.0-0",
+    "url": "https://github.com/oschwartz10612/poppler-windows/releases/download/v26.09.0-0/Release-26.09.0-0.zip",
+    "sha256": "7a6f256a0ddf7536182246a5733331bf4677cbcc34f4663774947ad34556c8d0",
+    "archive": "poppler.zip",
+    "license": "GPL-2.0-or-later with bundled third-party licenses"
+  },
+  "ffmpeg": {
+    "version": "N-131092-gd54a7f7220 (autobuild-2026-12-29-12-42)",
+    "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-29-12-42/ffmpeg-N-131092-gd54a7f7220-win64-lgpl-shared.zip",
+    "sha256": "bdc0b2312311a1fe4f59c5880c4d23bd0ed5c5979c5aebf5dd0e7d1e981da3db",
+    "archive": "ffmpeg.zip",
+    "license": "LGPL-2.1-or-later; shared LGPL variant, not GPL/nonfree"
+  },
+  "webview2": {
+    "mode": "Tauri offlineInstaller",
+    "origin": "https://developer.microsoft.com/microsoft-edge/webview2/",
+    "license": "Microsoft Edge WebView2 Runtime redistribution terms",
+    "note": "Evergreen standalone installer is downloaded at build time and embedded into setup; no network at install time. Exact artifact hash recorded in handoff."
+  },
+  "build": {
+    "tauri_cli": "2.13.1",
+    "cargo_xwin": "0.25.0",
+    "rust_target": "x86_64-pc-windows-msvc",
+    "nsis_install_mode": "currentUser"
+  }
+}
