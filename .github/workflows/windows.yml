@@ -1,4 +1,4 @@
-name: Windows setup and real Windows converter tests
+name: Windows setup and complete checks
 on:
   workflow_dispatch:
   push:
@@ -7,9 +7,28 @@ on:
 permissions:
   contents: read
 jobs:
-  windows:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-proof
+          path: test-output/
+          if-no-files-found: warn
+  rust-checks:
     runs-on: windows-2022
-    timeout-minutes: 60
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: ${{ github.workspace }}/Documents/Hall Presenter
@@ -23,49 +42,55 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: Documents/Hall Presenter/src-tauri
-      - uses: actions/setup-node@v4
+          shared-key: windows-checks
+      - uses: actions/cache@v4
         with:
-          node-version: '22'
-      - name: Prepare licensed offline Windows converter resources
-        id: prepare
+          path: Documents/Hall Presenter/.windows-downloads
+          key: windows-converters-${{ hashFiles('Documents/Hall Presenter/WINDOWS-DEPENDENCIES.json') }}
+      - name: Prepare offline converters
         shell: pwsh
         run: ./scripts/prepare-windows-resources.ps1
-      - name: Check formatting, types and unit/media tests on Windows
+      - name: Formatting and strict Windows lint
         shell: pwsh
         run: |
-          $ErrorActionPreference = 'Stop'
-          $env:PATH = "$PWD/src-tauri/resources/windows;$PWD/src-tauri/resources/windows/bin;$PWD/src-tauri/resources/windows/LibreOffice/program;$env:PATH"
-          $env:HALL_FIXTURES = "$PWD/tests/fixtures"
           Push-Location src-tauri
           cargo fmt --check
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           cargo clippy --locked --all-targets -- -D warnings
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          cargo test --locked -- --nocapture
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          Pop-Location
-          node --check ui/app.js
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-      - name: Frontend rules and full browser interaction scenarios
+  setup:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}/Documents/Hall Presenter
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Documents/Hall Presenter
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Documents/Hall Presenter/src-tauri
+          shared-key: windows-release
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: Documents/Hall Presenter/.windows-downloads
+          key: windows-converters-${{ hashFiles('Documents/Hall Presenter/WINDOWS-DEPENDENCIES.json') }}
+      - name: Prepare licensed offline Windows converters
         shell: pwsh
-        run: |
-          npm ci
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          npx playwright install chromium
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          npm test
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          npm run test:browser
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-      - name: Build offline per-user USB setup
+        run: ./scripts/prepare-windows-resources.ps1
+      - name: Release-mode unit and real-format tests, then build offline setup
         id: setup
-        if: always() && steps.prepare.outcome == 'success'
         shell: pwsh
         run: ./scripts/build-windows.ps1 -SkipPrepare
-      - name: Check installed-runtime media path and broken files
+      - name: Real Windows runtime media and broken-file checks
         shell: pwsh
         run: ./tests/windows-smoke.ps1 -Executable ./src-tauri/target/x86_64-pc-windows-msvc/release/hall-presenter.exe
-      - name: Install setup into a per-user path with spaces and test bundled converters
+      - name: Install into a path with spaces, verify bundled converters, open native UI
         if: always() && steps.setup.outcome == 'success'
         shell: pwsh
         run: |

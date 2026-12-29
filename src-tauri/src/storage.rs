@@ -1,13 +1,13 @@
 use serde_json::{json, Value};
-use std::{fs, path::Path};
+use std::{fs, io::Write, path::Path};
 
 pub fn defaults() -> Value {
     json!({"items": [], "settings": {
-      "theme":"dark","textSize":14,"language":"en","monitor":1,"background":"#000000",
+      "theme":"dark","textSize":100,"language":"en","monitor":-1,"background":"#000000",
       "keepAwake":true,"logo":"","quality":2560,"converter":"auto","soundDevice":"",
       "startingVolume":70,
       "defaults":{"fit":"contain","transition":"fade","advance":0,"end":"hold"},
-      "shortcuts":{"next":"ArrowRight","back":"ArrowLeft","show":"Enter","black":"b","logo":"l","freeze":"f"},
+      "shortcuts":{"next":["ArrowRight","PageDown","Space"],"back":["ArrowLeft","PageUp"],"show":["Enter"],"black":["KeyB","Period"],"logo":["KeyL"],"freeze":["KeyF"]},
       "lockPin":""
     }, "live":{"itemId":null,"page":0,"mode":"black","frozen":false,"volume":70,"timerEnd":null,"timerVisible":false}})
 }
@@ -44,21 +44,16 @@ pub fn save(dir: &Path, v: &Value) -> Result<(), String> {
     validate(v)?;
     fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     let next = dir.join("session.next.json");
-    fs::write(&next, serde_json::to_vec(v).map_err(|e| e.to_string())?)
+    let mut file = fs::File::create(&next).map_err(|e| e.to_string())?;
+    file.write_all(&serde_json::to_vec(v).map_err(|e| e.to_string())?)
         .map_err(|e| e.to_string())?;
-    // Flush before rename; keep the last fully valid version as a fallback.
-    fs::OpenOptions::new()
-        .write(true)
-        .open(&next)
-        .and_then(|f| f.sync_all())
-        .map_err(|e| e.to_string())?;
+    // Windows FlushFileBuffers requires this writable handle. Keep one handle from
+    // writing through flushing, then close it before replacement.
+    file.sync_all().map_err(|e| e.to_string())?;
+    drop(file);
     let current = dir.join("session.json");
     if current.is_file() {
         let _ = fs::copy(&current, dir.join("session.backup.json"));
-    }
-    #[cfg(windows)]
-    if current.is_file() {
-        let _ = fs::remove_file(&current);
     }
     fs::rename(next, current).map_err(|e| e.to_string())
 }

@@ -11,7 +11,9 @@ try {
     try {
         & rustup target add x86_64-pc-windows-msvc
         if ($LASTEXITCODE) { throw "rustup target install failed" }
-        & cargo test --manifest-path (Join-Path $SourceDir "src-tauri\Cargo.toml") --target x86_64-pc-windows-msvc --locked
+        $env:PATH = "$SourceDir\src-tauri\resources\windows;$SourceDir\src-tauri\resources\windows\bin;$SourceDir\src-tauri\resources\windows\LibreOffice\program;$env:PATH"
+        $env:HALL_FIXTURES = Join-Path $SourceDir "tests\fixtures"
+        & cargo test --release --manifest-path (Join-Path $SourceDir "src-tauri\Cargo.toml") --target x86_64-pc-windows-msvc --locked
         if ($LASTEXITCODE) { throw "cargo tests failed" }
         # Pin CLI; resources and WebView2 offline installer are embedded by Tauri.
         & npx --yes --package "@tauri-apps/cli@2.13.1" tauri build --target x86_64-pc-windows-msvc --bundles nsis --config (Join-Path $SourceDir "src-tauri\tauri.windows.conf.json") --ci
