@@ -1,5 +1,12 @@
 {
   "architecture": "x86_64",
+  "sevenzip": {
+    "version": "25.01",
+    "url": "https://www.7-zip.org/a/7z2501-extra.7z",
+    "sha256": "cd3cf38085c2cc6839cf72716dafb3175ae425f4fd34faafc6c0b64d618d307f",
+    "archive": "7z2501-extra.7z",
+    "license": "LGPL-2.1-or-later; see included License.txt"
+  },
   "libreoffice": {
     "version": "26.8.4.1 (5c56e20be6e87f32decd2f2b2a1193561a2fb49b)",
     "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.4/win/x86_64/LibreOffice_26.8.4_Win_x86-64.msi",

@@ -4,6 +4,7 @@ node_modules/
 *.pkg.tar.zst
 test-output/
 src-tauri/resources/windows/
+src-tauri/resources/windows-bundle/
 src-tauri/target/
 release/
 *.exe

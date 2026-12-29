@@ -2,12 +2,13 @@
   "$schema": "https://schema.tauri.app/config/2",
   "bundle": {
     "targets": ["nsis"],
-    "resources": { "resources/windows/": "tools/" },
+    "resources": { "resources/windows-bundle/": "" },
     "windows": {
       "webviewInstallMode": { "type": "offlineInstaller", "silent": true },
       "nsis": {
         "installMode": "currentUser",
-        "compression": "lzma",
+        "compression": "none",
+        "installerHooks": "installer-hooks.nsh",
         "displayLanguageSelector": false
       }
     }

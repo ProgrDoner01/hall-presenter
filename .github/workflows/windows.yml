@@ -43,6 +43,7 @@ jobs:
         with:
           workspaces: Documents/Hall Presenter/src-tauri
           shared-key: windows-checks
+          cache-on-failure: true
       - uses: actions/cache@v4
         with:
           path: Documents/Hall Presenter/.windows-downloads
@@ -73,6 +74,7 @@ jobs:
         with:
           workspaces: Documents/Hall Presenter/src-tauri
           shared-key: windows-release
+          cache-on-failure: true
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -103,6 +105,7 @@ jobs:
           name: Hall-Presenter-Windows-x64
           path: |
             Documents/Hall Presenter/src-tauri/target/**/release/bundle/nsis/*-setup.exe
+            Documents/Hall Presenter/src-tauri/target/x86_64-pc-windows-msvc/release/hall-presenter.exe
             Documents/Hall Presenter/test-output/
             Documents/Hall Presenter/build-logs/windows/
           if-no-files-found: warn

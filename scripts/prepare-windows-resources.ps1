@@ -8,7 +8,7 @@ $CacheDir = (Resolve-Path -LiteralPath $CacheDir).Path
 $manifest = Get-Content -Raw -LiteralPath (Join-Path $SourceDir "WINDOWS-DEPENDENCIES.json") | ConvertFrom-Json
 $dest = Join-Path $SourceDir "src-tauri\resources\windows"
 $null = New-Item -ItemType Directory -Force -Path $dest
-foreach ($name in @("libreoffice", "poppler", "ffmpeg")) {
+foreach ($name in @("libreoffice", "poppler", "ffmpeg", "sevenzip")) {
     $item = $manifest.$name
     $archive = Join-Path $CacheDir $item.archive
     if (!(Test-Path -LiteralPath $archive)) {

@@ -1,3 +1,6 @@
+## 7-Zip extraction helper
+Setup uses the official 7-Zip Extra 25.01 x64 `7za.exe`, under LGPL-2.1-or-later. Its complete licence and documentation are in `tools/licenses/7-Zip`. Source: https://www.7-zip.org/ (25.01 source archive). The pinned upstream archive and SHA256 are in WINDOWS-DEPENDENCIES.json.
+
 # Bundled Windows third-party software
 
 Hall Presenter invokes the following unmodified external programs as separate
