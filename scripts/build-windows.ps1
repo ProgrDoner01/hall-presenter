@@ -14,11 +14,15 @@ try {
         & cargo test --manifest-path (Join-Path $SourceDir "src-tauri\Cargo.toml") --target x86_64-pc-windows-msvc --locked
         if ($LASTEXITCODE) { throw "cargo tests failed" }
         # Pin CLI; resources and WebView2 offline installer are embedded by Tauri.
-        & npx --yes --package "@tauri-apps/cli@2.13.1" tauri build --target x86_64-pc-windows-msvc --config (Join-Path $SourceDir "src-tauri\tauri.windows.conf.json") --ci
+        & npx --yes --package "@tauri-apps/cli@2.13.1" tauri build --target x86_64-pc-windows-msvc --bundles nsis --config (Join-Path $SourceDir "src-tauri\tauri.windows.conf.json") --ci
         if ($LASTEXITCODE) { throw "Tauri Windows NSIS build failed" }
         $output = Join-Path $SourceDir "src-tauri\target\x86_64-pc-windows-msvc\release\bundle\nsis"
-        Get-ChildItem -LiteralPath $output -Filter "*setup.exe" | ForEach-Object {
-            Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName
-        } | Format-List | Out-File -LiteralPath (Join-Path $logs "artifacts.txt")
+        $config = Get-Content -Raw -LiteralPath (Join-Path $SourceDir "src-tauri\tauri.conf.json") | ConvertFrom-Json
+        $fixedPath = Join-Path $output ("Hall-Presenter-{0}-x64-setup.exe" -f $config.version)
+        Get-ChildItem -LiteralPath $output -Filter "*setup.exe" |
+            Where-Object { $_.FullName -ne $fixedPath } |
+            Move-Item -Destination $fixedPath -Force
+        Get-FileHash -Algorithm SHA256 -LiteralPath $fixedPath |
+            Format-List | Out-File -LiteralPath (Join-Path $logs "artifacts.txt")
     } finally { Pop-Location }
 } finally { Stop-Transcript }

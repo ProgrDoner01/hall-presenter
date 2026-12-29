@@ -27,6 +27,7 @@ jobs:
         with:
           node-version: '22'
       - name: Prepare licensed offline Windows converter resources
+        id: prepare
         shell: pwsh
         run: ./scripts/prepare-windows-resources.ps1
       - name: Check formatting, types and unit/media tests on Windows
@@ -57,11 +58,20 @@ jobs:
           npm run test:browser
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Build offline per-user USB setup
+        id: setup
+        if: always() && steps.prepare.outcome == 'success'
         shell: pwsh
         run: ./scripts/build-windows.ps1 -SkipPrepare
       - name: Check installed-runtime media path and broken files
         shell: pwsh
         run: ./tests/windows-smoke.ps1 -Executable ./src-tauri/target/x86_64-pc-windows-msvc/release/hall-presenter.exe
+      - name: Install setup into a per-user path with spaces and test bundled converters
+        if: always() && steps.setup.outcome == 'success'
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem -LiteralPath ./src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis -Filter '*setup.exe' | Select-Object -First 1
+          if (!$setup) { throw 'Setup artifact was not found.' }
+          ./scripts/test-windows-setup.ps1 -Setup $setup.FullName
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -69,4 +79,5 @@ jobs:
           path: |
             Documents/Hall Presenter/src-tauri/target/**/release/bundle/nsis/*-setup.exe
             Documents/Hall Presenter/test-output/
+            Documents/Hall Presenter/build-logs/windows/
           if-no-files-found: warn

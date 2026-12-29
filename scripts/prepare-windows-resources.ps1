@@ -46,10 +46,23 @@ $null = New-Item -ItemType Directory -Force -Path $licenseDest
 Copy-Item -LiteralPath (Join-Path (Split-Path -Parent $popBin) "share") -Destination (Join-Path $licenseDest "Poppler-share") -Recurse -Force
 $popRoot = Split-Path -Parent (Split-Path -Parent $popBin)
 Copy-Item -LiteralPath (Join-Path $popRoot "share") -Destination $dest -Recurse -Force
-# App-local Microsoft DLLs from the Poppler archive, no VC Redist installation.
-foreach ($dll in @("msvcp140.dll", "msvcp140_1.dll", "msvcp140_2.dll", "vcruntime140.dll", "vcruntime140_1.dll", "concrt140.dll")) {
-    Copy-Item -LiteralPath (Join-Path $popBin $dll) -Destination (Join-Path $loDest "program") -Force
-}
+# Use the pinned archive's x64 runtime. The MSI has x86 and ARM64 system DLLs
+# too, so copying its System/System64 trees blindly would be incorrect.
+Get-ChildItem -LiteralPath $popBin -Filter "*.dll" |
+    Where-Object { $_.Name -match "^(msvcp|vcruntime|vccorlib|concrt)" } |
+    ForEach-Object {
+        $bytes = [IO.File]::ReadAllBytes($_.FullName)
+        $peOffset = [BitConverter]::ToInt32($bytes, 0x3c)
+        if ([BitConverter]::ToUInt16($bytes, $peOffset + 4) -ne 0x8664) {
+            throw "Wrong architecture in bundled runtime: $($_.FullName)"
+        }
+        Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $loDest "program") -Force
+    }
+$privateFonts = Join-Path $loDest "share\fonts\truetype"
+$null = New-Item -ItemType Directory -Force -Path $privateFonts
+Get-ChildItem -LiteralPath $loTemp -Recurse -File |
+    Where-Object { $_.FullName -notlike "$loRoot\*" -and $_.Extension -in @(".ttf", ".otf", ".ttc") } |
+    Copy-Item -Destination $privateFonts -Force
 $ffExe = Get-ChildItem -LiteralPath (Join-Path $temp "ffmpeg") -Filter ffprobe.exe -Recurse | Select-Object -First 1
 $ffBin = Split-Path -Parent $ffExe.FullName
 Copy-Item -Path (Join-Path $ffBin "*") -Destination $dest -Recurse -Force
@@ -57,6 +70,7 @@ $ffLicense = Join-Path $licenseDest "FFmpeg"
 $null = New-Item -ItemType Directory -Force -Path $ffLicense
 Get-ChildItem -LiteralPath (Split-Path -Parent $ffBin) | Where-Object { $_.Name -ne "bin" } | Copy-Item -Destination $ffLicense -Recurse -Force
 Copy-Item -LiteralPath (Join-Path $SourceDir "THIRD-PARTY-NOTICES.md") -Destination $dest -Force
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot "windows-licenses") -Destination $licenseDest -Recurse -Force
 foreach ($file in @("pdftoppm.exe", "pdfinfo.exe", "ffmpeg.exe", "ffprobe.exe", "LibreOffice\program\soffice.exe")) {
     if (!(Test-Path -LiteralPath (Join-Path $dest $file))) { throw "Missing bundled tool: $file" }
 }

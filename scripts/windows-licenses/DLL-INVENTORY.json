@@ -1,0 +1,1765 @@
+{
+  "Lerc.dll": {
+    "sha256": "451cd3d0eaede32c199886717ec7484b8ca7effda47ee89febea957540058975",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "LibreOffice/program/concrt140.dll": {
+    "sha256": "54716f0738af891f283d213b5c8d11b25896bb8ee3097d301eae718560cf974e",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae Concurrency Runtime Library",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "concrt140.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "concrt140.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "LibreOffice/program/msvcp140.dll": {
+    "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "msvcp140.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "msvcp140.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "LibreOffice/program/msvcp140_1.dll": {
+    "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library _1",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "msvcp140_1.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "msvcp140_1.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "LibreOffice/program/msvcp140_2.dll": {
+    "sha256": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library _2",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "msvcp140_2.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "msvcp140_2.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "LibreOffice/program/msvcp140_atomic_wait.dll": {
+    "sha256": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library _atomic_wait",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "msvcp140_atomic_wait.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "msvcp140_atomic_wait.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "LibreOffice/program/msvcp140_codecvt_ids.dll": {
+    "sha256": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library _codecvt_ids",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "msvcp140_codecvt_ids.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "msvcp140_codecvt_ids.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "LibreOffice/program/vccorlib140.dll": {
+    "sha256": "09f93d5ff96ae09767f3e1af3cdd43a5a58f2598654fc63089429bb6f9f4737f",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft \u00ae VC WinRT core library",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "vccorlib140.DLL",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "vccorlib140.DLL",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "LibreOffice/program/vcruntime140.dll": {
+    "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "vcruntime140.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "vcruntime140.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "LibreOffice/program/vcruntime140_1.dll": {
+    "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "vcruntime140_1.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "vcruntime140_1.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "LibreOffice/program/vcruntime140_threads.dll": {
+    "sha256": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "vcruntime140_threads.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "vcruntime140_threads.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "api-ms-win-core-console-l1-1-0.dll": {
+    "sha256": "015bd08815c7b934a8952c3a7578e9ce59f21136e8a880d42bbd414bec2c6058",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-console-l1-2-0.dll": {
+    "sha256": "dcb4b82b6177fae57fdf0f3e05ab62ff75e05560b54547c16d6a1d83b33e07d4",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-datetime-l1-1-0.dll": {
+    "sha256": "5534812cdbdae94ba45cb216e5eb9af686b853948df54365103555abbbaf9d9a",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-debug-l1-1-0.dll": {
+    "sha256": "837d2b1b2cd03e03fc6ccb050698b6b5763af17c201304872342a5eae9e0a2d2",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-errorhandling-l1-1-0.dll": {
+    "sha256": "de43b165f568c276c00e95acd454e3092f352a18e95874595f4f4658c06d2ec7",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-fibers-l1-1-0.dll": {
+    "sha256": "3cebc45bf479ad74cfabf2c6bfd4994d7ad639ed1221025981d19cedf9ce0416",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-fibers-l1-1-1.dll": {
+    "sha256": "5ef70308bcca628ce6b0e2856b15b1c7ae340c3f9bbbc4c1071d8c191a34a5c3",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-file-l1-1-0.dll": {
+    "sha256": "250ac829f2617bcac1c6e5b8c4f630462e20765863ba573526a3e11bbfb94a9a",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-file-l1-2-0.dll": {
+    "sha256": "ae14079a114733f60ce87b92cba42acd8083c2cd67594e53bc37dc0b97a4b465",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-file-l2-1-0.dll": {
+    "sha256": "914bf26a298713119477ea0a8e7bd43171b91344ebe24fb47ad77c49686e3d87",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-handle-l1-1-0.dll": {
+    "sha256": "ab5489955e371b15f77906c08ec3c7affe2c7a46a08c514ca628768b4478974b",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-heap-l1-1-0.dll": {
+    "sha256": "c70f9644d8377fa39c5b71f2e9734c1400d7598904fdeb772e8502099982dcb7",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-interlocked-l1-1-0.dll": {
+    "sha256": "f8129710188e407bb0e6f46d30aeba277d67b947ece5fe09e883fde2323f3ae6",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-kernel32-legacy-l1-1-1.dll": {
+    "sha256": "5200b16cb2ddc61cfc07373a9a84aa85a3ab50806ca96c879c883275832944c1",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-libraryloader-l1-1-0.dll": {
+    "sha256": "48786fb88b001dcd1f63acea903d3ca9cc0b3060d5a325e3f2f3cbc3bfd53166",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-localization-l1-2-0.dll": {
+    "sha256": "9ec3898f7eba91faa28b51616c211a2689e3a13aeef8de6e13cb674e49d689eb",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-memory-l1-1-0.dll": {
+    "sha256": "3a6cbc524c99e1cd80d5368f5601402a37ad602528b1ab628093573ef638eb3b",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-namedpipe-l1-1-0.dll": {
+    "sha256": "97145ef89c44949fcf0f04ac834a8bc7d687ef49ee73ae9fc32f3c11136b7201",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-processenvironment-l1-1-0.dll": {
+    "sha256": "8bc7c10b1851aea644e9c9f381cdb935e091fee6b0be3d3aedc6fffaac96adb7",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-processthreads-l1-1-0.dll": {
+    "sha256": "d8030b777617c71f0f94564607699dbf7561487d779db9756aed378c5675213f",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-processthreads-l1-1-1.dll": {
+    "sha256": "f5e676713340f73a03a3d41a6ec9883b431da7d16c7f07bd0a920fb80e6c0753",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-profile-l1-1-0.dll": {
+    "sha256": "f023d47e44d3eea6b0743580f57e8c6ba81e79d5ebfa7da26250076c647b980e",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-rtlsupport-l1-1-0.dll": {
+    "sha256": "9746d8930704153578a628c010638a5f818ffe5a927e25591b108e256dc6afca",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-string-l1-1-0.dll": {
+    "sha256": "7c53ae24c982d16ffd1bf7f918d115b11b7f30e57bc7feaa18cb9781e4abb926",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-synch-l1-1-0.dll": {
+    "sha256": "56d9d62ca5dba79a6581b8d574a7d8b2a64a5ecb71e47dcf06ed0285708b1859",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-synch-l1-2-0.dll": {
+    "sha256": "f6482bbec5612c39ecb4822787a333f2b7570f7a5f922a4059be41ba957bb372",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-sysinfo-l1-1-0.dll": {
+    "sha256": "272d02765fdd3582618236c2d309abba069642f9bc1062ede069d0c144e17007",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-sysinfo-l1-2-0.dll": {
+    "sha256": "8a0900788859d0eb51c2f48f50cc6ed376a120b518100fa20e11d7702ccde260",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-timezone-l1-1-0.dll": {
+    "sha256": "ff35de6c03812b332e140f17dade25c5dd4775156da9eeb1eaae3fddd27236ec",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-core-util-l1-1-0.dll": {
+    "sha256": "191ef3e98641a57296f19d572d8eb62489470ff1ef6030d136af170c2f835173",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-crt-conio-l1-1-0.dll": {
+    "sha256": "54ee5ec719a051496ff60aa00dbeaa94b9a7d2cdac27fe9b7317f1a666b6a2aa",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-crt-convert-l1-1-0.dll": {
+    "sha256": "8b94662429171019fcd63c70bbf2095a075170599704a5e7dcdbe3da13f3a429",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-crt-environment-l1-1-0.dll": {
+    "sha256": "39e5929593709e8af3bc9e0a75ec1155778d6f4a247f4cdfc58928ad6db88434",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-crt-filesystem-l1-1-0.dll": {
+    "sha256": "5a8ecebac32edf4e1f3c5c6c1c8ea1a1add6cda4f9c9cb26f752fb295bea6865",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-crt-heap-l1-1-0.dll": {
+    "sha256": "c71080cbcb43bf1f8f3e391deb12a582eb0abefc80946f340675a2c616e4feb4",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-crt-locale-l1-1-0.dll": {
+    "sha256": "6c68648e524187e03c4ad9aaa4a99113c6ee9f29fb39cc0ed93f951975138e63",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-crt-math-l1-1-0.dll": {
+    "sha256": "d4fbcccbe29371cbce431e43b2eb4f7ba9a6f04a3d740a071f02457a505e9dc8",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-crt-multibyte-l1-1-0.dll": {
+    "sha256": "41b98a59bea1c86ab3b2357acb77de4eae7ff1132f130b1d9669ab9c2b456a2a",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-crt-private-l1-1-0.dll": {
+    "sha256": "29bf3d90617d3781d19b332d6ceb9f20ba5ce082ec74bf6c34d5d4aee56e48a1",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-crt-process-l1-1-0.dll": {
+    "sha256": "47c1935942e3ac0812e4dcf18c0e265e565f0194a3349111c299712f5565f7ac",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-crt-runtime-l1-1-0.dll": {
+    "sha256": "72adc1b3677e0814d9c4ebf0964000e84bb2acf67336c8963061665e44f78029",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-crt-stdio-l1-1-0.dll": {
+    "sha256": "900afc3989673c9bb1a687ed38c192f46db9e6ba6d11a668898a539e7fc23798",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-crt-string-l1-1-0.dll": {
+    "sha256": "fcf12466cc12fd3b73611fc0763a5a1f9d44e90349513c34a0c83b0f36421793",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-crt-time-l1-1-0.dll": {
+    "sha256": "886e57c4a6adb299b38f02945369f590a67da4e79a798359fc60aaa067212d7c",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "api-ms-win-crt-utility-l1-1-0.dll": {
+    "sha256": "5f8f26b216ade615b67a41f6fbbb910972fc6153315a65bb8f09912be50215b1",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "ApiSet Stub DLL",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "apisetstub",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "apisetstub",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "avcodec-63.dll": {
+    "sha256": "11ba2c7fbe6ebcdb43554fbd485fa2eb9790175ef5e7cd4320595170b3ef7458",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "FFmpeg Project",
+      "FileDescription": "FFmpeg codec library",
+      "FileVersion": "63.37.100",
+      "InternalName": "libavcodec",
+      "LegalCopyright": "Copyright (C) 2000-2026 FFmpeg Project",
+      "OriginalFilename": "avcodec-63.dll",
+      "ProductName": "FFmpeg",
+      "ProductVersion": "N-131092-gd54a7f7220-20261229"
+    }
+  },
+  "avdevice-63.dll": {
+    "sha256": "17e94c1a46e582c758910b971d744767e29e5f1106e37dc6f848dc1f8581afdd",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "FFmpeg Project",
+      "FileDescription": "FFmpeg device handling library",
+      "FileVersion": "63.6.100",
+      "InternalName": "libavdevice",
+      "LegalCopyright": "Copyright (C) 2000-2026 FFmpeg Project",
+      "OriginalFilename": "avdevice-63.dll",
+      "ProductName": "FFmpeg",
+      "ProductVersion": "N-131092-gd54a7f7220-20261229"
+    }
+  },
+  "avfilter-12.dll": {
+    "sha256": "091dbfb1c4cc7c907b067d8bd8646861f5bb8b145e35cb95a2be94f9f59d6c9c",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "FFmpeg Project",
+      "FileDescription": "FFmpeg audio/video filtering library",
+      "FileVersion": "12.14.100",
+      "InternalName": "libavfilter",
+      "LegalCopyright": "Copyright (C) 2000-2026 FFmpeg Project",
+      "OriginalFilename": "avfilter-12.dll",
+      "ProductName": "FFmpeg",
+      "ProductVersion": "N-131092-gd54a7f7220-20261229"
+    }
+  },
+  "avformat-63.dll": {
+    "sha256": "170c4e883ca57e6f4d3aa62fe312f8489d545c4337115c5a2027b81c64edd8e2",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "FFmpeg Project",
+      "FileDescription": "FFmpeg container format library",
+      "FileVersion": "63.24.101",
+      "InternalName": "libavformat",
+      "LegalCopyright": "Copyright (C) 2000-2026 FFmpeg Project",
+      "OriginalFilename": "avformat-63.dll",
+      "ProductName": "FFmpeg",
+      "ProductVersion": "N-131092-gd54a7f7220-20261229"
+    }
+  },
+  "avutil-61.dll": {
+    "sha256": "dcc5b6c6711f884f0e29ed2c92e6e51fedec426e1bfbafc59e5375bbfae22081",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "FFmpeg Project",
+      "FileDescription": "FFmpeg utility library",
+      "FileVersion": "61.22.101",
+      "InternalName": "libavutil",
+      "LegalCopyright": "Copyright (C) 2000-2026 FFmpeg Project",
+      "OriginalFilename": "avutil-61.dll",
+      "ProductName": "FFmpeg",
+      "ProductVersion": "N-131092-gd54a7f7220-20261229"
+    }
+  },
+  "cairo-gobject.dll": {
+    "sha256": "81004b56943ea2e999c98f0c181a061cd486cb99e33d58b0615ceb1fdbc51d36",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "cairo-script-interpreter.dll": {
+    "sha256": "60f6ace6da60a776c18f3fc7f91860d8d7e5db668c913b45c64db8db20403f1f",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "cairo.dll": {
+    "sha256": "cc0a1a102163cc2e310cd12fac3cdc85d1092635bf6ee6df50f778ecc45afd58",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "charset.dll": {
+    "sha256": "4983c202d0424ad6e271741fb9453b7a833bb1697854bc37046db39618234f14",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "comerr64.dll": {
+    "sha256": "244d7f39f1333cfbeb37cbc6a4623c13bca9a3a29980bfd4658ec57bf2c44221",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Massachusetts Institute of Technology.",
+      "FileDescription": "COM_ERR - Common Error Handler for MIT Kerberos for Windows",
+      "FileVersion": "4.1-prerelease",
+      "InternalName": "comerr",
+      "LegalTrademarks": "",
+      "OriginalFilename": "comerr32.dll",
+      "ProductName": "comerr32.dll",
+      "ProductVersion": "4.1-prerelease",
+      "LegalCopyright": "Copyright (C) 1997-2026 by the Massachusetts Institute of Technology"
+    }
+  },
+  "concrt140.dll": {
+    "sha256": "54716f0738af891f283d213b5c8d11b25896bb8ee3097d301eae718560cf974e",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae Concurrency Runtime Library",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "concrt140.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "concrt140.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "deflate.dll": {
+    "sha256": "6dd36dd208f18c6b44b3a78ae2c9462f28430e39b7e5bdb00faaec22b495021b",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "expat.dll": {
+    "sha256": "8f322ea819d3e90490d8931634e6b681ed10b8b86b2b6e4a762b600c7030f351",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "FileVersion": "2.8.1.0",
+      "ProductVersion": "2.8.1.0"
+    }
+  },
+  "ffi-8.dll": {
+    "sha256": "922fe231d83f412d351e2560714e248d097aae0b44c8410fb1826411e2528e69",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "fontconfig-1.dll": {
+    "sha256": "4f2111b152301942e2ee2cd9b3b11b7f927769b86c8bcd47b102772385bd4c6f",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "freetype.dll": {
+    "sha256": "7a7fb5cf51bfab4f6b640c1850fc6371e9650c111f20af08a20479186d9058b5",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "The FreeType Project",
+      "FileDescription": "Font Rendering Library",
+      "FileVersion": "2.14.3",
+      "ProductName": "FreeType",
+      "ProductVersion": "2.14.3",
+      "LegalCopyright": "\u00a9 2000-2026 The FreeType Project freetype.org. All rights reserved.",
+      "InternalName": "freetype",
+      "OriginalFilename": "freetype.dll"
+    }
+  },
+  "gio-2.0-0.dll": {
+    "sha256": "da9046029102dd10af350971550a286574b1a271f5dcadd1c1f4bd7444ff374f",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "The GLib developer community",
+      "FileDescription": "Gio is a library providing general purpose I/O, networking, IPC, settings, and other high level application functionality",
+      "FileVersion": "2.90.0",
+      "InternalName": "GIO",
+      "LegalCopyright": "\u00a9 2026 the GLib developer community. \u00a9 1995-2011 Peter Mattis, Spencer Kimball, Josh MacDonald and others.",
+      "OriginalFilename": "gio-2.0-0.dll",
+      "ProductName": "GLib",
+      "ProductVersion": "2.90.0"
+    }
+  },
+  "girepository-2.0-0.dll": {
+    "sha256": "540bab885f42f2fc1dea6627744aefc55297ac7d661e474d76fe65efca9c1eb4",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "glib-2.0-0.dll": {
+    "sha256": "8a8f3c366a6aed62e4cfb84d4e3dc3ca1d590c7542f053d9a8ff0be4da98cea4",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "The GLib developer community",
+      "FileDescription": "GLib is a general-purpose, portable utility library",
+      "FileVersion": "2.90.0",
+      "InternalName": "GLib",
+      "LegalCopyright": "\u00a9 2026 the GLib developer community. \u00a9 1995-2011 Peter Mattis, Spencer Kimball, Josh MacDonald and others.",
+      "OriginalFilename": "glib-2.0-0.dll",
+      "ProductName": "GLib",
+      "ProductVersion": "2.90.0"
+    }
+  },
+  "gmodule-2.0-0.dll": {
+    "sha256": "d25b6b0e7f8e0672766b6c65d148b818029d9660ee74feeb7f6722c93c2af519",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "The GLib developer community",
+      "FileDescription": "Portable API for dynamically loading modules",
+      "FileVersion": "2.90.0",
+      "InternalName": "GModule",
+      "LegalCopyright": "\u00a9 2026 the GLib developer community. \u00a9 1995-2011 Peter Mattis, Spencer Kimball, Josh MacDonald and others.",
+      "OriginalFilename": "gmodule-2.0-0.dll",
+      "ProductName": "GLib",
+      "ProductVersion": "2.90.0"
+    }
+  },
+  "gobject-2.0-0.dll": {
+    "sha256": "4ddb7a512d3fe164e0c4cd785ba158fb634cc617bfd517772009a6d6ecf8acc7",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "The GLib developer community",
+      "FileDescription": "The base type system and object class",
+      "FileVersion": "2.90.0",
+      "InternalName": "GObject",
+      "LegalCopyright": "\u00a9 2026 the GLib developer community. \u00a9 1995-2011 Peter Mattis, Spencer Kimball, Josh MacDonald and others.",
+      "OriginalFilename": "gobject-2.0-0.dll",
+      "ProductName": "GLib",
+      "ProductVersion": "2.90.0"
+    }
+  },
+  "graphite2.dll": {
+    "sha256": "e477faad350b1641f08d4d20acd92dc5568a9b8edb34400d5fe436d3bf26b044",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "gssapi64.dll": {
+    "sha256": "4f7ad046630d7869c40a35a3114cf297659012d44fa56a8c64e006c9200ec784",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Massachusetts Institute of Technology.",
+      "FileDescription": "GSSAPI - GSS API implementation for Kerberos 5 mechanism",
+      "FileVersion": "4.1-prerelease",
+      "InternalName": "gssapi",
+      "LegalTrademarks": "",
+      "OriginalFilename": "gssapi32.dll",
+      "ProductName": "gssapi32.dll",
+      "ProductVersion": "4.1-prerelease",
+      "LegalCopyright": "Copyright (C) 1997-2026 by the Massachusetts Institute of Technology"
+    }
+  },
+  "gthread-2.0-0.dll": {
+    "sha256": "18bc6e9cf9696616f45dc785d882e60c742af0a5719767bd79c1143a50e23c54",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "The GLib developer community",
+      "FileDescription": "Portable threading API",
+      "FileVersion": "2.90.0",
+      "InternalName": "GThread",
+      "LegalCopyright": "\u00a9 2026 the GLib developer community. \u00a9 1995-2011 Peter Mattis, Spencer Kimball, Josh MacDonald and others.",
+      "OriginalFilename": "gthread-2.0-0.dll",
+      "ProductName": "GLib",
+      "ProductVersion": "2.90.0"
+    }
+  },
+  "harfbuzz-cairo.dll": {
+    "sha256": "bfa8d49cf115767cbc72fe1a4030c2ece61452764a1c285de896c8d760855925",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "harfbuzz-gobject.dll": {
+    "sha256": "10d60af7f39d9ca84a034e00bf8fb58c8ae9c3710b2558cfcf8d752757cb7d19",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "harfbuzz-gpu.dll": {
+    "sha256": "78f7d705d75d6206c4762545cc0ca1adcbecc476b5f12692ca45ba0a14daa0a6",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "harfbuzz-icu.dll": {
+    "sha256": "88aebf16ddb6d6a1b907a2e53de7da1271a324061fd509b04a6aa90b3fce6a1b",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "harfbuzz-raster.dll": {
+    "sha256": "0bb0fdc67684d2384d3e4291f83b49488a35ab2b54eeea1691e1746b20454f65",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "harfbuzz-subset.dll": {
+    "sha256": "4daaa8bb1e96d3ae08e4fe38b2b27105d7ff8f4bbb82ef576068a130cc23ed3a",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "harfbuzz-vector.dll": {
+    "sha256": "ed1f8ac118cb6811a507c6a3e38a5da71a9c05ecf9974ee2575fc740a4f22919",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "harfbuzz.dll": {
+    "sha256": "729820052b07d76d4a20a99017fcd2a8f30016aeda6048846b878922c1996f7e",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "iconv.dll": {
+    "sha256": "4fe67a10b7455892ac546d79bc0b2ab2e3483135495255ea2c31d2c794c28e38",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "icudt.dll": {
+    "sha256": "5410cc846d4f6bbfe6cc9bdb8ccab48ef92b2f7244a54d50c562beeb2786e60b",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "icudt78.dll": {
+    "sha256": "18dd8e1881c5d378de868f8f2c2309d95d3f6757ef40868b76657e7a1f061a51",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "Comments": "https://icu.unicode.org/",
+      "CompanyName": "The ICU Project",
+      "FileDescription": "ICU Data DLL",
+      "FileVersion": "78, 3, 0, 0",
+      "LegalCopyright": " Copyright (C) 2016 and later: Unicode, Inc. and others. License & terms of use: http://www.unicode.org/copyright.html ",
+      "OriginalFilename": "icudt78.dll",
+      "PrivateBuild": "",
+      "ProductName": "International Components for Unicode",
+      "ProductVersion": "78, 3, 0, 0",
+      "SpecialBuild": ""
+    }
+  },
+  "icuin.dll": {
+    "sha256": "365ea33b3b204bc06a57c1c3c611f4c7f14e08153ee27ffcd9aacbd4dafeb60a",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "Comments": "https://icu.unicode.org/",
+      "CompanyName": "The ICU Project",
+      "FileDescription": "ICU I18N DLL",
+      "FileVersion": "78, 3, 0, 0",
+      "LegalCopyright": " Copyright (C) 2016 and later: Unicode, Inc. and others. License & terms of use: http://www.unicode.org/copyright.html ",
+      "OriginalFilename": "icuin78.dll",
+      "PrivateBuild": "",
+      "ProductName": "International Components for Unicode",
+      "ProductVersion": "78, 3, 0, 0",
+      "SpecialBuild": ""
+    }
+  },
+  "icuin78.dll": {
+    "sha256": "365ea33b3b204bc06a57c1c3c611f4c7f14e08153ee27ffcd9aacbd4dafeb60a",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "Comments": "https://icu.unicode.org/",
+      "CompanyName": "The ICU Project",
+      "FileDescription": "ICU I18N DLL",
+      "FileVersion": "78, 3, 0, 0",
+      "LegalCopyright": " Copyright (C) 2016 and later: Unicode, Inc. and others. License & terms of use: http://www.unicode.org/copyright.html ",
+      "OriginalFilename": "icuin78.dll",
+      "PrivateBuild": "",
+      "ProductName": "International Components for Unicode",
+      "ProductVersion": "78, 3, 0, 0",
+      "SpecialBuild": ""
+    }
+  },
+  "icuio.dll": {
+    "sha256": "7a057b2a7c7dc3029087b0c0882a09c059bca26b29e934d0aefac8ffbf552927",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "Comments": "https://icu.unicode.org/",
+      "CompanyName": "The ICU Project",
+      "FileDescription": "ICU I/O DLL",
+      "FileVersion": "78, 3, 0, 0",
+      "LegalCopyright": " Copyright (C) 2016 and later: Unicode, Inc. and others. License & terms of use: http://www.unicode.org/copyright.html ",
+      "OriginalFilename": "icuio78.dll",
+      "PrivateBuild": "",
+      "ProductName": "International Components for Unicode",
+      "ProductVersion": "78, 3, 0, 0",
+      "SpecialBuild": ""
+    }
+  },
+  "icuio78.dll": {
+    "sha256": "7a057b2a7c7dc3029087b0c0882a09c059bca26b29e934d0aefac8ffbf552927",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "Comments": "https://icu.unicode.org/",
+      "CompanyName": "The ICU Project",
+      "FileDescription": "ICU I/O DLL",
+      "FileVersion": "78, 3, 0, 0",
+      "LegalCopyright": " Copyright (C) 2016 and later: Unicode, Inc. and others. License & terms of use: http://www.unicode.org/copyright.html ",
+      "OriginalFilename": "icuio78.dll",
+      "PrivateBuild": "",
+      "ProductName": "International Components for Unicode",
+      "ProductVersion": "78, 3, 0, 0",
+      "SpecialBuild": ""
+    }
+  },
+  "icutest.dll": {
+    "sha256": "2c24b0f11d4710ebafd9334fa22534aabb14b449327c5dde9903db2b2b48808b",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "icutest78.dll": {
+    "sha256": "2c24b0f11d4710ebafd9334fa22534aabb14b449327c5dde9903db2b2b48808b",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "icutu.dll": {
+    "sha256": "5b04f0dbe6d16226c16cc2ff425fb990e6800abc63e1bcd82673b0b2496d499b",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "icutu78.dll": {
+    "sha256": "5b04f0dbe6d16226c16cc2ff425fb990e6800abc63e1bcd82673b0b2496d499b",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "icuuc.dll": {
+    "sha256": "af525f3cb120014ded7c1b5c346ea00a5a488dee5d17b18e0172b6421e730737",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "Comments": "https://icu.unicode.org/",
+      "CompanyName": "The ICU Project",
+      "FileDescription": "ICU Common DLL",
+      "FileVersion": "78, 3, 0, 0",
+      "LegalCopyright": " Copyright (C) 2016 and later: Unicode, Inc. and others. License & terms of use: http://www.unicode.org/copyright.html ",
+      "OriginalFilename": "icuuc78.dll",
+      "PrivateBuild": "",
+      "ProductName": "International Components for Unicode",
+      "ProductVersion": "78, 3, 0, 0",
+      "SpecialBuild": ""
+    }
+  },
+  "icuuc78.dll": {
+    "sha256": "af525f3cb120014ded7c1b5c346ea00a5a488dee5d17b18e0172b6421e730737",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "Comments": "https://icu.unicode.org/",
+      "CompanyName": "The ICU Project",
+      "FileDescription": "ICU Common DLL",
+      "FileVersion": "78, 3, 0, 0",
+      "LegalCopyright": " Copyright (C) 2016 and later: Unicode, Inc. and others. License & terms of use: http://www.unicode.org/copyright.html ",
+      "OriginalFilename": "icuuc78.dll",
+      "PrivateBuild": "",
+      "ProductName": "International Components for Unicode",
+      "ProductVersion": "78, 3, 0, 0",
+      "SpecialBuild": ""
+    }
+  },
+  "intl-8.dll": {
+    "sha256": "19b198c14e5d54f3dd7b966f09458cc31566d9f2406c64ffc13b4386ce92ee6e",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "Comments": "This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License. You should have received a copy of the GNU Lesser General Public License along with this library; if not, see <https://www.gnu.org/licenses/>.",
+      "CompanyName": "Free Software Foundation",
+      "FileDescription": "LGPLed libintl for Windows",
+      "FileVersion": "0.22.5",
+      "InternalName": "intl.dll",
+      "LegalCopyright": "Copyright (C) 1995-2019",
+      "LegalTrademarks": "",
+      "OriginalFilename": "intl.dll",
+      "ProductName": "GNU libintl: accessing NLS message catalogs",
+      "ProductVersion": "0.22.5"
+    }
+  },
+  "jpeg8.dll": {
+    "sha256": "c8ae4649b8bcf41ec8bfd359bd6239ff7622e2041554cee3e99f740698db848f",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "The libjpeg-turbo Project",
+      "FileDescription": "libjpeg API DLL",
+      "FileVersion": "8,3,2,0",
+      "ProductVersion": "3.2.0",
+      "ProductName": "libjpeg-turbo",
+      "InternalName": "jpeg8",
+      "LegalCopyright": "Copyright \u00a9 1991-2026 The libjpeg-turbo Project and many others",
+      "OriginalFilename": "jpeg8.dll"
+    }
+  },
+  "k5sprt64.dll": {
+    "sha256": "c125a20add80639b9d92cf06ba47dff004f85b432cd1981af3c842819cd53feb",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Massachusetts Institute of Technology.",
+      "FileDescription": "Kerberos v5 support - internal support code for MIT Kerberos for Windows",
+      "FileVersion": "4.1-prerelease",
+      "InternalName": "krb5support",
+      "LegalTrademarks": "",
+      "OriginalFilename": "k5sprt32.dll",
+      "ProductName": "k5sprt32.dll",
+      "ProductVersion": "4.1-prerelease",
+      "LegalCopyright": "Copyright (C) 1997-2026 by the Massachusetts Institute of Technology"
+    }
+  },
+  "kfwlogon.dll": {
+    "sha256": "f56dbc097129f1c2a82782895794457ccc302d9d62284238186cae2a59e5b838",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Massachusetts Institute of Technology.",
+      "FileDescription": "Kerberos Network Provider - MIT Kerberos for Windows",
+      "FileVersion": "4.1-prerelease",
+      "InternalName": "kfwlogon",
+      "LegalTrademarks": "",
+      "OriginalFilename": "kfwlogon.dll",
+      "ProductName": "kfwlogon.dll",
+      "ProductVersion": "4.1-prerelease",
+      "LegalCopyright": "Copyright (C) 1997-2026 by the Massachusetts Institute of Technology"
+    }
+  },
+  "krb5_64.dll": {
+    "sha256": "5943f70ec700335ca1edda41fae1efbbf7bf7cb6048628265a6aa44c2f788e86",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Massachusetts Institute of Technology.",
+      "FileDescription": "Kerberos v5 - MIT Kerberos for Windows",
+      "FileVersion": "4.1-prerelease",
+      "InternalName": "krb5",
+      "LegalTrademarks": "",
+      "OriginalFilename": "krb5_32.dll",
+      "ProductName": "krb5_32.dll",
+      "ProductVersion": "4.1-prerelease",
+      "LegalCopyright": "Copyright (C) 1997-2026 by the Massachusetts Institute of Technology"
+    }
+  },
+  "krbcc64.dll": {
+    "sha256": "af7d4feeb0fd776caf7fb3d08e12e6c9b08d0d91882c49dca681da1967f700b1",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Massachusetts Institute of Technology.",
+      "FileDescription": "Kerberos Credentials Cache DLL",
+      "FileVersion": "4.1-prerelease",
+      "InternalName": "krbcc",
+      "LegalTrademarks": "",
+      "OriginalFilename": "krbcc32.dll",
+      "ProductName": "krbcc32.dll",
+      "ProductVersion": "4.1-prerelease",
+      "LegalCopyright": "Copyright (C) 1997-2026 by the Massachusetts Institute of Technology"
+    }
+  },
+  "lcms2.dll": {
+    "sha256": "d183dc2474a957dbfb455192a64049d6b273577539955ddc8f7ab8ed3e138d95",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Marti Maria",
+      "FileDescription": "lcms color engine",
+      "FileVersion": "2.19.0.0",
+      "InternalName": "lcms2",
+      "LegalCopyright": "Copyright \u00c2\u00a9 Marti Maria 2026",
+      "OriginalFilename": "lcms2.dll",
+      "ProductName": "LittleCMS color engine",
+      "ProductVersion": "2.19.0.0"
+    }
+  },
+  "leashw64.dll": {
+    "sha256": "723d03066fa5d60730ba133d3f931e239f0eb09b894307fb475436e5b22fd37d",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Massachusetts Institute of Technology.",
+      "FileDescription": "Leash Helper API - MIT Kerberos for Windows",
+      "FileVersion": "4.1-prerelease",
+      "InternalName": "leashw",
+      "LegalTrademarks": "",
+      "OriginalFilename": "leashw32.dll",
+      "ProductName": "leashw32.dll",
+      "ProductVersion": "4.1-prerelease",
+      "LegalCopyright": "Copyright (C) 1997-2026 by the Massachusetts Institute of Technology"
+    }
+  },
+  "libbz2.dll": {
+    "sha256": "7f3ddbb88b670d79ada028480067ccdf240601319128e40eec8dce1daf4a9238",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "libcrypto-3-x64.dll": {
+    "sha256": "16c775b3f2c381aff5c5e1bbb28a7527a5378c162ffafa0239aa8e4383e04b90",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "The OpenSSL Project, https://www.openssl.org/",
+      "FileDescription": "OpenSSL library",
+      "FileVersion": "3.6.4",
+      "InternalName": "libcrypto",
+      "OriginalFilename": "libcrypto",
+      "ProductName": "The OpenSSL Toolkit",
+      "ProductVersion": "3.6.4",
+      "LegalCopyright": "Copyright 1998-2026 The OpenSSL Authors. All rights reserved."
+    }
+  },
+  "libcurl.dll": {
+    "sha256": "f4a617c5d17d4a1b87389e443fbd32de0d38bb16b35506da9f2fd8e7f3d85114",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "The curl library, https://curl.se/",
+      "FileDescription": "libcurl Shared Library",
+      "FileVersion": "8.22.0",
+      "InternalName": "libcurl",
+      "OriginalFilename": "libcurl.dll",
+      "ProductName": "The curl library",
+      "ProductVersion": "8.22.0",
+      "LegalCopyright": "Copyright (C) Daniel Stenberg, <daniel@haxx.se>.",
+      "License": "https://curl.se/docs/copyright.html"
+    }
+  },
+  "libexpat.dll": {
+    "sha256": "8f322ea819d3e90490d8931634e6b681ed10b8b86b2b6e4a762b600c7030f351",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "FileVersion": "2.8.1.0",
+      "ProductVersion": "2.8.1.0"
+    }
+  },
+  "liblzma.dll": {
+    "sha256": "8439ed3564a8dbbf6355e29c92e88fdf1f6dee096504149fc051104155c868a9",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "The Tukaani Project <https://tukaani.org/>",
+      "FileDescription": "liblzma data compression library",
+      "FileVersion": "5.8.3",
+      "InternalName": "liblzma",
+      "OriginalFilename": "liblzma.dll",
+      "ProductName": "XZ Utils <https://tukaani.org/xz/>",
+      "ProductVersion": "5.8.3"
+    }
+  },
+  "libpng16.dll": {
+    "sha256": "fd80ce925fc2bdce591c3f74ac0bbb2b36d72e5f55a0b686aa66453a1e388ff3",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "libssh2.dll": {
+    "sha256": "69c35872dae1ed72e67388a4c64d51004dd15fc1be0901b2025da721d1496bb4",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "The libssh2 library, https://libssh2.org/",
+      "FileDescription": "libssh2 Shared Library",
+      "FileVersion": "1.11.1",
+      "InternalName": "libssh2",
+      "OriginalFilename": "libssh2.dll",
+      "ProductName": "The libssh2 library",
+      "ProductVersion": "1.11.1",
+      "LegalCopyright": "Copyright (C) The libssh2 project and its contributors.",
+      "License": "https://libssh2.org/license.html"
+    }
+  },
+  "libssl-3-x64.dll": {
+    "sha256": "4735f827a4dcec560540b2361aef5f5a6d289e1640531782db3b4f369c50d45a",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "The OpenSSL Project, https://www.openssl.org/",
+      "FileDescription": "OpenSSL library",
+      "FileVersion": "3.6.4",
+      "InternalName": "libssl",
+      "OriginalFilename": "libssl",
+      "ProductName": "The OpenSSL Toolkit",
+      "ProductVersion": "3.6.4",
+      "LegalCopyright": "Copyright 1998-2026 The OpenSSL Authors. All rights reserved."
+    }
+  },
+  "libtiff.dll": {
+    "sha256": "e5555ff9f826a47885c87d9a648f9823d8bf6967b7c848e4d4824abcf518e356",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "libtiff project",
+      "FileDescription": "TIFF Library",
+      "FileVersion": "4.7.2",
+      "InternalName": "tiff.dll",
+      "LegalCopyright": "See LICENCE.md",
+      "OriginalFilename": "tiff.dll",
+      "ProductName": "LibTIFF",
+      "ProductVersion": "4.7.2",
+      "WebPage": "https://libtiff.gitlab.io/libtiff/"
+    }
+  },
+  "libzstd.dll": {
+    "sha256": "fcc1dc71b7df5489e37a78abab9c31d763570d55e93c67f388058c41c0d7b8df",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Meta Platforms, Inc.",
+      "FileDescription": "Zstandard - Fast and efficient compression algorithm",
+      "FileVersion": "1.5.7",
+      "InternalName": "libzstd.dll",
+      "LegalCopyright": "Copyright (c) Meta Platforms, Inc. and affiliates.",
+      "OriginalFilename": "libzstd.dll",
+      "ProductName": "Zstandard",
+      "ProductVersion": "1.5.7"
+    }
+  },
+  "msvcp140.dll": {
+    "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "msvcp140.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "msvcp140.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "msvcp140_1.dll": {
+    "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library _1",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "msvcp140_1.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "msvcp140_1.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "msvcp140_2.dll": {
+    "sha256": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library _2",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "msvcp140_2.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "msvcp140_2.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "msvcp140_atomic_wait.dll": {
+    "sha256": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library _atomic_wait",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "msvcp140_atomic_wait.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "msvcp140_atomic_wait.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "msvcp140_codecvt_ids.dll": {
+    "sha256": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library _codecvt_ids",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "msvcp140_codecvt_ids.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "msvcp140_codecvt_ids.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "openjp2.dll": {
+    "sha256": "5d11a0abfa2b679c22f0d91df66bd2abc83acb6988b050ad9e75ea0b0025e2b0",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "pcre2-16.dll": {
+    "sha256": "aece7fc5bc5ea30f10ea269a5371c51b5a8c7e9ba7d7c7a72f74595023ac1fe9",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "pcre2-32.dll": {
+    "sha256": "fa32bdbd5472f1cb7e9dae79b6a5912c568d52d83311ae9925f8d113f709d4ea",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "pcre2-8.dll": {
+    "sha256": "324af6d564a81800d8e8103f2e9c1f57d3041422dcaf91bd86d805963862bde2",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "pcre2-posix.dll": {
+    "sha256": "9c06c6c7abf1c254c61bd5cd62555bae9cef8d4709ee62ca934bccbec620225d",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "pixman-1-0.dll": {
+    "sha256": "8bd9175343f28fd439bac2fd4fb6859d9b98ac0f1571717aad0fd01b4c125fa3",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "poppler-cpp.dll": {
+    "sha256": "b4938c8d05a7dda442d14cf861ad0ee03b9c46371e1180dfe0edc39461ea3c42",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "poppler-glib.dll": {
+    "sha256": "041240fd91a6e089b042de30af4230d03c9414e992db491c6b2625d6c8c35153",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "poppler.dll": {
+    "sha256": "333805d80f0a301e1626a72ecc7d2b4b149350b44f971927f2a08eb9cb29bb28",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "psl-5.dll": {
+    "sha256": "24a1963f1684f342fbd2740c498cddd8f4dbf12846414d2b95637a1a24f86ba1",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {}
+  },
+  "swresample-7.dll": {
+    "sha256": "a7d73bfecace0fd022c45edf01818fb466758f6dd25c7ead2a9d23abfe7383ea",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "FFmpeg Project",
+      "FileDescription": "FFmpeg audio resampling library",
+      "FileVersion": "7.7.100",
+      "InternalName": "libswresample",
+      "LegalCopyright": "Copyright (C) 2000-2026 FFmpeg Project",
+      "OriginalFilename": "swresample-7.dll",
+      "ProductName": "FFmpeg",
+      "ProductVersion": "N-131092-gd54a7f7220-20261229"
+    }
+  },
+  "swscale-10.dll": {
+    "sha256": "1041b91d95e5a8d261da7f7121d211da32356e327bacc22c5ef0a1700b4cc2e0",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "FFmpeg Project",
+      "FileDescription": "FFmpeg image rescaling library",
+      "FileVersion": "10.6.100",
+      "InternalName": "libswscale",
+      "LegalCopyright": "Copyright (C) 2000-2026 FFmpeg Project",
+      "OriginalFilename": "swscale-10.dll",
+      "ProductName": "FFmpeg",
+      "ProductVersion": "N-131092-gd54a7f7220-20261229"
+    }
+  },
+  "tiff.dll": {
+    "sha256": "e5555ff9f826a47885c87d9a648f9823d8bf6967b7c848e4d4824abcf518e356",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "libtiff project",
+      "FileDescription": "TIFF Library",
+      "FileVersion": "4.7.2",
+      "InternalName": "tiff.dll",
+      "LegalCopyright": "See LICENCE.md",
+      "OriginalFilename": "tiff.dll",
+      "ProductName": "LibTIFF",
+      "ProductVersion": "4.7.2",
+      "WebPage": "https://libtiff.gitlab.io/libtiff/"
+    }
+  },
+  "turbojpeg.dll": {
+    "sha256": "ba53786a4935b86753e7eaf56e48745e59c210572e878d569958ef85cf0c0e0d",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "The libjpeg-turbo Project",
+      "FileDescription": "TurboJPEG API DLL",
+      "FileVersion": "0,5,0,0",
+      "ProductVersion": "3.2.0",
+      "ProductName": "libjpeg-turbo",
+      "InternalName": "turbojpeg",
+      "LegalCopyright": "Copyright \u00a9 1991-2026 The libjpeg-turbo Project and many others",
+      "OriginalFilename": "turbojpeg.dll"
+    }
+  },
+  "ucrtbase.dll": {
+    "sha256": "3239227d27667ba20d10a880751924e5719de0078f9fce232d149d383f7681f6",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library",
+      "FileVersion": "10.0.26100.4654 (WinBuild.160101.0800)",
+      "InternalName": "ucrtbase.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "ucrtbase.dll",
+      "ProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+      "ProductVersion": "10.0.26100.4654"
+    }
+  },
+  "vcamp140.dll": {
+    "sha256": "dc283ffb87e9b82e687ed4e899ae062a209aa338207abfc9a89d61407d678bd4",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C++ AMP Runtime",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "VCAMP140.DLL",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "VCAMP140.DLL",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "vccorlib140.dll": {
+    "sha256": "09f93d5ff96ae09767f3e1af3cdd43a5a58f2598654fc63089429bb6f9f4737f",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft \u00ae VC WinRT core library",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "vccorlib140.DLL",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "vccorlib140.DLL",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "vcomp140.dll": {
+    "sha256": "95d4ce4a6802d1e18b5e0e1722cc30ea72ca7e033f83828f05c0b7b993fe7cbf",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C/C++ OpenMP Runtime",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "VCOMP140.DLL",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "VCOMP140.DLL",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "vcruntime140.dll": {
+    "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "vcruntime140.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "vcruntime140.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "vcruntime140_1.dll": {
+    "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "vcruntime140_1.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "vcruntime140_1.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "vcruntime140_threads.dll": {
+    "sha256": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Microsoft Corporation",
+      "FileDescription": "Microsoft\u00ae C Runtime Library",
+      "FileVersion": "14.51.36247.0",
+      "InternalName": "vcruntime140_threads.dll",
+      "LegalCopyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "OriginalFilename": "vcruntime140_threads.dll",
+      "ProductName": "Microsoft\u00ae Visual Studio\u00ae",
+      "ProductVersion": "14.51.36247.0"
+    }
+  },
+  "xpprof64.dll": {
+    "sha256": "4d11aa50a246f13750079bbcddf8d86efc636e1fbfbc9d354ad939f8f9ff8037",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Massachusetts Institute of Technology.",
+      "FileDescription": "PROFILE - Profile Library MIT Kerberos for Windows",
+      "FileVersion": "4.1-prerelease",
+      "InternalName": "profile",
+      "LegalTrademarks": "",
+      "OriginalFilename": "xpprof32.dll",
+      "ProductName": "xpprof32.dll",
+      "ProductVersion": "4.1-prerelease",
+      "LegalCopyright": "Copyright (C) 1997-2026 by the Massachusetts Institute of Technology"
+    }
+  },
+  "zlib.dll": {
+    "sha256": "f4f26ea6300c8449daad4650915e01ac80aafc6ca8b73a50be450f1fb66cdd63",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "FileDescription": "zlib data compression library",
+      "FileVersion": "1.3.2",
+      "InternalName": "zlib1.dll",
+      "LegalCopyright": "(C) 1995-2026 Jean-loup Gailly & Mark Adler",
+      "OriginalFilename": "zlib1.dll",
+      "ProductName": "zlib",
+      "ProductVersion": "1.3.2",
+      "Comments": "For more information visit https://www.zlib.net/"
+    }
+  },
+  "zstd.dll": {
+    "sha256": "fcc1dc71b7df5489e37a78abab9c31d763570d55e93c67f388058c41c0d7b8df",
+    "machine": "0x8664",
+    "embedded_version_and_notices": {
+      "CompanyName": "Meta Platforms, Inc.",
+      "FileDescription": "Zstandard - Fast and efficient compression algorithm",
+      "FileVersion": "1.5.7",
+      "InternalName": "libzstd.dll",
+      "LegalCopyright": "Copyright (c) Meta Platforms, Inc. and affiliates.",
+      "OriginalFilename": "libzstd.dll",
+      "ProductName": "Zstandard",
+      "ProductVersion": "1.5.7"
+    }
+  }
+}

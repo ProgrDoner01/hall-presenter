@@ -53,7 +53,7 @@ cargo fmt --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked -- --nocapture
 Pop-Location
-node --check ui/app.js
+npm ci\nnpm test\nnpm run test:browser\nnode --check ui/app.js
 .\tests\windows-smoke.ps1 -Executable .\src-tauri\target\release\hall-presenter.exe
 ```
 
