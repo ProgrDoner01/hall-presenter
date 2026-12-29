@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test frontend-tests/core.test.mjs",
+    "test:browser": "node frontend-tests/browser/flow.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}

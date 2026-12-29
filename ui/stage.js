@@ -119,6 +119,7 @@ export class Stage {
 
   swap(layer, how) {
     const old = this.layer;
+    for (const l of [...this.box.children]) if (l !== old) drop(l); // fast paging: never keep more than two
     this.box.append(layer);
     this.layer = layer;
     if (old?.av) { old.av.onended = null; old.av.pause(); }
@@ -131,7 +132,10 @@ export class Stage {
       a = layer.animate([{ transform: `translateX(${100 * d}%)` }, { transform: 'none' }], o);
       old.animate([{ transform: 'none' }, { transform: `translateX(${-100 * d}%)` }], o);
     } else a = layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-in-out', fill: 'both' });
-    a.onfinish = () => { if (this.layer === layer) clean(); a.cancel(); };
+    // A covered window may never finish an animation, so a timer cleans up as well.
+    const finish = () => { clearTimeout(timer); if (this.layer === layer) clean(); a.cancel(); };
+    const timer = setTimeout(finish, 900);
+    a.onfinish = finish;
   }
 
   /** After the picture is up: start the page timer and load the pages that may come next. */
@@ -170,10 +174,22 @@ export class Stage {
       const s = this.role === 'hall' ? 1 / devicePixelRatio : this.root.clientWidth / (this.hallWidth?.() || 1920);
       p.style.cssText = `object-fit:fill;width:${w * s}px;height:${h * s}px`;
     } else p.style.cssText = `object-fit:${f};width:100%;height:100%`;
+    if (l.frozenPicture) l.frozenPicture.style.cssText = p.style.cssText;
   }
 
   media() {
     const l = this.layer, v = l?.av;
+    if (l?.pic?.tagName === 'IMG' && /\.gif$/i.test(l.item?.path || l.item?.name || '')) {
+      if (this.state.live.frozen && !l.frozenPicture) {
+        const c = document.createElement('canvas');
+        c.width = l.pic.naturalWidth; c.height = l.pic.naturalHeight;
+        c.getContext('2d').drawImage(l.pic, 0, 0);
+        c.className = 'st-i'; c.style.cssText = l.pic.style.cssText;
+        l.append(c); l.frozenPicture = c;
+      } else if (!this.state.live.frozen && l.frozenPicture) {
+        l.frozenPicture.remove(); l.frozenPicture = null;
+      }
+    }
     if (!v || !this.state) return;
     if (l.rev !== this.state.live.rev && this.role !== 'preview') return;
     const { settings, live } = this.state;

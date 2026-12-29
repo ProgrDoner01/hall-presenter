@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as C from '../core.js';
-import { TEXT, LANGS, setLanguage, count, t } from '../i18n.js';
+import * as C from '../ui/core.js';
+import { TEXT, LANGS, setLanguage, count, t } from '../ui/i18n.js';
 import { readFileSync } from 'node:fs';
 
 const mk = (id, kind, n = 1, end = 'hold', x = {}) => ({ id, name: id, path: '/' + id, kind, pages: Array.from({ length: n }, (_, i) => `${id}${i}`), options: { ...C.DEFAULT_OPTIONS, end }, ...x });
@@ -67,7 +67,7 @@ test('every text exists in three languages with the same placeholders, and every
     const ph = s => [...new Set(s.match(/\{\w+\}/g) || [])].sort().join();
     assert.ok(v.every(s => ph(s) === ph(v[0])), k);
   }
-  for (const f of ['app.js', 'hall.js']) for (const m of readFileSync(new URL('../' + f, import.meta.url), 'utf8').matchAll(/\b(?:t|count)\('(\w+)'[,)]/g)) assert.ok(TEXT[m[1]], m[1]);
+  for (const f of ['app.js', 'hall.js']) for (const m of readFileSync(new URL('../ui/' + f, import.meta.url), 'utf8').matchAll(/\b(?:t|count)\('(\w+)'[,)]/g)) assert.ok(TEXT[m[1]], m[1]);
   setLanguage('ru'); assert.equal(count('nSlides', 3), '3 слайда'); assert.equal(count('nSlides', 24), '24 слайда'); assert.equal(count('nSlides', 11), '11 слайдов');
   setLanguage('en'); assert.equal(count('nSlides', 1), '1 slide'); assert.equal(t('screenN', { n: 1, size: 'x' }), 'Screen 1, x');
   assert.equal(LANGS.length, 3);

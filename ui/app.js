@@ -354,7 +354,7 @@ async function operator(Stage, url) {
 
   function openPop(anchor, id, kind = 'menu') {
     if (ui.pop?.id === id) return closePop();
-    ui.pop = { id, kind, anchor }; render(); placePop();
+    ui.pop = { id, kind, anchor }; paint(); placePop();
     const p = $('#pop');
     (p.querySelector('[aria-selected=true]:not([disabled])') || p.querySelector('button:not([disabled]),input'))?.focus({ preventScroll: true });
     p.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' });
@@ -380,11 +380,12 @@ async function operator(Stage, url) {
       <div class="r end"><button class="b" type="button" data-no>${t('cancel')}</button><button class="b ${danger ? 'danger' : 'w'}" value="ok">${ok}</button></div></form>`);
     const f = $('input', dlg);
     if (f) f.value = input.value || '';
-    dlg.returnValue = ''; dlg.showModal(); (f || $('[data-no]', dlg)).focus(); f?.select();
+    dlg.showModal(); (f || $('[data-no]', dlg)).focus(); f?.select();
     return new Promise(done => {
-      $('[data-no]', dlg).onclick = () => dlg.close('');
-      $('form', dlg).onsubmit = e => { const bad = f && input.check?.(f.value); if (bad) { e.preventDefault(); $('.err', dlg).textContent = bad; f.focus(); } };
-      dlg.onclose = () => { const yes = dlg.returnValue === 'ok', v = f?.value; dlg.replaceChildren(); done(yes ? (f ? v : true) : false); };
+      const end = v => { dlg.close(); dlg.replaceChildren(); done(v); };
+      $('[data-no]', dlg).onclick = () => end(false);
+      dlg.oncancel = e => { e.preventDefault(); end(false); };
+      $('form', dlg).onsubmit = e => { e.preventDefault(); const bad = f && input.check?.(f.value); if (bad) { $('.err', dlg).textContent = bad; f.focus(); } else end(f ? f.value : true); };
     });
   }
   function toast(text, { bad, act, label } = {}) {
@@ -448,18 +449,18 @@ async function operator(Stage, url) {
       ${many > 0 && html`<div class="bulk r"><span class="n">${t('nSelected', { n: many })}</span><span class="sp"></span>
         <button class="b ghost sq" data-act="menu" data-menu="move" aria-haspopup="menu" aria-label="${t('move')}" title="${t('move')}">${icon('up')}</button>
         <button class="b ghost sq" data-act="copy" aria-label="${t('duplicate')}" title="${t('duplicate')} (Ctrl+D)">${icon('copy')}</button>
-        <button class="b ghost" data-act="remove">${icon('trash')}${t('remove')}</button></div>`}`;
+        <button class="b ghost rm" data-act="remove" aria-label="${t('remove')}" title="${t('remove')} (Delete)">${icon('trash')}<span>${t('remove')}</span></button></div>`}`;
   }
   function vStages() {
     const s = sel(), l = byId(live.itemId), on = ui.hallOpen;
     const head = !on ? t('notInHall') : live.frozen && live.mode === 'content' ? t('frozenInHall') : t('liveInHall');
     const what = live.mode === 'black' ? t('black') : live.mode === 'logo' ? t('logo') : l ? where(l, live.page, true) : '';
     return html`<section class="pv"><div class="r sh"><h2>${t('preview')}</h2><span class="sp"></span><span class="m n">${where(s, ui.page)}</span></div>
-        <div class="frame"><div id="preview" data-keep></div>${!s && html`<div class="blank m">${t('noPreview')}</div>`}${s?.error && html`<div class="blank m">${icon('warn')}${t('cannotOpen')}</div>`}
+        <div class="frame"><div id="preview" class="st" data-keep></div>${!s && html`<div class="blank m">${t('noPreview')}</div>`}${s?.error && html`<div class="blank m">${icon('warn')}${t('cannotOpen')}</div>`}
         ${s?.kind === 'audio' && !s.error && html`<div class="blank m">${icon('vol')}</div>`}
         ${s?.kind === 'video' && !s.error && html`<button class="pp" data-act="pv-play" aria-label="${t('previewPlay')}" title="${t('previewPlay')}">${icon(stages?.preview.playing ? 'pause' : 'play')}</button>`}</div></section>
       <section class="lv ${on ? 'on' : ''}"><div class="r sh"><h2>${head}</h2><span class="sp"></span><span class="n">${what}</span></div>
-        <div class="frame"><div id="live" data-keep></div>${!l && live.mode === 'content' && html`<div class="blank m">${t('nothingLive')}</div>`}
+        <div class="frame"><div id="live" class="st" data-keep></div>${!l && live.mode === 'content' && html`<div class="blank m">${t('nothingLive')}</div>`}
         ${l?.kind === 'audio' && live.mode === 'content' && !settings.logo && html`<div class="blank lt">${icon('vol')}</div>`}</div></section>`;
   }
   function vBar() {
@@ -493,7 +494,7 @@ async function operator(Stage, url) {
   function vSide() {
     const s = sel(), q = (act, ic, on) => html`<button class="b q ${on ? 'on' : ''}" data-act="${act}" aria-pressed="${on ? 'true' : 'false'}" ${act === 'freeze' && !live.itemId ? 'disabled' : ''}>${icon(ic)}<span>${t(act)}</span><span class="sp"></span>${settings.shortcuts[act][0] && html`<span class="k">${C.keyName(settings.shortcuts[act][0])}</span>`}</button>`;
     const doc = s?.kind === 'document', sl = s && C.isSlides(s);
-    return html`<section class="card opt"><h2 title="${s?.name}">${s ? s.name : t('fit')}</h2>
+    return html`<section class="card opt"><h2 title="${s?.name}">${s ? s.name : t('options')}</h2>
         ${!s && html`<p class="m">${t('noFileOptions')}</p>`}
         ${s && s.kind !== 'audio' && html`${field('i_fit', t('fit'))}${field('i_transition', t('transition'))}`}
         ${s && !C.isMedia(s) && field('i_advance', t(doc ? (sl ? 'nextSlide' : 'nextPage') : 'stay'))}
@@ -501,7 +502,7 @@ async function operator(Stage, url) {
         <div class="r tr"><span>${t('timerHall')}</span><span class="sp"></span>${tog('timer-hall', live.timerVisible, t('timerHall'))}</div></section>
       <section class="card qs"><h2>${t('quick')}</h2><div class="qq">${q('black', 'square', live.mode === 'black')}${q('logo', 'star', live.mode === 'logo')}${q('freeze', 'pause', live.frozen)}</div></section>
       <section class="card vol"><div class="r"><h2>${t('hallVolume')}</h2><span class="sp"></span><span class="m n">${live.volume}%</span></div>${slider('volume', live.volume, t('hallVolume'))}
-        ${ui.outputs.length > 0 && field('sound', t('playThrough'))}</section>`;
+        ${field('sound', t('playThrough'))}</section>`;
   }
 
   const row = (a, b, c, cls = '') => html`<div class="sr ${cls}"><div class="st1"><div>${a}</div><div class="m">${b}</div></div><div class="sc">${c}</div></div>`;
@@ -574,7 +575,7 @@ async function operator(Stage, url) {
     if (!stages) {
       app._last = null;
       draw(app, html`<div id="control" data-key="control" data-keep></div><div id="settings" data-key="settings" data-keep hidden></div><div id="over" data-key="over" hidden><p></p></div>`);
-      $('#control').innerHTML = '<header class="top"></header><div class="cols"><aside class="card list"></aside><main class="mid"><div class="stages"></div><div class="bar"></div><div class="tran"></div><section class="card pages"></section></main><aside class="side"></aside></div>';
+      $('#control').innerHTML = '<header class="top"></header><div class="cols"><aside class="card list"></aside><main class="mid"><div class="stages"></div><div class="bar"></div><div class="tran"></div><section class="card pages"></section></main><aside class="right"></aside></div>';
       draw($('.stages'), vStages());
       stages = {
         live: new Stage($('#live'), { role: 'mirror', hallWidth: () => hallScreen()?.width, onDue: rev => setTimeout(due, alive() ? 1500 : 0, rev), onMeta: meta, onError: (i, p) => { if (!alive() && i) toast(t('errOpen', { name: i.name, page: p + 1 }), { bad: true }); } }),
@@ -586,7 +587,7 @@ async function operator(Stage, url) {
     if (inSet) draw($('#settings'), vSettings());
     else {
       const rows = $('.rows'), was = new Map(rows ? [...rows.children].map(r => [r.dataset.key, r.offsetTop]) : []);
-      draw($('#control > .top'), vTop()); draw($('.list'), vList()); draw($('.stages'), vStages()); draw($('.bar'), vBar()); draw($('.tran'), vMedia()); draw($('.pages'), vPages()); draw($('.side'), vSide());
+      draw($('#control > .top'), vTop()); draw($('.list'), vList()); draw($('.stages'), vStages()); draw($('.bar'), vBar()); draw($('.tran'), vMedia()); draw($('.pages'), vPages()); draw($('.right'), vSide());
       if (rows && rows.children.length < 150 && !matchMedia('(prefers-reduced-motion: reduce)').matches) for (const r of rows.children) { const d = was.get(r.dataset.key) - r.offsetTop; if (d && r.dataset.key !== 'drop') r.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 180, easing: 'ease-out' }); }
       loadThumbs($('#control'));
     }

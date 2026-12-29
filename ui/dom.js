@@ -9,7 +9,7 @@ export const icon = k => new Raw(`<svg class="i" viewBox="0 0 24 24" aria-hidden
 
 const keyOf = n => (n.nodeType === 1 ? n.getAttribute('data-key') : null);
 function attrs(a, b) {
-  for (const { name } of [...a.attributes]) if (!b.hasAttribute(name)) a.removeAttribute(name);
+  for (const { name } of [...a.attributes]) if (name !== 'style' && !b.hasAttribute(name)) a.removeAttribute(name);
   for (const { name, value } of b.attributes) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
   if (a.localName === 'input' && a !== document.activeElement) {
     const v = b.getAttribute('value') ?? '';

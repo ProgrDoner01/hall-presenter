@@ -1170,6 +1170,7 @@ dependencies = [
 name = "hall-presenter"
 version = "0.1.0"
 dependencies = [
+ "dunce",
  "image",
  "serde",
  "serde_json",

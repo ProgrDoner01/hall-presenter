@@ -70,6 +70,7 @@ export const TEXT = {
   afterSlide: ['After the last slide', 'Oxirgi slayddan keyin', 'После последнего слайда'], afterPage: ['After the last page', 'Oxirgi sahifadan keyin', 'После последней страницы'], afterFile: ['When it ends', 'Tugagach', 'Когда закончится'],
   end_hold: ['Stay on the last one', 'Oxirgisida qolish', 'Остаться на последнем'], end_repeat: ['Repeat from the start', 'Boshidan takrorlash', 'Повторить сначала'], end_next: ['Go to the next file', 'Keyingi faylga o‘tish', 'Следующий файл'], end_black: ['Black screen', 'Qora ekran', 'Чёрный экран'],
   timerHall: ['Speaker timer in the hall', 'Taymer zalda ko‘rinsin', 'Таймер в зале'],
+  options: ['File options', 'Fayl imkoniyatlari', 'Параметры файла'],
   noFileOptions: ['Choose a file to see its options.', 'Imkoniyatlarini ko‘rish uchun fayl tanlang.', 'Выберите файл, чтобы увидеть его параметры.'],
   quick: ['Quick screens', 'Tezkor ekranlar', 'Быстрые экраны'],
   black: ['Black screen', 'Qora ekran', 'Чёрный экран'], logo: ['Logo', 'Logotip', 'Логотип'], freeze: ['Freeze', 'To‘xtatish', 'Стоп-кадр'],

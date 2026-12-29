@@ -201,8 +201,7 @@ fn prepare_inner(
     quality: u32,
     converter: &str,
 ) -> Result<(), String> {
-    let source = Path::new(&item.path)
-        .canonicalize()
+    let source = dunce::canonicalize(Path::new(&item.path))
         .map_err(|e| format!("File cannot be opened: {e}"))?;
     if !source.is_file() {
         return Err("Choose a file, not a folder.".into());
@@ -440,6 +439,51 @@ fn file_uri(p: &Path) -> String {
     }
     out
 }
+#[cfg(windows)]
+fn powerpoint_pdf(source: &Path, dest: &Path, dir: &Path) -> Result<(), String> {
+    use std::os::windows::process::CommandExt;
+    let out = fs::File::create(dir.join("powerpoint.stdout")).map_err(|e| e.to_string())?;
+    let errpath = dir.join("powerpoint.stderr");
+    let err = fs::File::create(&errpath).map_err(|e| e.to_string())?;
+    let mut child = Command::new("powershell.exe")
+        .args([
+            "-NoProfile",
+            "-NonInteractive",
+            "-STA",
+            "-Command",
+            include_str!("powerpoint.ps1"),
+        ])
+        .env("HALL_INPUT", source)
+        .env("HALL_OUTPUT", dest)
+        .creation_flags(0x08000000)
+        .stdout(Stdio::from(out))
+        .stderr(Stdio::from(err))
+        .spawn()
+        .map_err(|e| format!("PowerPoint: {e}"))?;
+    let start = Instant::now();
+    loop {
+        match child.try_wait().map_err(|e| e.to_string())? {
+            Some(status) if status.success() && dest.is_file() => return Ok(()),
+            Some(_) => {
+                return Err(format!(
+                    "PowerPoint could not convert this deck: {}. Try LibreOffice in Settings.",
+                    fs::read_to_string(&errpath)
+                        .unwrap_or_default()
+                        .chars()
+                        .take(250)
+                        .collect::<String>()
+                ))
+            }
+            None if start.elapsed() > Duration::from_secs(180) => {
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err("PowerPoint timed out. Close its dialog and try LibreOffice.".into());
+            }
+            _ => thread::sleep(Duration::from_millis(40)),
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -534,51 +578,6 @@ mod tests {
                     .is_some(),
                 "broken {ext}"
             );
-        }
-    }
-}
-
-#[cfg(windows)]
-fn powerpoint_pdf(source: &Path, dest: &Path, dir: &Path) -> Result<(), String> {
-    use std::os::windows::process::CommandExt;
-    let out = fs::File::create(dir.join("powerpoint.stdout")).map_err(|e| e.to_string())?;
-    let errpath = dir.join("powerpoint.stderr");
-    let err = fs::File::create(&errpath).map_err(|e| e.to_string())?;
-    let mut child = Command::new("powershell.exe")
-        .args([
-            "-NoProfile",
-            "-NonInteractive",
-            "-STA",
-            "-Command",
-            include_str!("powerpoint.ps1"),
-        ])
-        .env("HALL_INPUT", source)
-        .env("HALL_OUTPUT", dest)
-        .creation_flags(0x08000000)
-        .stdout(Stdio::from(out))
-        .stderr(Stdio::from(err))
-        .spawn()
-        .map_err(|e| format!("PowerPoint: {e}"))?;
-    let start = Instant::now();
-    loop {
-        match child.try_wait().map_err(|e| e.to_string())? {
-            Some(status) if status.success() && dest.is_file() => return Ok(()),
-            Some(_) => {
-                return Err(format!(
-                    "PowerPoint could not convert this deck: {}. Try LibreOffice in Settings.",
-                    fs::read_to_string(&errpath)
-                        .unwrap_or_default()
-                        .chars()
-                        .take(250)
-                        .collect::<String>()
-                ))
-            }
-            None if start.elapsed() > Duration::from_secs(180) => {
-                let _ = child.kill();
-                let _ = child.wait();
-                return Err("PowerPoint timed out. Close its dialog and try LibreOffice.".into());
-            }
-            _ => thread::sleep(Duration::from_millis(40)),
         }
     }
 }

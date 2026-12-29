@@ -245,14 +245,16 @@ fn place_hall(app: &tauri::AppHandle, m: &Monitor) -> Result<(), String> {
     let hall = if let Some(w) = app.get_webview_window("hall") {
         w
     } else {
-        WebviewWindowBuilder::new(app, "hall", WebviewUrl::App("index.html?hall=1".into()))
-            .title("Hall Presenter — Hall")
-            .decorations(false)
-            .visible(false)
-            .background_color(tauri::window::Color(0, 0, 0, 255))
-            .inner_size(m.width as f64 / m.scale, m.height as f64 / m.scale)
-            .build()
-            .map_err(|e| e.to_string())?
+        let builder =
+            WebviewWindowBuilder::new(app, "hall", WebviewUrl::App("index.html?hall=1".into()))
+                .title("Hall Presenter — Hall")
+                .decorations(false)
+                .visible(false)
+                .background_color(tauri::window::Color(0, 0, 0, 255))
+                .inner_size(m.width as f64 / m.scale, m.height as f64 / m.scale);
+        #[cfg(windows)]
+        let builder = builder.additional_browser_args("--autoplay-policy=no-user-gesture-required");
+        builder.build().map_err(|e| e.to_string())?
     };
     hall.set_fullscreen(false).map_err(|e| e.to_string())?;
     hall.set_position(PhysicalPosition::new(m.x, m.y))
@@ -443,7 +445,8 @@ fn main() {
                     let _ = handle.emit_to("main", "hall-disconnected", true);
                     *was = false;
                 } else if let Some(m) = found {
-                    if !*was && place_hall(&handle, m).is_ok() {
+                    let reconnect = state.session.lock().unwrap()["settings"]["reconnect"] != false;
+                    if !*was && reconnect && place_hall(&handle, m).is_ok() {
                         let _ = handle.emit_to("main", "hall-reconnected", true);
                         *was = true;
                     }

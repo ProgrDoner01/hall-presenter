@@ -10,14 +10,19 @@ jobs:
   windows:
     runs-on: windows-2022
     timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}/Documents/Hall Presenter
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: Documents/Hall Presenter
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: src-tauri
+          workspaces: Documents/Hall Presenter/src-tauri
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -40,6 +45,17 @@ jobs:
           Pop-Location
           node --check ui/app.js
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Frontend rules and full browser interaction scenarios
+        shell: pwsh
+        run: |
+          npm ci
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npx playwright install chromium
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run test:browser
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Build offline per-user USB setup
         shell: pwsh
         run: ./scripts/build-windows.ps1 -SkipPrepare
@@ -51,6 +67,6 @@ jobs:
         with:
           name: Hall-Presenter-Windows-x64
           path: |
-            src-tauri/target/**/release/bundle/nsis/*-setup.exe
-            test-output/
+            Documents/Hall Presenter/src-tauri/target/**/release/bundle/nsis/*-setup.exe
+            Documents/Hall Presenter/test-output/
           if-no-files-found: warn

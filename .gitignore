@@ -13,3 +13,4 @@ release/
 
 .windows-downloads/
 build-logs/
+\ntest-output/\nnode_modules/\n
