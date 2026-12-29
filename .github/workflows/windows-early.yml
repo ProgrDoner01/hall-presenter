@@ -1,8 +1,14 @@
 name: EARLY Windows setup - no LibreOffice
 on:
   workflow_dispatch:
+    inputs:
+      reuse_run:
+        description: 'Optional unchanged EARLY setup artifact run; rejects application/source changes'
+        type: string
+        default: ''
 permissions:
   contents: write
+  actions: read
 jobs:
   early:
     runs-on: windows-2022
@@ -15,35 +21,66 @@ jobs:
         with:
           path: Documents/Hall Presenter
       - uses: dtolnay/rust-toolchain@stable
+        if: inputs.reuse_run == ''
       - uses: Swatinem/rust-cache@v2
+        if: inputs.reuse_run == ''
         with:
           workspaces: Documents/Hall Presenter/src-tauri
           shared-key: windows-release
           cache-on-failure: true
       - uses: actions/setup-node@v4
+        if: inputs.reuse_run == ''
         with:
           node-version: '22'
       - uses: actions/cache@v4
+        if: inputs.reuse_run == ''
         with:
           path: Documents/Hall Presenter/.windows-downloads
           key: windows-converters-${{ hashFiles('Documents/Hall Presenter/WINDOWS-DEPENDENCIES.json') }}
           restore-keys: windows-converters-
       - name: Prepare verified build inputs
+        if: inputs.reuse_run == ''
         shell: pwsh
         run: ./scripts/prepare-windows-resources.ps1
       - name: Build single offline EARLY setup without LibreOffice
         id: build
+        if: inputs.reuse_run == ''
         shell: pwsh
         run: ./scripts/build-windows-early.ps1
+      - uses: actions/download-artifact@v4
+        if: inputs.reuse_run != ''
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.reuse_run }}
+          name: EARLY-No-LibreOffice-Windows-x64
+          path: Documents/Hall Presenter/reuse
+      - name: Reuse setup only when application and packaging inputs are unchanged
+        id: reuse
+        if: inputs.reuse_run != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REUSE_RUN: ${{ inputs.reuse_run }}
+        run: |
+          $old = gh run view $env:REUSE_RUN --json headSha --jq .headSha
+          if ($LASTEXITCODE) { throw 'Cannot identify original setup source.' }
+          git fetch origin $old --depth=1
+          if ($LASTEXITCODE) { throw 'Cannot fetch original setup source.' }
+          git diff --exit-code $old HEAD -- ui src-tauri scripts/prepare-windows-resources.ps1 scripts/pack-windows-resources.ps1 scripts/build-windows-early.ps1 WINDOWS-DEPENDENCIES.json
+          if ($LASTEXITCODE) { throw 'Application or packaging changed: leave reuse_run empty and rebuild.' }
+          $dest = './src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis'
+          New-Item -ItemType Directory -Force $dest | Out-Null
+          Copy-Item './reuse/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*EARLY*setup.exe' $dest
+          Get-FileHash "$dest/*EARLY*setup.exe" -Algorithm SHA256
       - name: Install, real media and broken files, open native UI, uninstall
         id: smoke
-        if: always() && steps.build.outcome == 'success'
+        if: always() && (steps.build.outcome == 'success' || steps.reuse.outcome == 'success')
         shell: pwsh
         run: |
           $setup = Get-ChildItem ./src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*EARLY*setup.exe | Select-Object -First 1
           ./scripts/test-windows-setup.ps1 -Setup $setup.FullName -WithoutLibreOffice
       - name: Publish EARLY private prerelease even when smoke fails
-        if: always() && steps.build.outcome == 'success'
+        if: always() && (steps.build.outcome == 'success' || steps.reuse.outcome == 'success')
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -62,6 +99,7 @@ jobs:
           Windows install/open/media/broken-file/uninstall check: $env:SMOKE_RESULT. A failed check remains a red run; this is NOT the fully validated release. Physical dual monitors, sound, clean standard-user offline installation and four-hour stability are not established.
 
           Build/test log: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          Reused unchanged setup from run (blank means freshly built): ${{ inputs.reuse_run }}
           Setup bytes: $($setup.Length)
           SHA256: $hash
           "@

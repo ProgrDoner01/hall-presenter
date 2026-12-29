@@ -28,6 +28,8 @@ if (!$items.Count -or $items[0].pages.Count -lt 2) { throw 'The test document wa
 @{items=$items;settings=@{hallOn=$false;keepAwake=$false;playlistName='Windows native validation';theme='dark'};live=@{itemId=$null;page=0;mode='black';volume=0}} |
     ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $sessionPath -Encoding utf8NoBOM
 $app = $null
+$oldBrowserArgs = $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS
+$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "$oldBrowserArgs --force-renderer-accessibility"
 function Capture([string]$Name) {
     $app.Refresh()
     $handle = $app.MainWindowHandle
@@ -63,13 +65,26 @@ try {
     Start-Sleep -Seconds 3
     Capture 'windows-operator.png'
     $root=[Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
-    $buttons=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::Button))
-    $names=@($buttons | ForEach-Object { $_.Current.Name })
-    $names | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $OutputDir 'windows-accessible-buttons.json')
-    $settings=$buttons | Where-Object {$_.Current.Name -eq 'Settings'} | Select-Object -First 1
+    # UIA's first query activates Chromium accessibility asynchronously. Wait for
+    # its real tree instead of assuming it exists as soon as pixels are drawn.
+    $settings=$null
+    $deadline=[DateTime]::UtcNow.AddSeconds(30)
+    do {
+        $buttons=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ControlTypeProperty,[Windows.Automation.ControlType]::Button))
+        $names=@($buttons | ForEach-Object { $_.Current.Name })
+        ConvertTo-Json -InputObject $names | Set-Content -LiteralPath (Join-Path $OutputDir 'windows-accessible-buttons.json')
+        $settings=$buttons | Where-Object {$_.Current.Name -eq 'Settings' -and !$_.Current.IsOffscreen} | Select-Object -First 1
+        if (!$settings) { Start-Sleep -Milliseconds 250 }
+    } while (!$settings -and [DateTime]::UtcNow -lt $deadline)
     if ($settings) {
         $settings.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
-        Start-Sleep -Seconds 2
+        $screens=$null
+        $deadline=[DateTime]::UtcNow.AddSeconds(15)
+        do {
+            $screens=$root.FindFirst([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty,'Screens'))
+            if (!$screens -or $screens.Current.IsOffscreen) { Start-Sleep -Milliseconds 250 }
+        } while ((!$screens -or $screens.Current.IsOffscreen) -and [DateTime]::UtcNow -lt $deadline)
+        if (!$screens -or $screens.Current.IsOffscreen) { throw 'Settings was invoked but its actual Screens tab did not become visible.' }
         Capture 'windows-settings.png'
         'Opened the installed app and invoked its real Settings control through Windows UI Automation. Two screens, PowerPoint COM and sound are not covered here.' |
             Set-Content -LiteralPath (Join-Path $OutputDir 'windows-native-ui.txt')
@@ -77,6 +92,7 @@ try {
         throw 'Windows UI Automation did not find the actual Settings button.'
     }
 } finally {
+    $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = $oldBrowserArgs
     if ($app -and !$app.HasExited) { Stop-Process -Id $app.Id -Force }
     if ($null -ne $original) { [IO.File]::WriteAllBytes($sessionPath,$original) }
     elseif (Test-Path -LiteralPath $sessionPath) { Remove-Item -LiteralPath $sessionPath -Force }
