@@ -280,6 +280,9 @@ fn prepare_inner(
                     );
                 }
                 if !converted {
+                    if executable("libreoffice").is_none() {
+                        return Err("PowerPoint could not convert this deck and LibreOffice is not available. The EARLY edition does not include LibreOffice: install Microsoft PowerPoint, use the full offline edition, or export the slides as PDF.".into());
+                    }
                     let profile = dir.join("office-profile");
                     run_tool(
                         "libreoffice",

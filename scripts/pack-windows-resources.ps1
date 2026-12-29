@@ -1,4 +1,4 @@
-param([string]$SourceDir = (Split-Path -Parent $PSScriptRoot))
+param([string]$SourceDir = (Split-Path -Parent $PSScriptRoot), [switch]$WithoutLibreOffice)
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 $SourceDir = (Resolve-Path -LiteralPath $SourceDir).Path
@@ -18,7 +18,8 @@ if (!$bootstrap) {
 $helperDir = Join-Path $cache "7zip-extra"
 & $bootstrapExe x -y "-o$helperDir" $extra | Out-Host
 if ($LASTEXITCODE) { throw "Cannot extract the pinned 7-Zip helper." }
-$dest = Join-Path $SourceDir "src-tauri\resources\windows-bundle"
+$bundleDir = if ($WithoutLibreOffice) { "windows-bundle-early" } else { "windows-bundle" }
+$dest = Join-Path $SourceDir "src-tauri\resources\$bundleDir"
 $raw = Join-Path $SourceDir "src-tauri\resources\windows"
 $null = New-Item -ItemType Directory -Force -Path $dest
 Copy-Item -LiteralPath (Join-Path $helperDir "x64\7za.exe") -Destination $dest -Force
@@ -35,7 +36,9 @@ $archive = Join-Path $dest "tools.7z"
 if (Test-Path -LiteralPath $archive) { Remove-Item -LiteralPath $archive -Force }
 Push-Location -LiteralPath $raw
 try {
-    & (Join-Path $dest "7za.exe") a -t7z -mx=3 -mmt=2 $archive ".\*" | Out-Host
+    $arguments = @("a", "-t7z", "-mx=3", "-mmt=2", $archive, ".\*")
+    if ($WithoutLibreOffice) { $arguments += "-xr!LibreOffice" }
+    & (Join-Path $dest "7za.exe") @arguments | Out-Host
     if ($LASTEXITCODE) { throw "Cannot compress offline converter tree." }
 } finally { Pop-Location }
 & (Join-Path $dest "7za.exe") t $archive | Out-Host

@@ -1,0 +1,80 @@
+name: EARLY Windows setup - no LibreOffice
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  early:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}/Documents/Hall Presenter
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Documents/Hall Presenter
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Documents/Hall Presenter/src-tauri
+          shared-key: windows-release
+          cache-on-failure: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: Documents/Hall Presenter/.windows-downloads
+          key: windows-converters-${{ hashFiles('Documents/Hall Presenter/WINDOWS-DEPENDENCIES.json') }}
+          restore-keys: windows-converters-
+      - name: Prepare verified build inputs
+        shell: pwsh
+        run: ./scripts/prepare-windows-resources.ps1
+      - name: Build single offline EARLY setup without LibreOffice
+        id: build
+        shell: pwsh
+        run: ./scripts/build-windows-early.ps1
+      - name: Install, real media and broken files, open native UI, uninstall
+        id: smoke
+        if: always() && steps.build.outcome == 'success'
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem ./src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*EARLY*setup.exe | Select-Object -First 1
+          ./scripts/test-windows-setup.ps1 -Setup $setup.FullName -WithoutLibreOffice
+      - name: Publish EARLY private prerelease even when smoke fails
+        if: always() && steps.build.outcome == 'success'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SMOKE_RESULT: ${{ steps.smoke.outcome }}
+        run: |
+          $tag = "early-no-libreoffice-${{ github.run_number }}"
+          $setup = Get-ChildItem ./src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*EARLY*setup.exe | Select-Object -First 1
+          $hash = (Get-FileHash $setup.FullName -Algorithm SHA256).Hash
+          $notes = @"
+          EARLY version — LibreOffice is NOT included. Keep this repository private.
+
+          Copy the setup EXE to USB, run on Windows 10/11 x64, install for your current user. WebView2 and PDF/media tools are embedded for offline setup; no administrator request is intended. Unsigned application: your organisation may require approval.
+
+          PPT/PPTX requires installed Microsoft PowerPoint (or a separately installed LibreOffice). No real PowerPoint conversion has been tested yet. Export slides as PDF if PowerPoint is absent. PDF uses Poppler, not PDFium.
+
+          Windows install/open/media/broken-file/uninstall check: $env:SMOKE_RESULT. A failed check remains a red run; this is NOT the fully validated release. Physical dual monitors, sound, clean standard-user offline installation and four-hour stability are not established.
+
+          Build/test log: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          Setup bytes: $($setup.Length)
+          SHA256: $hash
+          "@
+          $notes | Set-Content early-release-notes.txt
+          gh release create $tag $setup.FullName --target ${{ github.sha }} --prerelease --title "EARLY 0.1.0 — NO LibreOffice" --notes-file early-release-notes.txt
+          if ($LASTEXITCODE) { throw "Could not publish EARLY setup." }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: EARLY-No-LibreOffice-Windows-x64
+          path: |
+            Documents/Hall Presenter/src-tauri/target/**/release/bundle/nsis/*EARLY*setup.exe
+            Documents/Hall Presenter/src-tauri/target/x86_64-pc-windows-msvc/release/hall-presenter.exe
+            Documents/Hall Presenter/build-logs/windows/
+            Documents/Hall Presenter/test-output/
+          if-no-files-found: warn

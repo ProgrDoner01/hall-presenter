@@ -1,7 +1,8 @@
 param(
     [Parameter(Mandatory=$true)][string]$Setup,
     [string]$SourceDir = (Split-Path -Parent $PSScriptRoot),
-    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA "Programs\Hall Presenter Setup Smoke Space")
+    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA "Programs\Hall Presenter Setup Smoke Space"),
+    [switch]$WithoutLibreOffice
 )
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
@@ -18,14 +19,19 @@ try {
     if (!$proc.WaitForExit(900000)) { throw "Setup did not complete within 15 minutes." }
     if ($proc.ExitCode -ne 0) { throw "Setup exited with $($proc.ExitCode)" }
     $exe = Join-Path $InstallDir "hall-presenter.exe"
-    foreach ($relative in @("hall-presenter.exe", "tools\pdfinfo.exe", "tools\pdftoppm.exe", "tools\ffprobe.exe", "tools\ffmpeg.exe", "tools\LibreOffice\program\soffice.exe", "tools\THIRD-PARTY-NOTICES.md")) {
+    $required = @("hall-presenter.exe", "tools\pdfinfo.exe", "tools\pdftoppm.exe", "tools\ffprobe.exe", "tools\ffmpeg.exe", "tools\THIRD-PARTY-NOTICES.md")
+    if (!$WithoutLibreOffice) { $required += "tools\LibreOffice\program\soffice.exe" }
+    foreach ($relative in $required) {
         if (!(Test-Path -LiteralPath (Join-Path $InstallDir $relative))) { throw "Installed file missing: $relative" }
     }
     $stdout = Join-Path $logs "diagnostics.json"
     $proc = Start-Process -FilePath $exe -ArgumentList "--diagnostics" -Wait -PassThru -NoNewWindow -RedirectStandardOutput $stdout -RedirectStandardError (Join-Path $logs "diagnostics.stderr")
     if ($proc.ExitCode) { throw "Installed executable diagnostics failed." }
     $diagnostics = Get-Content -Raw -LiteralPath $stdout | ConvertFrom-Json
-    foreach ($name in @("pdfinfo", "pdftoppm", "ffprobe", "ffmpeg", "libreoffice")) {
+    $tools = @("pdfinfo", "pdftoppm", "ffprobe", "ffmpeg")
+    if (!$WithoutLibreOffice) { $tools += "libreoffice" }
+    if ($WithoutLibreOffice -and (Test-Path -LiteralPath (Join-Path $InstallDir "tools\LibreOffice"))) { throw "EARLY setup unexpectedly included LibreOffice." }
+    foreach ($name in $tools) {
         if (!$diagnostics.$name -or !$diagnostics.$name.StartsWith($InstallDir, [StringComparison]::OrdinalIgnoreCase)) {
             throw "Installed executable resolved external $name instead of its bundled tools."
         }
@@ -35,6 +41,13 @@ try {
         foreach ($file in Get-ChildItem -LiteralPath (Join-Path $SourceDir "tests\fixtures\$category") -File) {
             $out = Join-Path $logs "$category-$($file.Name).json"
             $proc = Start-Process -FilePath $exe -ArgumentList @("--check-media", ('"' + $file.FullName + '"')) -Wait -PassThru -NoNewWindow -RedirectStandardOutput $out -RedirectStandardError (Join-Path $logs "$category-$($file.Name).stderr")
+            if ($WithoutLibreOffice -and $category -eq "valid" -and $file.Extension -in @(".ppt", ".pptx")) {
+                if (!$proc.ExitCode) { throw "Unexpected PowerPoint success on the no-Office runner; add a real Office verification before claiming this." }
+                $errorText = Get-Content -Raw -LiteralPath $out
+                if ($errorText -notmatch "EARLY edition does not include LibreOffice") { throw "Missing clear PowerPoint/LibreOffice requirement for $($file.Name)." }
+                Write-Host "Expected clear no-Office message for $($file.Name); actual PowerPoint conversion not tested."
+                continue
+            }
             if ($category -eq "valid" -and $proc.ExitCode) { throw "Installed media failed: $($file.Name)" }
             if ($category -eq "broken" -and !$proc.ExitCode) { throw "Installed media accepted broken: $($file.Name)" }
             if ($file.Name -eq "navigation-200-pages.pdf") {
@@ -43,12 +56,18 @@ try {
             }
         }
     }
-    & (Join-Path $SourceDir "tests\capture-windows-ui.ps1") -Executable $exe -PreparedPptx (Join-Path $logs "valid-forum-slides.pptx.json") -OutputDir (Join-Path $SourceDir "test-output\native-windows")
+    $preparedDocument = if ($WithoutLibreOffice) { "valid-forum-handout.pdf.json" } else { "valid-forum-slides.pptx.json" }
+    & (Join-Path $SourceDir "tests\capture-windows-ui.ps1") -Executable $exe -PreparedPptx (Join-Path $logs $preparedDocument) -OutputDir (Join-Path $SourceDir "test-output\native-windows")
     Write-Host "Installed-layout media smoke passed. This does not prove a standard-user clean Windows PC, absent-WebView installation, PowerPoint COM, physical dual monitors, latency, or four-hour stability."
 } finally {
     if (Test-Path -LiteralPath $InstallDir) {
         $uninstaller = Join-Path $InstallDir "uninstall.exe"
-        if (Test-Path -LiteralPath $uninstaller) { Start-Process -FilePath $uninstaller -ArgumentList "/S" -Wait }
+        if (Test-Path -LiteralPath $uninstaller) {
+            Start-Process -FilePath $uninstaller -ArgumentList "/S" -Wait
+            $deadline = [DateTime]::UtcNow.AddSeconds(45)
+            while ((Test-Path -LiteralPath (Join-Path $InstallDir "tools")) -and [DateTime]::UtcNow -lt $deadline) { Start-Sleep -Milliseconds 500 }
+            if (Test-Path -LiteralPath (Join-Path $InstallDir "tools")) { throw "Uninstall left the expanded converter tree behind." }
+        }
     }
     if (Test-Path Env:HALL_TEST_CACHE) {
         if (Test-Path -LiteralPath $env:HALL_TEST_CACHE) { Remove-Item -LiteralPath $env:HALL_TEST_CACHE -Recurse -Force }

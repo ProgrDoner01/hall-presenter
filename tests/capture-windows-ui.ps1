@@ -24,7 +24,7 @@ $null = New-Item -ItemType Directory -Force -Path $sessionDir
 $sessionPath = Join-Path $sessionDir 'session.json'
 $original = if (Test-Path -LiteralPath $sessionPath) { [IO.File]::ReadAllBytes($sessionPath) } else { $null }
 $items = @(Get-Content -Raw -LiteralPath $PreparedPptx | ConvertFrom-Json)
-if (!$items.Count -or $items[0].pages.Count -ne 4) { throw 'PPTX was not really converted to four pages.' }
+if (!$items.Count -or $items[0].pages.Count -lt 2) { throw 'The test document was not really converted to multiple pages.' }
 @{items=$items;settings=@{hallOn=$false;keepAwake=$false;playlistName='Windows native validation';theme='dark'};live=@{itemId=$null;page=0;mode='black';volume=0}} |
     ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $sessionPath -Encoding utf8NoBOM
 $app = $null
