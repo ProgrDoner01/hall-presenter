@@ -16,6 +16,7 @@ public class HallNativeCapture {
     [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h,IntPtr dc,uint flags);
     [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h,int command);
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+    [DllImport("dwmapi.dll")] public static extern int DwmFlush();
 }
 '@
 $null = New-Item -ItemType Directory -Force -Path $OutputDir
@@ -29,8 +30,11 @@ if (!$items.Count -or $items[0].pages.Count -lt 2) { throw 'The test document wa
     ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $sessionPath -Encoding utf8NoBOM
 $app = $null
 $oldBrowserArgs = $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS
-$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "$oldBrowserArgs --force-renderer-accessibility"
-function Capture([string]$Name) {
+$oldProfile = $env:WEBVIEW2_USER_DATA_FOLDER
+$profiles = Join-Path $env:TEMP ('Hall UI startup ' + [guid]::NewGuid())
+$measurements = @()
+$failures = @()
+function Capture([string]$Name, $Anchor = $null) {
     $app.Refresh()
     $handle = $app.MainWindowHandle
     if (!$handle) { throw 'The installed app did not create a native window.' }
@@ -40,30 +44,58 @@ function Capture([string]$Name) {
     if ($w -lt 800 -or $h -lt 600) { throw "Unexpected window size ${w}x${h}." }
     $bitmap = New-Object Drawing.Bitmap($w,$h)
     $g = [Drawing.Graphics]::FromImage($bitmap)
-    $dc = $g.GetHdc()
-    try { $printed=[HallNativeCapture]::PrintWindow($handle,$dc,2) } finally { $g.ReleaseHdc($dc) }
-    if (!$printed) { $g.CopyFromScreen($rect.L,$rect.T,0,0,$bitmap.Size) }
-    $colors = New-Object 'Collections.Generic.HashSet[int]'
-    for ($x=0;$x -lt $w;$x+=11) { for ($y=0;$y -lt $h;$y+=11) { [void]$colors.Add($bitmap.GetPixel($x,$y).ToArgb()) } }
-    if ($colors.Count -lt 25) {
-        $g.CopyFromScreen($rect.L,$rect.T,0,0,$bitmap.Size)
-        for ($x=0;$x -lt $w;$x+=11) { for ($y=0;$y -lt $h;$y+=11) { [void]$colors.Add($bitmap.GetPixel($x,$y).ToArgb()) } }
-    }
-    $bitmap.Save((Join-Path $OutputDir $Name),[Drawing.Imaging.ImageFormat]::Png)
-    $g.Dispose();$bitmap.Dispose()
-    if ($colors.Count -lt 25) { throw 'Native capture appears blank; this runner may have no interactive desktop.' }
-    Write-Host "Native Windows capture $Name ${w}x${h}; $($colors.Count) sampled colours."
+    try {
+        $painted=$false
+        $deadline=[DateTime]::UtcNow.AddSeconds(15)
+        do {
+            foreach ($method in @('PrintWindow','CopyFromScreen')) {
+                [void][HallNativeCapture]::DwmFlush()
+                if ($method -eq 'PrintWindow') {
+                    $dc=$g.GetHdc()
+                    try { [void][HallNativeCapture]::PrintWindow($handle,$dc,2) } finally { $g.ReleaseHdc($dc) }
+                } else { $g.CopyFromScreen($rect.L,$rect.T,0,0,$bitmap.Size) }
+                $colors=New-Object 'Collections.Generic.HashSet[int]'
+                for ($x=0;$x -lt $w;$x+=11) { for ($y=0;$y -lt $h;$y+=11) { [void]$colors.Add($bitmap.GetPixel($x,$y).ToArgb()) } }
+                $painted=$colors.Count -ge 80
+                if ($Anchor) {
+                    # The actual Add files button is light on dark. Require its
+                    # pixels inside its real UIA bounds, not title-bar colours.
+                    $bounds=$Anchor.Current.BoundingRectangle
+                    $bright=0; $samples=0
+                    for ($x=[int]($bounds.Left-$rect.L+4);$x -lt $bounds.Right-$rect.L-4;$x+=3) {
+                        for ($y=[int]($bounds.Top-$rect.T+4);$y -lt $bounds.Bottom-$rect.T-4;$y+=3) {
+                            if ($x -ge 0 -and $x -lt $w -and $y -ge 0 -and $y -lt $h) {
+                                $p=$bitmap.GetPixel($x,$y);$samples++
+                                if ($p.R -gt 160 -and $p.G -gt 160 -and $p.B -gt 150) { $bright++ }
+                            }
+                        }
+                    }
+                    $painted=$painted -and $samples -gt 20 -and $bright -gt $samples*0.2
+                }
+                if ($painted) { break }
+            }
+            if (!$painted) { Start-Sleep -Milliseconds 250 }
+        } while (!$painted -and [DateTime]::UtcNow -lt $deadline)
+        $bitmap.Save((Join-Path $OutputDir $Name),[Drawing.Imaging.ImageFormat]::Png)
+        if (!$painted) { throw "Native capture $Name did not contain the drawn usable UI (method $method)." }
+        Write-Host "Native Windows capture $Name ${w}x${h}; $($colors.Count) sampled colours; $method."
+    } finally { $g.Dispose();$bitmap.Dispose() }
 }
-try {
-    $app=Start-Process -FilePath $Executable -PassThru
-    [void]$app.WaitForInputIdle(30000)
-    Start-Sleep -Seconds 10
-    $app.Refresh()
-    if ($app.HasExited) { throw 'Installed app exited while opening its real UI.' }
-    [void][HallNativeCapture]::ShowWindow($app.MainWindowHandle,3)
-    [void][HallNativeCapture]::SetForegroundWindow($app.MainWindowHandle)
-    Start-Sleep -Seconds 3
-    Capture 'windows-operator.png'
+function Wait-Control([string]$Name, [int]$Seconds=45) {
+    $deadline=[DateTime]::UtcNow.AddSeconds($Seconds)
+    do {
+        $app.Refresh()
+        if ($app.HasExited) { throw "App exited before $Name became usable." }
+        if ($app.MainWindowHandle) {
+            $root=[Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
+            $control=$root.FindFirst([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty,$Name))
+            if ($control -and !$control.Current.IsOffscreen -and $control.Current.IsEnabled) { return $control }
+        }
+        Start-Sleep -Milliseconds 250
+    } while ([DateTime]::UtcNow -lt $deadline)
+    throw "Real $Name control did not become usable within $Seconds seconds."
+}
+function Check-Settings {
     $root=[Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
     # UIA's first query activates Chromium accessibility asynchronously. Wait for
     # its real tree instead of assuming it exists as soon as pixels are drawn.
@@ -91,9 +123,47 @@ try {
     } else {
         throw 'Windows UI Automation did not find the actual Settings button.'
     }
+}
+try {
+    # "Cold" means a new isolated WebView2 profile, not an OS disk-cache flush.
+    # Each corresponding second start reuses that exact profile.
+    foreach ($mode in @('normal','forced-accessibility')) {
+        $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = if ($mode -eq 'normal') { $oldBrowserArgs } else { "$oldBrowserArgs --force-renderer-accessibility" }
+        $env:WEBVIEW2_USER_DATA_FOLDER = Join-Path $profiles $mode
+        foreach ($start in @('cold-profile','second-start')) {
+            $clock=[Diagnostics.Stopwatch]::StartNew()
+            $controlMs=$null
+            try {
+                $app=Start-Process -FilePath $Executable -PassThru
+                [void]$app.WaitForInputIdle(30000)
+                $add=Wait-Control 'Add files'
+                $controlMs=$clock.ElapsedMilliseconds
+                [void][HallNativeCapture]::ShowWindow($app.MainWindowHandle,3)
+                [void][HallNativeCapture]::SetForegroundWindow($app.MainWindowHandle)
+                $name="windows-launch-$mode-$start.png"
+                Capture $name $add
+                $paintMs=$clock.ElapsedMilliseconds
+                $measurements += @{mode=$mode;start=$start;controlReadyMs=$controlMs;usablePaintMs=$paintMs;status='passed';screenshot=$name}
+                Write-Host "STARTUP $mode $start control=${controlMs}ms usable-paint=${paintMs}ms"
+                if ($mode -eq 'normal' -and $start -eq 'cold-profile') {
+                    Copy-Item -LiteralPath (Join-Path $OutputDir $name) -Destination (Join-Path $OutputDir 'windows-operator.png') -Force
+                    Check-Settings
+                }
+            } catch {
+                $failures += "$mode $start : $_"
+                $measurements += @{mode=$mode;start=$start;controlReadyMs=$controlMs;elapsedMs=$clock.ElapsedMilliseconds;status='failed';error="$_"}
+            } finally {
+                if ($app -and !$app.HasExited) { Stop-Process -Id $app.Id -Force; [void]$app.WaitForExit(5000) }
+                $app=$null
+                $measurements | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $OutputDir 'windows-startup.json')
+            }
+        }
+    }
+    if ($failures.Count) { throw ($failures -join "`n") }
 } finally {
     $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = $oldBrowserArgs
-    if ($app -and !$app.HasExited) { Stop-Process -Id $app.Id -Force }
+    $env:WEBVIEW2_USER_DATA_FOLDER = $oldProfile
+    if (Test-Path -LiteralPath $profiles) { Remove-Item -LiteralPath $profiles -Recurse -Force -ErrorAction SilentlyContinue }
     if ($null -ne $original) { [IO.File]::WriteAllBytes($sessionPath,$original) }
     elseif (Test-Path -LiteralPath $sessionPath) { Remove-Item -LiteralPath $sessionPath -Force }
 }

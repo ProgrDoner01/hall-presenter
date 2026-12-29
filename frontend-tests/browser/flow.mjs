@@ -30,11 +30,12 @@ const tests = {
   },
   async 'freeze captures an animated GIF frame'() {
     const s=seed(); s.items[0]={...s.items[1],id:'a',name:'Animation.gif',path:'animation.gif',pages:['animation.gif']};s.live={itemId:'a',page:0};
-    const x=await open(b,{state:s});await x.p.keyboard.press('f');await x.p.waitForTimeout(100);
+    const x=await open(b,{state:s});await x.p.keyboard.press('f');
+    await x.H.waitForFunction(()=>document.querySelectorAll('.st-c canvas').length===1,{},{timeout:1000});
     assert.equal(await x.H.locator('.st-c canvas').count(),1);
     const a=await x.H.evaluate(()=>document.querySelector('.st-c canvas').toDataURL());
     await x.p.waitForTimeout(500);assert.equal(await x.H.evaluate(()=>document.querySelector('.st-c canvas').toDataURL()),a);
-    await x.p.keyboard.press('f');await x.p.waitForTimeout(100);assert.equal(await x.H.locator('.st-c canvas').count(),0);return x;
+    await x.p.keyboard.press('f');await x.H.waitForFunction(()=>document.querySelectorAll('.st-c canvas').length===0,{},{timeout:1000});assert.equal(await x.H.locator('.st-c canvas').count(),0);return x;
   },
   async 'select, group drag, duplicate, remove, undo, search'() {
     const x = await open(b); const ids = () => x.p.$$eval('.row[data-id]', r => r.map(e => e.dataset.id[0]).join(''));

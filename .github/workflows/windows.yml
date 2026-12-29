@@ -1,11 +1,17 @@
 name: Windows setup and complete checks
 on:
   workflow_dispatch:
+    inputs:
+      reuse_run:
+        description: 'Optional full setup artifact run; rejects changed app/packaging inputs'
+        type: string
+        default: ''
   push:
     branches: [main, master]
   pull_request:
 permissions:
   contents: read
+  actions: read
 jobs:
   frontend:
     runs-on: ubuntu-24.04
@@ -76,6 +82,7 @@ jobs:
           shared-key: windows-release
           cache-on-failure: true
       - uses: actions/setup-node@v4
+        if: inputs.reuse_run == ''
         with:
           node-version: '22'
       - uses: actions/cache@v4
@@ -87,13 +94,44 @@ jobs:
         run: ./scripts/prepare-windows-resources.ps1
       - name: Release-mode unit and real-format tests, then build offline setup
         id: setup
+        if: inputs.reuse_run == ''
         shell: pwsh
         run: ./scripts/build-windows.ps1 -SkipPrepare
+      - uses: actions/download-artifact@v4
+        if: inputs.reuse_run != ''
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.reuse_run }}
+          name: Hall-Presenter-Windows-x64
+          path: Documents/Hall Presenter/reuse
+      - name: Reuse unchanged full setup and executable; rerun all release tests
+        id: reuse
+        if: inputs.reuse_run != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REUSE_RUN: ${{ inputs.reuse_run }}
+        run: |
+          $old = gh run view $env:REUSE_RUN --json headSha --jq .headSha
+          if ($LASTEXITCODE) { throw 'Cannot identify original full setup source.' }
+          git fetch origin $old --depth=1
+          if ($LASTEXITCODE) { throw 'Cannot fetch original full setup source.' }
+          git diff --exit-code $old HEAD -- ui src-tauri scripts/prepare-windows-resources.ps1 scripts/pack-windows-resources.ps1 scripts/build-windows.ps1 WINDOWS-DEPENDENCIES.json
+          if ($LASTEXITCODE) { throw 'App or packaging changed: leave reuse_run empty and rebuild.' }
+          $dest = './src-tauri/target/x86_64-pc-windows-msvc/release'
+          New-Item -ItemType Directory -Force "$dest/bundle/nsis" | Out-Null
+          Copy-Item './reuse/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*setup.exe' "$dest/bundle/nsis"
+          Copy-Item './reuse/src-tauri/target/x86_64-pc-windows-msvc/release/hall-presenter.exe' $dest
+          Get-FileHash "$dest/bundle/nsis/*setup.exe" -Algorithm SHA256
+          $env:PATH = "$PWD/src-tauri/resources/windows;$PWD/src-tauri/resources/windows/bin;$PWD/src-tauri/resources/windows/LibreOffice/program;$env:PATH"
+          $env:HALL_FIXTURES = "$PWD/tests/fixtures"
+          cargo test --release --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc --locked
+          if ($LASTEXITCODE) { throw 'Release-mode unit/media tests failed.' }
       - name: Real Windows runtime media and broken-file checks
         shell: pwsh
         run: ./tests/windows-smoke.ps1 -Executable ./src-tauri/target/x86_64-pc-windows-msvc/release/hall-presenter.exe
       - name: Install into a path with spaces, verify bundled converters, open native UI
-        if: always() && steps.setup.outcome == 'success'
+        if: always() && (steps.setup.outcome == 'success' || steps.reuse.outcome == 'success')
         shell: pwsh
         run: |
           $setup = Get-ChildItem -LiteralPath ./src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis -Filter '*setup.exe' | Select-Object -First 1
@@ -109,3 +147,33 @@ jobs:
             Documents/Hall Presenter/test-output/
             Documents/Hall Presenter/build-logs/windows/
           if-no-files-found: warn
+  publish:
+    needs: [frontend, rust-checks, setup]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Hall-Presenter-Windows-x64
+          path: full-release
+      - name: Publish the full offline setup only after every job is green
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          setup=$(find full-release -name '*setup.exe' -type f | head -1)
+          test -n "$setup"
+          sha256sum "$setup" > full-setup-SHA256.txt
+          cat > full-release-notes.txt <<'NOTES'
+          Full offline edition — includes LibreOffice, Poppler PDF tools, media tools and WebView2. Windows 10/11 x64; current-user installation, no network download intended. Copy the single setup EXE to USB and run it on the hall PC. This unsigned application may require approval under your organisation's policy.
+
+          Real Windows Server 2022 checks passed: release Rust unit/media tests, bundled tool resolution, all requested valid formats through LibreOffice, malformed files, all 200 PDF pages, installed UI/Settings and uninstall cleanup. Frontend rule and browser checks also passed. Startup measurements and screenshots are in the run artifact.
+
+          Not established: real Microsoft PowerPoint conversion/fidelity, physical Windows extended displays/unplug/reconnect, sound hardware, clean standard-user/no-existing-WebView offline installation, actual 4K under-100ms end-to-end timing, or four-hour stability. LibreOffice is not pixel-identical to Microsoft PowerPoint; review every deck. Video/audio playback depends on Windows codecs.
+          NOTES
+          echo "Build/validation: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> full-release-notes.txt
+          echo "Bytes: $(stat -c %s "$setup")" >> full-release-notes.txt
+          cat full-setup-SHA256.txt >> full-release-notes.txt
+          gh release create "full-offline-${{ github.run_number }}" "$setup" full-setup-SHA256.txt --target "${{ github.sha }}" --prerelease --title "Full offline 0.1.0 — includes LibreOffice" --notes-file full-release-notes.txt
