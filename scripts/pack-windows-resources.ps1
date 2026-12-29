@@ -18,8 +18,7 @@ if (!$bootstrap) {
 $helperDir = Join-Path $cache "7zip-extra"
 & $bootstrapExe x -y "-o$helperDir" $extra | Out-Host
 if ($LASTEXITCODE) { throw "Cannot extract the pinned 7-Zip helper." }
-$bundleDir = if ($WithoutLibreOffice) { "windows-bundle-early" } else { "windows-bundle" }
-$dest = Join-Path $SourceDir "src-tauri\resources\$bundleDir"
+$dest = Join-Path $SourceDir "src-tauri\resources\windows-bundle"
 $raw = Join-Path $SourceDir "src-tauri\resources\windows"
 $null = New-Item -ItemType Directory -Force -Path $dest
 Copy-Item -LiteralPath (Join-Path $helperDir "x64\7za.exe") -Destination $dest -Force

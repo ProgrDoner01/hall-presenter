@@ -22,7 +22,7 @@ LibreOffice may render fonts, effects or layouts differently from Microsoft Powe
 
 ## Build from source on Windows
 
-The first source build needs internet and build tools. The resulting setup is intended for offline use. Use a developer machine with Rust stable, Microsoft Visual Studio 2022 C++ Build Tools + Windows SDK, Node.js 22, and PowerShell. The developer prerequisites may need administrator installation; the **finished setup does not**.
+The first source build needs internet and build tools. The resulting setup is intended for offline use. Use a developer machine with Rust stable, Microsoft Visual Studio 2022 C++ Build Tools + Windows SDK, Node.js 22, PowerShell and 7-Zip. The developer prerequisites may need administrator installation; the **finished setup does not**.
 
 ```powershell
 Set-Location "$HOME\Documents\Hall Presenter"
@@ -30,7 +30,9 @@ Set-Location "$HOME\Documents\Hall Presenter"
 .\scripts\build-windows.ps1 -SkipPrepare
 ```
 
-If PowerShell policy prevents local scripts, follow your organisation's normal signed-script / trusted-file policy. Do not weaken a managed policy. Build output is under `src-tauri\target\release\bundle\nsis`.
+If PowerShell policy prevents local scripts, follow your organisation's normal signed-script / trusted-file policy. Do not weaken a managed policy. Build output is under `src-tauri\target\x86_64-pc-windows-msvc\release\bundle\nsis`.
+
+The explicitly limited EARLY edition is built separately with `.\scripts\build-windows-early.ps1` after resource preparation. It omits LibreOffice; PPT/PPTX then needs installed Microsoft PowerPoint or a separate LibreOffice installation. PDF and image/media support is retained. The early workflow publishes a private prerelease even when a smoke check fails, retaining the red result; it is not the fully validated release.
 
 The resource-preparation script downloads versioned redistributable tools/runtime from their upstream projects and preserves notices. Resource binaries are deliberately not committed to Git. The source archive includes the preparation scripts, full application source, lockfile, original synthetic test media and licences; build output is excluded.
 
@@ -53,7 +55,10 @@ cargo fmt --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked -- --nocapture
 Pop-Location
-npm ci\nnpm test\nnpm run test:browser\nnode --check ui/app.js
+npm ci
+npm test
+npm run test:browser
+node --check ui/app.js
 .\tests\windows-smoke.ps1 -Executable .\src-tauri\target\release\hall-presenter.exe
 ```
 

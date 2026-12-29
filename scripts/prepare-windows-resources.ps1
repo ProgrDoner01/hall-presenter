@@ -8,6 +8,9 @@ $CacheDir = (Resolve-Path -LiteralPath $CacheDir).Path
 $manifest = Get-Content -Raw -LiteralPath (Join-Path $SourceDir "WINDOWS-DEPENDENCIES.json") | ConvertFrom-Json
 $dest = Join-Path $SourceDir "src-tauri\resources\windows"
 $null = New-Item -ItemType Directory -Force -Path $dest
+# tauri-build validates the platform resource directory even for cargo test/lint.
+# The actual verified archive is populated by pack-windows-resources before bundling.
+$null = New-Item -ItemType Directory -Force -Path (Join-Path $SourceDir "src-tauri\resources\windows-bundle")
 foreach ($name in @("libreoffice", "poppler", "ffmpeg", "sevenzip")) {
     $item = $manifest.$name
     $archive = Join-Path $CacheDir $item.archive
