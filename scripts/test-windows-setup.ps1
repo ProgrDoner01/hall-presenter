@@ -43,6 +43,7 @@ try {
             }
         }
     }
+    & (Join-Path $SourceDir "tests\capture-windows-ui.ps1") -Executable $exe -PreparedPptx (Join-Path $logs "valid-forum-slides.pptx.json") -OutputDir (Join-Path $SourceDir "test-output\native-windows")
     Write-Host "Installed-layout media smoke passed. This does not prove a standard-user clean Windows PC, absent-WebView installation, PowerPoint COM, physical dual monitors, latency, or four-hour stability."
 } finally {
     if (Test-Path -LiteralPath $InstallDir) {

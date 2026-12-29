@@ -47,7 +47,9 @@ pub fn save(dir: &Path, v: &Value) -> Result<(), String> {
     fs::write(&next, serde_json::to_vec(v).map_err(|e| e.to_string())?)
         .map_err(|e| e.to_string())?;
     // Flush before rename; keep the last fully valid version as a fallback.
-    fs::File::open(&next)
+    fs::OpenOptions::new()
+        .write(true)
+        .open(&next)
         .and_then(|f| f.sync_all())
         .map_err(|e| e.to_string())?;
     let current = dir.join("session.json");

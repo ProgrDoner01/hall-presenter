@@ -74,6 +74,12 @@ pub fn executable(name: &str) -> Option<PathBuf> {
         }
         #[cfg(windows)]
         {
+            if name == "libreoffice" {
+                let p = dir.join("soffice.exe");
+                if p.is_file() {
+                    return Some(p);
+                }
+            }
             let p = dir.join(format!("{name}.exe"));
             if p.is_file() {
                 return Some(p);
