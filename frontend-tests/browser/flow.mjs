@@ -114,5 +114,10 @@ const tests = {
   },
 };
 const only = process.argv[2], jobs = Object.entries(tests).filter(([n]) => !only || n.includes(only));
-await Promise.all(Array.from({ length: 4 }, async () => { for (let j; (j = jobs.shift());) { try { const x = await j[1](); assert.deepEqual(x.errs, []); await x.cx.close(); console.log('ok   ' + j[0]); } catch (e) { bad++; console.log('FAIL ' + j[0] + '\n   ' + String(e.message + e.stack).split('\n').filter(l => /Error|flow.mjs|Expected|actual|^\+|^-|^\d+ !==|!==|intercept|waiting|resolved/i.test(l)).slice(0, 14).join('\n   ')); } } }));
+const run = async j => { try { const x = await j[1](); assert.deepEqual(x.errs, []); await x.cx.close(); console.log('ok   ' + j[0]); } catch (e) { bad++; console.log('FAIL ' + j[0] + '\n   ' + String(e.message + e.stack).split('\n').filter(l => /Error|flow.mjs|Expected|actual|^\+|^-|^\d+ !==|!==|intercept|waiting|resolved/i.test(l)).slice(0, 14).join('\n   ')); } };
+// Measure the unchanged strict latency limit without three unrelated simulated
+// app instances competing for the runner's CPU. Functional scenarios stay parallel.
+const speed = jobs.findIndex(([name]) => name.startsWith('speed:'));
+if (speed >= 0) await run(jobs.splice(speed, 1)[0]);
+await Promise.all(Array.from({ length: 4 }, async () => { for (let j; (j = jobs.shift());) await run(j); }));
 await done(b); process.exit(bad ? 1 : 0);
