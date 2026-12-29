@@ -2,6 +2,8 @@
 
 An offline **Rust / Tauri 2** desktop program for a hall: an operator desk on one monitor, a clean borderless presentation on another.
 
+The printable one-page [operator guide](docs/Hall-Presenter-Guide.pdf) is included; its editable offline HTML and font licences are alongside it.
+
 ## Windows USB setup
 
 Target: **64-bit Windows 10 / 11**. Run the supplied `Hall-Presenter-0.1.0-x64-setup.exe` from a USB stick. Installation is for the current user under LocalAppData and does not request administrator elevation. Setup includes the WebView2 runtime and local document converters so an internet connection is not required during installation or use. The file is unsigned; your organisation's application-control policy may require IT approval. The program cannot override that policy.
@@ -56,10 +58,11 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked -- --nocapture
 Pop-Location
 npm ci
+npx playwright install chromium
 npm test
 npm run test:browser
 node --check ui/app.js
-.\tests\windows-smoke.ps1 -Executable .\src-tauri\target\release\hall-presenter.exe
+.\tests\windows-smoke.ps1 -Executable .\src-tauri\target\x86_64-pc-windows-msvc\release\hall-presenter.exe
 ```
 
 `hall-presenter.exe --diagnostics` prints tool availability. `--check-media "C:\path with spaces\slides.pptx"` prepares through the real converter path without opening the UI and exits 1 for a broken file. `HALL_TEST_CACHE` overrides its cache location; `HALL_QUALITY=3840` selects 4K preparation.

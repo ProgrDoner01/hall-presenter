@@ -4,6 +4,17 @@ const b = await launch(); let bad = 0;
 const live = async x => { const s = await x.p.evaluate(() => 0).then(() => x.saved()); return s?.live; };
 const hallSrc = x => x.H.evaluate(() => { const l = document.querySelector('.st-c').lastElementChild, m = l?.querySelector('img,video'); return m ? m.src.split('/').pop() : null; });
 const tests = {
+  async 'loading stays visible while native event subscriptions are delayed'() {
+    let seen=false;
+    const x=await open(b,{hall:false,listenDelay:1200,beforeReady:async p=>{
+      await p.waitForSelector('.boot[role=status]');
+      assert.ok((await p.textContent('.boot')).trim().length>5);
+      assert.equal(await p.locator('#control').count(),0);
+      await p.screenshot({path:OUT+'/startup-loading.png'});
+      seen=true;
+    }});
+    assert.ok(seen);assert.equal(await x.p.locator('#control').count(),1);return x;
+  },
   async 'layout survives repeated saves and redraws'() {
     const x = await open(b); for (let i = 0; i < 4; i++) { await x.p.click(`.pg[data-p="${i}"]`); await x.p.click('[data-act=show]'); await x.p.waitForTimeout(550); }
     const r = await x.p.evaluate(() => { const q = s => document.querySelector(s), box = s => { const c = q(s).getBoundingClientRect(); return [c.x, c.y, c.width, c.height].map(Math.round); }; return { cards: document.querySelectorAll('.right > .card').length, back: q('[data-act=back]').textContent.trim(), st: q('#live').className, live: box('#live'), pic: box('#live .st-p:last-child'), frame: box('.lv .frame'), bg: q('#live').style.getPropertyValue('--bg') }; });

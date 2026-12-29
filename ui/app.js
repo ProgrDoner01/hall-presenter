@@ -570,7 +570,7 @@ async function operator(Stage, url) {
   function render() { if (queued) return; queued = true; queueMicrotask(() => { queued = false; paint(); }); }
   function paint() {
     if (ui.phase !== 'ready') {
-      return draw(app, html`<div class="boot" data-key="boot">${ui.phase === 'loading' ? html`<i class="spin"></i><p>${t('loading')}</p>` : html`${icon('warn')}<h1>${t('startFail')}</h1><p class="m">${ui.bootError}</p><button class="b w" data-act="boot">${t('retry')}</button>`}</div>`);
+      return draw(app, html`<div class="boot" data-key="boot" role="status" aria-live="polite">${ui.phase === 'loading' ? html`<i class="spin"></i><p>${t('loading')}</p>` : html`${icon('warn')}<h1>${t('startFail')}</h1><p class="m">${ui.bootError}</p><button class="b w" data-act="boot">${t('retry')}</button>`}</div>`);
     }
     if (!stages) {
       app._last = null;
@@ -777,6 +777,8 @@ async function operator(Stage, url) {
   document.addEventListener('pointercancel', () => endDrag(false));
 
   // ---- start -----------------------------------------------------------------------------------
+  // Paint loading before the first awaited native listener or window hook.
+  look(); render();
   const on = (name, f) => T.event.listen(name, e => f(e.payload || {}));
   await Promise.all([
     on('hall-ready', () => { ui.beat = Date.now(); push(); }),

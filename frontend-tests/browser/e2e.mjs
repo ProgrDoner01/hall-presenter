@@ -26,7 +26,7 @@ export const seed = () => ({
   settings: { playlistName: 'Regional Energy Forum' }, live: { itemId: 'a', page: 2 },
 });
 const MON = [{ index: 0, name: 'A', x: 0, y: 0, width: 1920, height: 1080, scale: 1 }, { index: 1, name: 'B', x: 1920, y: 0, width: 3840, height: 2160, scale: 1 }];
-function fake({ state, mon, hall }) {
+function fake({ state, mon, hall, listenDelay }) {
   const ch = new BroadcastChannel('tauri'), ls = {}, fire = (n, p) => (ls[n] || []).forEach(f => f({ payload: p }));
   ch.onmessage = e => { if (e.data.to && (e.data.to === 'hall') !== hall) return; fire(e.data.n, e.data.p); };
   const M = window.__M = { calls: [], mon, state, pick: [], fire, saved: null, fail: {} };
@@ -45,14 +45,14 @@ function fake({ state, mon, hall }) {
       if (n === 'export_playlist') return 'C:\\\\Users\\\\x\\\\forum.hall';
       return null;
     } },
-    event: { listen: async (n, f) => { (ls[n] ||= []).push(f); return () => {}; }, emit: async (n, p) => { fire(n, p); ch.postMessage({ n, p }); }, emitTo: async (to, n, p) => ch.postMessage({ to, n, p: JSON.parse(JSON.stringify(p)) }) },
+    event: { listen: async (n, f) => { if (listenDelay) await new Promise(r=>setTimeout(r,listenDelay)); (ls[n] ||= []).push(f); return () => {}; }, emit: async (n, p) => { fire(n, p); ch.postMessage({ n, p }); }, emitTo: async (to, n, p) => ch.postMessage({ to, n, p: JSON.parse(JSON.stringify(p)) }) },
     window: { currentMonitor: async () => ({ name: 'A', position: { x: 0, y: 0 } }), getCurrentWindow: () => ({ onDragDropEvent: async f => { M.drop = f; }, onCloseRequested: async f => { M.close = f; } }) },
   };
 }
-export async function open(b, { state = seed(), mon = MON, w = 1600, h = 1000, hall = true } = {}) {
+export async function open(b, { state = seed(), mon = MON, w = 1600, h = 1000, hall = true, listenDelay = 0, beforeReady = async () => {} } = {}) {
   const cx = await b.newContext({ viewport: { width: w, height: h } }), errs = [];
-  const mk = async isHall => { const p = await cx.newPage(); p.setDefaultTimeout(4000); if (isHall) await p.setViewportSize({ width: 1280, height: 720 }); p.on('pageerror', e => errs.push(String(e))); p.on('console', m => m.type() === 'error' && !/404/.test(m.text()) && errs.push(m.text())); await p.addInitScript(fake, { state, mon, hall: isHall }); await p.goto(BASE + (isHall ? '?hall=1' : '')); return p; };
-  const p = await mk(false); await p.waitForSelector('#control,.boot h1'); const H = hall ? await mk(true) : null; await p.waitForTimeout(500); await p.bringToFront();
+  const mk = async isHall => { const p = await cx.newPage(); p.setDefaultTimeout(4000); if (isHall) await p.setViewportSize({ width: 1280, height: 720 }); p.on('pageerror', e => errs.push(String(e))); p.on('console', m => m.type() === 'error' && !/404/.test(m.text()) && errs.push(m.text())); await p.addInitScript(fake, { state, mon, hall: isHall, listenDelay }); await p.goto(BASE + (isHall ? '?hall=1' : '')); return p; };
+  const p = await mk(false); await beforeReady(p); await p.waitForSelector('#control,.boot h1'); const H = hall ? await mk(true) : null; await p.waitForTimeout(500); await p.bringToFront();
   return { cx, p, H, errs, shot: n => p.screenshot({ path: `${OUT}/${n}.png` }), saved: async () => { await p.waitForTimeout(550); return p.evaluate(() => window.__M.saved); } };
 }
 export const launch = () => chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
