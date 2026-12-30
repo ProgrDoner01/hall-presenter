@@ -23,7 +23,7 @@ export class Stage {
     root.classList.add('st');
     root.append(this.box, this.logo, this.clock, this.black);
     this.layer = null; this.key = null; this.gen = 0; this.cache = new Map(); this.muted = role !== 'hall';
-    this.logoImg.onerror = () => { this.logoImg.hidden = true; if (role === 'hall') this.onError(null, 0); };
+    this.logoImg.onerror = () => { this.logoImg.src = 'background.svg'; };
     new ResizeObserver(() => this.fit()).observe(root);
   }
 
@@ -34,9 +34,9 @@ export class Stage {
     const item = usable(found) ? found : null;
     this.item = item;
     this.root.style.setProperty('--bg', settings.background);
-    if (this.logoPath !== settings.logo) {
-      this.logoPath = settings.logo; this.logoImg.hidden = !settings.logo;
-      if (settings.logo) this.logoImg.src = url(settings.logo); else this.logoImg.removeAttribute('src');
+    if (this.logoPath !== (settings.logo || 'background.svg')) {
+      this.logoPath = settings.logo || 'background.svg'; this.logoImg.hidden = false;
+      this.logoImg.src = settings.logo ? url(settings.logo) : 'background.svg';
     }
     const key = !item ? '' : isMedia(item) ? `${item.id}|${live.rev}` : `${item.id}|${live.page}|${sourceOf(item, live.page)}`;
     if (key !== this.key) {
@@ -86,9 +86,7 @@ export class Stage {
     if (item.kind === 'video') { v.className = 'st-i'; layer.pic = v; layer.append(v); }
     else {
       layer.classList.add('st-a');
-      if (this.state.settings.logo && this.role !== 'preview') {
-        const l = new Image(); l.alt = ''; l.src = url(this.state.settings.logo); l.onerror = () => l.remove(); layer.append(l);
-      }
+
     }
     v.muted = this.muted; v.volume = this.state.live.volume / 100;
     v.onended = () => { if (this.layer === layer && this.role !== 'preview') this.onDue(layer.rev); };
@@ -162,7 +160,7 @@ export class Stage {
     const m = this.state.live.mode;
     this.covered = m !== 'content';
     this.black.classList.toggle('on', m === 'black');
-    this.logo.classList.toggle('on', m === 'logo');
+    this.logo.classList.toggle('on', m === 'logo' || (m === 'content' && (!this.item || this.item.kind === 'audio')));
   }
 
   fit() {

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+<defs>
+<radialGradient id="sky"><stop stop-color="#174981"/><stop offset="1" stop-color="#030b29"/></radialGradient>
+<linearGradient id="ice" x2="1" y2=".3"><stop stop-color="#2ba7ea" stop-opacity="0"/><stop offset=".55" stop-color="#91ddff" stop-opacity=".6"/><stop offset="1" stop-color="#2587df" stop-opacity="0"/></linearGradient>
+<linearGradient id="amber"><stop stop-color="#f29c50" stop-opacity="0"/><stop offset=".6" stop-color="#ffc37c" stop-opacity=".8"/><stop offset="1" stop-color="#ff8b45" stop-opacity="0"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="35"/></filter>
+<filter id="glow"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h3840v2160H0z"/>
+<g fill="none" filter="url(#blur)">
+<path stroke="url(#ice)" stroke-width="150" d="M-300 1600C650 2400 1000 250 2230 900S3400 1760 4140 200"/>
+<path stroke="url(#amber)" stroke-width="85" d="M-400 2080C650 2350 1100 560 2400 1250S3450 1780 4200 650"/>
+</g>
+<g fill="none">
+<path stroke="url(#ice)" stroke-width="4" d="M-300 1570C650 2370 1000 220 2230 870S3400 1730 4140 170"/>
+<path stroke="url(#ice)" stroke-width="2" d="M-300 1640C650 2440 1000 290 2230 940S3400 1800 4140 240"/>
+<path stroke="url(#amber)" stroke-width="3" d="M-400 2050C650 2320 1100 530 2400 1220S3450 1750 4200 620"/>
+</g>
+<g fill="#b9e5ff" opacity=".65">
+<circle cx="340" cy="480" r="3"/><circle cx="830" cy="740" r="4"/><circle cx="1210" cy="360" r="2"/><circle cx="1620" cy="1570" r="3"/><circle cx="2190" cy="430" r="3"/><circle cx="2620" cy="1710" r="4"/><circle cx="3130" cy="650" r="3"/><circle cx="3530" cy="1550" r="2"/><circle cx="470" cy="1820" r="3"/>
+</g></svg>

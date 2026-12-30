@@ -141,7 +141,6 @@ async function operator(Stage, url) {
     prep(); changed(); if (follow) { seePage(); seeRow(); }
   }
   function mode(m) {
-    if (m === 'logo' && !settings.logo && live.mode !== 'logo') return toast(t('noLogo'), { act: 'choose-logo', label: t('chooseLogo') });
     live = { ...live, mode: live.mode === m ? 'content' : m, ended: false }; changed();
   }
   function freeze() {
@@ -639,7 +638,7 @@ async function operator(Stage, url) {
     toast: b => { gone(b.dataset.v); act[b.dataset.a](b); }, 'toast-x': b => gone(b.dataset.v),
     'use-mon': b => MENU.monitor.set(+b.dataset.v), identify, reconnect: () => setSet({ reconnect: !settings.reconnect }), awake: () => setSet({ keepAwake: !settings.keepAwake }),
     bg: b => setSet({ background: b.dataset.v }), theme: b => setSet({ theme: b.dataset.v }), textsize: b => setSet({ textSize: +b.dataset.v }), lang: b => setSet({ language: b.dataset.v }),
-    'choose-logo': chooseLogo, 'drop-logo': () => { if (live.mode === 'logo') live = { ...live, mode: 'black' }; setSet({ logo: '' }); },
+    'choose-logo': chooseLogo, 'drop-logo': () => setSet({ logo: '' }),
     'apply-all': () => { setItems(items.map(i => ({ ...i, options: { ...settings.defaults } }))); toast(t('applied'), { act: 'undo', label: t('undo') }); },
     redo: async () => { await prepareAgain(items.filter(i => i.kind === 'document').map(i => i.id)); toast(t('redone')); },
     cache: async () => { try { await flush(); await call('clear_cache'); toast(t('cleared')); } catch (e) { toast(t('errAny', { e: say(e) }), { bad: true }); } },
