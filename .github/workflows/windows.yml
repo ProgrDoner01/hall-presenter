@@ -202,17 +202,13 @@ jobs:
           NOTES
           if [ "$UNTESTED" = "true" ]; then
             cat > full-release-notes.txt <<'UNTESTED_NOTES'
-          TEST BUILD — NOT TESTED. Prog requested the setup now and will test it himself.
+          NOT TESTED — compilation and packaging only. All test suites and native Windows UI/media/install checks were intentionally skipped.
 
-          Images and videos work in the same playlist as slides: click to preview, Show to send, Next/Back to move in order, Black to cover the hall. This build removes the media filename whitelist: choose or drop a file and the app inspects its content with its image libraries and bundled FFmpeg. Unsupported video containers/codecs are prepared in the background. Animated GIF, PNG and WebP stay animated. Extra image decoders cover TIFF, ICO, TGA and other still pictures; specialist formats depend on the bundled decoder. Simple SVG is rasterized only after a strict safety check; SVG scripts, styles and outside resources are rejected. A file without a usable decoder (including some HEIC and camera RAW files, and DRM) gives an export-as-JPG/PNG-or-H.264-MP4 message instead of replacing the hall picture. Normalized large still photos are bounded to an 8K prepared picture. Camera RAW import tries an embedded JPEG preview when available (files up to 256 MiB); it is not a full RAW developer. Originals are not changed. Preparing a video can take time; it happens in the background.
+          New: full-screen hall background, an original built-in blue/orange wave picture without a logo or text, and a custom picture option. The background appears before content and behind audio; Black remains black.
 
-          Also changes PDF/PowerPoint raster sizing to avoid an extra light row at slide edges, including cached documents from the previous version. The first open after upgrading may re-prepare saved documents; keep the original files available.
+          New: optional whole-setup automatic updates from this repository's latest stable release. Downloads happen outside a show, verified using HTTPS, size and the release asset SHA256 digest. Installation happens on close or Update. Includes the bundled LibreOffice/PDF/media tools, not Microsoft Office. Playlists and settings are retained. Automatic updating is not yet proven end to end; that requires a later release.
 
-          This release intentionally skipped all test suites, native Windows UI/media/install checks, memory measurements and the soak. Compilation and packaging are not proof of playback or installation. No real TV, sound hardware, PowerPoint fidelity or offline standard-user install was tested for this build. No memory fix is included or promised. Automatic updates are not included.
-
-          full-offline-15 is the last checked release. This is a pre-release, not Latest. Keep the old setup if you need to go back.
-
-          Windows 10/11 x64. Copy this single setup EXE to USB and install for your current user. Bundled LibreOffice, PDF/media tools and WebView2 are included for offline use. The unsigned app may need approval under your PC's policy.
+          Windows 10/11 x64, unsigned per-user setup. Includes LibreOffice, PDF/media tools and WebView2. Install 0.1.3 manually over 0.1.2; the older version has no updater. Keep full-offline-17 as the backup. Physical TV, sound, PowerPoint fidelity and offline installation were not tested.
           UNTESTED_NOTES
           fi
           echo "Build/validation: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> full-release-notes.txt
@@ -223,4 +219,4 @@ jobs:
             test -n "$inventory"
             cp "$inventory" "ffmpeg-$kind.txt"
           done
-          gh release create "full-offline-${{ github.run_number }}" "$setup" full-setup-SHA256.txt ffmpeg-decoders.txt ffmpeg-demuxers.txt ffmpeg-encoders.txt --target "${{ github.sha }}" --prerelease --title "Hall Presenter 0.1.2 — broad media operator test build" --notes-file full-release-notes.txt
+          gh release create "full-offline-${{ github.run_number }}" "$setup" full-setup-SHA256.txt ffmpeg-decoders.txt ffmpeg-demuxers.txt ffmpeg-encoders.txt --target "${{ github.sha }}" --prerelease --title "Hall Presenter 0.1.3 — untested Windows build" --notes-file full-release-notes.txt

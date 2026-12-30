@@ -12,7 +12,7 @@ export const DEFAULT_SHORTCUTS = {
 export const ACTIONS = Object.keys(DEFAULT_SHORTCUTS);
 export const DEFAULT_SETTINGS = {
   theme: 'dark', textSize: 100, language: 'en', monitor: -1, monitorName: '', background: '#000000',
-  keepAwake: true, reconnect: true, logo: '', quality: 2560, converter: 'auto', soundDevice: '',
+  autoUpdate: true, keepAwake: true, reconnect: true, logo: '', quality: 2560, converter: 'auto', soundDevice: '',
   startingVolume: 70, defaults: DEFAULT_OPTIONS, shortcuts: DEFAULT_SHORTCUTS, lockPin: '', playlistName: '',
 };
 export const DEFAULT_LIVE = {
@@ -57,7 +57,7 @@ export function normSettings(s) {
     textSize: Math.min(130, Math.max(90, size)),
     monitor: Number.isInteger(s.monitor) ? s.monitor : D.monitor,
     monitorName: str(s.monitorName), background: /^#[0-9a-f]{6}$/i.test(s.background) ? s.background : D.background,
-    keepAwake: s.keepAwake !== false, reconnect: s.reconnect !== false,
+    autoUpdate: s.autoUpdate !== false, keepAwake: s.keepAwake !== false, reconnect: s.reconnect !== false,
     logo: str(s.logo), quality: oneOf(s.quality, [1920, 2560, 3840], D.quality),
     converter: oneOf(s.converter, ['auto', 'powerpoint', 'libreoffice'], D.converter),
     soundDevice: s.soundDevice === 'default' ? '' : str(s.soundDevice),

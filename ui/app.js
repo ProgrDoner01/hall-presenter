@@ -20,6 +20,8 @@ async function operator(Stage, url) {
     jobs: [], save: 'saved', control: 0, hallOpen: false, hallLost: false, beat: 0, outputs: [], capture: null, test: false, tests: [],
     locked: false, media: null, over: false, toasts: [], pop: null, busy: '',
   };
+  let update = { version: '0.1.3', state: 'idle', ready: false };
+  async function updateStatus() { try { update = await call('updater_status'); if (ui.view === 'settings') render(); } catch {} }
   const undo = [];
   let stages = null;
 
@@ -48,6 +50,7 @@ async function operator(Stage, url) {
   }
   let pushing = false;
   function push() {
+    call('updater_activity', { active: !!(live.itemId && ui.hallOpen) }).catch(() => {});
     if (pushing) return; pushing = true;
     queueMicrotask(() => { pushing = false; T.event.emitTo('hall', 'hall-state', session()).catch(() => {}); });
   }
@@ -554,6 +557,7 @@ async function operator(Stage, url) {
     lang: () => html`<div class="langs" role="radiogroup" aria-label="${t('s_lang')}">${[['en', 'English'], ['uz', 'O‘zbekcha'], ['ru', 'Русский']].map(([v, l], k) => html`<button role="radio" lang="${v}" aria-checked="${v === settings.language ? 'true' : 'false'}" data-act="lang" data-v="${v}"><span><span>${l}</span><small class="m">${TEXT.d_lang[k]}</small></span><span class="sp"></span>${v === settings.language && icon('check')}</button>`)}</div>`,
     safety: () => html`${row(t('lock'), t('lockD'), html`<div class="r wrap">${settings.lockPin ? html`<button class="b ghost" data-act="uncode">${t('removeCode')}</button><button class="b" data-act="code">${t('changeCode')}</button><button class="b w" data-act="lock">${icon('lock')}${t('lockNow')}</button>` : html`<button class="b" data-act="code">${t('setCode')}</button>`}</div>`)}
       ${row(t('backup'), t('backupD'), html`<div class="r wrap"><button class="b" data-act="import">${t('open')}</button><button class="b" data-act="export" ${items.length ? '' : 'disabled'}>${t('save')}</button></div>`)}
+      ${row(t('updates'), t('updateHelp'), html`<div><p>Hall Presenter ${update.version} · ${t('update_' + (update.state || 'idle'))}</p><div class="r">${tog('auto-update', settings.autoUpdate, t('updates'))}${update.ready && html`<button class="b" data-act="install-update" ${live.itemId && ui.hallOpen ? 'disabled' : ''}>${t('updateNow')}</button>`}</div></div>`)}
       ${row(t('reset'), t('resetD'), html`<button class="b" data-act="reset">${t('resetB')}</button>`)}`,
   };
   const vSettings = () => html`<header class="top"><button class="b ghost" data-act="control">${icon('back')}${t('backToControl')}</button><span class="sp"></span><span class="m ${ui.save === 'notSaved' ? 'badt' : ''}">${ui.save === 'notSaved' ? t('notSaved') : t('autosave')}</span></header>
@@ -617,6 +621,8 @@ async function operator(Stage, url) {
 
   // ---- actions ---------------------------------------------------------------------------------
   const act = {
+    'auto-update': () => { setSet({ autoUpdate: !settings.autoUpdate }); updateStatus(); },
+    'install-update': async () => { if (!update.ready || (live.itemId && ui.hallOpen)) return; await flush(); try { await call('updater_install'); } catch (e) { toast(say(e), { bad: true }); } },
     ...pick,
     menu: b => openPop(b, b.dataset.menu), timer: b => openPop(b, 'timer', 'timer'),
     pick: b => { const m = MENU[ui.pop.id], v = m.items()[b.dataset.k].v; closePop(true); m.set(v); },
@@ -827,7 +833,7 @@ async function operator(Stage, url) {
       const b = await call('bootstrap');
       settings = C.normSettings(b.settings); items = (b.items || []).map(i => C.normItem(i, settings.defaults)); live = C.normLive(b.live, items);
       monitors = b.monitors || []; deps = b.dependencies || {};
-      if (!live.itemId) live.volume = settings.startingVolume;
+      if (!live.itemId) { live.volume = settings.startingVolume; live.mode = 'content'; }
       await findControl(); look();
       ui.sel = live.itemId || items[0]?.id || null; ui.page = live.page; prep();
       ui.phase = 'ready'; render(); await Promise.resolve(); mirror(); seePage(); seeRow();
@@ -837,6 +843,10 @@ async function operator(Stage, url) {
     } catch (e) { console.error(e); ui.phase = 'failed'; ui.bootError = say(e); render(); }
   }
   look(); await boot();
+  const checkUpdate = () => { if (ui.phase === 'ready' && settings.autoUpdate && !(live.itemId && ui.hallOpen)) call('updater_check').catch(() => {}); };
+  setTimeout(checkUpdate, 20000);
+  setInterval(checkUpdate, 60000);
+  setInterval(updateStatus, 5000);
   setInterval(watchScreens, 2500);
   let wasAlive = false;
   setInterval(() => {

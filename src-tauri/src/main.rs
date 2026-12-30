@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 mod media;
 mod storage;
+mod updater;
 use serde::Serialize;
 use serde_json::{json, Value};
 use std::{
@@ -430,6 +431,8 @@ fn main() {
             let data = app.path().app_data_dir()?;
             fs::create_dir_all(&data)?;
             let session = storage::load(&data);
+            let _ = fs::remove_dir_all(data.join("updates"));
+            app.manage(updater::Updater::default());
             app.manage(AppState {
                 data,
                 session: Mutex::new(session),
@@ -478,6 +481,10 @@ fn main() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            updater::updater_activity,
+            updater::updater_status,
+            updater::updater_check,
+            updater::updater_install,
             bootstrap,
             load_session,
             save_session,
@@ -497,6 +504,7 @@ fn main() {
             if w.label() == "main" && matches!(e, tauri::WindowEvent::Destroyed) {
                 let state = w.state::<AppState>();
                 set_awake(false, state);
+                let _ = updater::install_on_close(w.app_handle());
                 w.app_handle().exit(0);
             }
         })
