@@ -249,6 +249,9 @@ fn place_hall(app: &tauri::AppHandle, m: &Monitor) -> Result<(), String> {
             WebviewWindowBuilder::new(app, "hall", WebviewUrl::App("index.html?hall=1".into()))
                 .title("Hall Presenter — Hall")
                 .decorations(false)
+                .always_on_top(true)
+                .skip_taskbar(true)
+                .focused(false)
                 .visible(false)
                 .background_color(tauri::window::Color(0, 0, 0, 255))
                 .inner_size(m.width as f64 / m.scale, m.height as f64 / m.scale);
@@ -261,6 +264,8 @@ fn place_hall(app: &tauri::AppHandle, m: &Monitor) -> Result<(), String> {
         .map_err(|e| e.to_string())?;
     hall.set_size(PhysicalSize::new(m.width, m.height))
         .map_err(|e| e.to_string())?;
+    hall.set_always_on_top(true).map_err(|e| e.to_string())?;
+    hall.set_skip_taskbar(true).map_err(|e| e.to_string())?;
     hall.set_fullscreen(true).map_err(|e| e.to_string())?;
     hall.show().map_err(|e| e.to_string())?;
     // Never steal the operator's keyboard focus.

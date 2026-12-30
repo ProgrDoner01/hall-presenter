@@ -14,7 +14,8 @@ Keep this project folder in `Documents\Hall Presenter` if you want; paths with s
 2. Start the app on the operator monitor. Settings → Screens → identify displays → select the hall screen.
 3. Add files; click a file/page to **preview** without changing the hall. **Show** sends it.
 4. **Next / Back** change the hall directly. **B** black, **L** logo, **F** freeze. Shortcuts are configurable.
-5. Set volume low before checking sound. Audio output is a system setting where the webview cannot select a device.
+5. The hall window stays above its display taskbar without changing Windows taskbar settings. Black is edge-to-edge; turn the hall screen off to release that display. It never opens on the control display during normal use.
+6. Set volume low before checking sound. Audio output is a system setting where the webview cannot select a device.
 
 ### Files and converters
 

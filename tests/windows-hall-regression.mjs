@@ -2,7 +2,7 @@
 // A one-monitor runner uses the explicit diagnostic CLI flag only to bypass the
 // normal control-screen safety check; it still invokes the real hall command.
 import { chromium } from 'playwright';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -92,6 +92,8 @@ try{
   check('Next, Back, preview isolation and Show change the actual native hall pixels');
   await p.locator('[data-act=black]').click();
   await h.waitForSelector('.st-k.on');
+  execFileSync('pwsh.exe',['-NoProfile','-File',path.join(import.meta.dirname,'windows-hall-desktop.ps1'),'-AppPid',String(app.pid),'-OutputDir',out],{stdio:'inherit'});
+  check('Native hall remains edge-to-edge black after operator/taskbar focus; topmost style verified (see desktop proof for available shell checks)');
   await p.locator('[data-act=black]').click();
   await h.waitForSelector('.st-k:not(.on)');await picture(h,1);
   check('Black toggles in actual native hall');
