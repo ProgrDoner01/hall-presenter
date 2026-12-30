@@ -845,7 +845,7 @@ async function operator(Stage, url) {
   look(); await boot();
   const checkUpdate = () => { if (ui.phase === 'ready' && settings.autoUpdate && !(live.itemId && ui.hallOpen)) call('updater_check').catch(() => {}); };
   setTimeout(checkUpdate, 20000);
-  setInterval(checkUpdate, 60000);
+  setInterval(checkUpdate, 300000);
   setInterval(updateStatus, 5000);
   setInterval(watchScreens, 2500);
   let wasAlive = false;
