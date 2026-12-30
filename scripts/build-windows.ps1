@@ -1,4 +1,4 @@
-param([string]$SourceDir = (Split-Path -Parent $PSScriptRoot), [switch]$SkipPrepare)
+param([string]$SourceDir = (Split-Path -Parent $PSScriptRoot), [switch]$SkipPrepare, [switch]$SkipTests)
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 $SourceDir = (Resolve-Path -LiteralPath $SourceDir).Path
@@ -13,8 +13,10 @@ try {
         if ($LASTEXITCODE) { throw "rustup target install failed" }
         $env:PATH = "$SourceDir\src-tauri\resources\windows;$SourceDir\src-tauri\resources\windows\bin;$SourceDir\src-tauri\resources\windows\LibreOffice\program;$env:PATH"
         $env:HALL_FIXTURES = Join-Path $SourceDir "tests\fixtures"
-        & cargo test --release --manifest-path (Join-Path $SourceDir "src-tauri\Cargo.toml") --target x86_64-pc-windows-msvc --locked
-        if ($LASTEXITCODE) { throw "cargo tests failed" }
+        if (!$SkipTests) {
+            & cargo test --release --manifest-path (Join-Path $SourceDir "src-tauri\Cargo.toml") --target x86_64-pc-windows-msvc --locked
+            if ($LASTEXITCODE) { throw "cargo tests failed" }
+        } else { Write-Warning "UNTESTED operator-requested build: test suites are explicitly skipped." }
         & (Join-Path $PSScriptRoot "pack-windows-resources.ps1") -SourceDir $SourceDir
         # Build and package separately so a packaging failure keeps a reusable exe.
         & npx --yes --package "@tauri-apps/cli@2.13.1" tauri build --target x86_64-pc-windows-msvc --no-bundle --config (Join-Path $SourceDir "src-tauri\tauri.windows.conf.json") --ci

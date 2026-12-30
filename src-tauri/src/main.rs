@@ -63,12 +63,22 @@ fn get_monitors(app: tauri::AppHandle) -> Vec<Monitor> {
     monitors(&app)
 }
 #[tauri::command]
-fn bootstrap(app: tauri::AppHandle, state: State<AppState>) -> Value {
+async fn bootstrap(app: tauri::AppHandle, state: State<'_, AppState>) -> Result<Value, String> {
     let mut v = state.session.lock().unwrap().clone();
+    let data = state.data.clone();
+    v = tauri::async_runtime::spawn_blocking(move || {
+        if media::refresh_documents(&mut v, &data.join("cache")) {
+            storage::save(&data, &v)?;
+        }
+        Ok::<_, String>(v)
+    })
+    .await
+    .map_err(|e| e.to_string())??;
+    *state.session.lock().unwrap() = v.clone();
     v["monitors"] = json!(monitors(&app));
     v["dependencies"] = json!({"libreoffice":media::executable("libreoffice").is_some(),
       "pdftoppm":media::executable("pdftoppm").is_some(),"ffmpeg":media::executable("ffmpeg").is_some()});
-    v
+    Ok(v)
 }
 #[tauri::command]
 fn load_session(state: State<AppState>) -> Value {
@@ -90,8 +100,8 @@ async fn choose_files(app: tauri::AppHandle) -> Vec<String> {
             .add_filter(
                 "Presentation files",
                 &[
-                    "jpg", "jpeg", "png", "webp", "gif", "pdf", "pptx", "ppt", "mp4", "webm",
-                    "mp3", "wav",
+                    "jpg", "jpeg", "png", "webp", "gif", "bmp", "heic", "heif", "mov", "mkv",
+                    "avi", "pdf", "pptx", "ppt", "mp4", "webm", "mp3", "wav",
                 ],
             )
             .blocking_pick_files()
@@ -214,6 +224,7 @@ async fn import_playlist(
                 *item = new;
             }
         }
+        media::refresh_documents(&mut session, &cache);
         Ok(Some(session))
     })
     .await

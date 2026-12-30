@@ -2,6 +2,10 @@ name: Windows setup and complete checks
 on:
   workflow_dispatch:
     inputs:
+      skip_tests:
+        description: 'Build-only UNTESTED pre-release (operator will test; normal checks stay enabled by default)'
+        type: boolean
+        default: false
       reuse_run:
         description: 'Optional full setup artifact run; rejects changed app/packaging inputs'
         type: string
@@ -14,6 +18,7 @@ permissions:
   actions: read
 jobs:
   frontend:
+    if: ${{ !inputs.skip_tests }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -33,6 +38,7 @@ jobs:
           path: test-output/
           if-no-files-found: warn
   rust-checks:
+    if: ${{ !inputs.skip_tests }}
     runs-on: windows-2022
     timeout-minutes: 30
     defaults:
@@ -96,7 +102,7 @@ jobs:
         id: setup
         if: inputs.reuse_run == ''
         shell: pwsh
-        run: ./scripts/build-windows.ps1 -SkipPrepare
+        run: ./scripts/build-windows.ps1 -SkipPrepare -SkipTests:$${{ inputs.skip_tests == true }}
       - uses: actions/download-artifact@v4
         if: inputs.reuse_run != ''
         with:
@@ -128,13 +134,15 @@ jobs:
           cargo test --release --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc --locked
           if ($LASTEXITCODE) { throw 'Release-mode unit/media tests failed.' }
       - name: Install browser automation client for native WebView2 regression
+        if: ${{ !inputs.skip_tests }}
         shell: pwsh
         run: npm ci
       - name: Real Windows runtime media and broken-file checks
+        if: ${{ !inputs.skip_tests }}
         shell: pwsh
         run: ./tests/windows-smoke.ps1 -Executable ./src-tauri/target/x86_64-pc-windows-msvc/release/hall-presenter.exe
       - name: Install into a path with spaces, verify bundled converters, open native UI
-        if: always() && (steps.setup.outcome == 'success' || steps.reuse.outcome == 'success')
+        if: always() && !inputs.skip_tests && (steps.setup.outcome == 'success' || steps.reuse.outcome == 'success')
         shell: pwsh
         run: |
           $setup = Get-ChildItem -LiteralPath ./src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis -Filter '*setup.exe' | Select-Object -First 1
@@ -151,6 +159,7 @@ jobs:
             Documents/Hall Presenter/build-logs/windows/
           if-no-files-found: warn
   publish:
+    if: ${{ always() && needs.setup.result == 'success' && (inputs.skip_tests || (needs.frontend.result == 'success' && needs.rust-checks.result == 'success')) }}
     needs: [frontend, rust-checks, setup]
     runs-on: ubuntu-24.04
     permissions:
@@ -165,6 +174,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          UNTESTED: ${{ inputs.skip_tests }}
         run: |
           setup=$(find full-release -name '*setup.exe' -type f | head -1)
           test -n "$setup"
@@ -176,7 +186,22 @@ jobs:
 
           Not established: real Microsoft PowerPoint conversion/fidelity, physical Windows extended displays/unplug/reconnect, sound hardware, clean standard-user/no-existing-WebView offline installation, actual 4K under-100ms end-to-end timing, or four-hour stability. LibreOffice is not pixel-identical to Microsoft PowerPoint; review every deck. Video/audio playback depends on Windows codecs.
           NOTES
+          if [ "$UNTESTED" = "true" ]; then
+            cat > full-release-notes.txt <<'UNTESTED_NOTES'
+          TEST BUILD — NOT TESTED. Prog requested the setup now and will test it himself.
+
+          Images and videos work in the same playlist as slides: click to preview, Show to send, Next/Back to move in order, Black to cover the hall. This build adds BMP and phone-photo orientation handling, prepares MOV/MKV/AVI and unsupported video codecs with the bundled LGPL converter, and gives a plain export-as-JPG message when a HEIC/HEIF photo cannot be converted. Very large still photos are bounded to an 8K prepared picture. Originals are not changed. Preparing a video can take time; it happens in the background.
+
+          Also changes PDF/PowerPoint raster sizing to avoid an extra light row at slide edges, including cached documents from the previous version. The first open after upgrading may re-prepare saved documents; keep the original files available.
+
+          This release intentionally skipped all test suites, native Windows UI/media/install checks, memory measurements and the soak. Compilation and packaging are not proof of playback or installation. No real TV, sound hardware, PowerPoint fidelity or offline standard-user install was tested for this build. No memory fix is included or promised. Automatic updates are not included.
+
+          full-offline-15 is the last checked release. This is a pre-release, not Latest. Keep the old setup if you need to go back.
+
+          Windows 10/11 x64. Copy this single setup EXE to USB and install for your current user. Bundled LibreOffice, PDF/media tools and WebView2 are included for offline use. The unsigned app may need approval under your PC's policy.
+          UNTESTED_NOTES
+          fi
           echo "Build/validation: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> full-release-notes.txt
           echo "Bytes: $(stat -c %s "$setup")" >> full-release-notes.txt
           cat full-setup-SHA256.txt >> full-release-notes.txt
-          gh release create "full-offline-${{ github.run_number }}" "$setup" full-setup-SHA256.txt --target "${{ github.sha }}" --prerelease --title "Full offline 0.1.0 — includes LibreOffice" --notes-file full-release-notes.txt
+          gh release create "full-offline-${{ github.run_number }}" "$setup" full-setup-SHA256.txt --target "${{ github.sha }}" --prerelease --title "Hall Presenter 0.1.1 — operator test build" --notes-file full-release-notes.txt
