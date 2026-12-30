@@ -98,7 +98,10 @@ try{
   await h.waitForSelector('.st-k:not(.on)');await picture(h,1);
   check('Black toggles in actual native hall');
   await invoke(p,'identify_screens');await responsive(p);
-  check('Find my screens returns and Rust IPC remains responsive');
+  const ids=browser.contexts().flatMap(c=>c.pages()).filter(p=>p.url().startsWith('data:text/html'));
+  assert.equal(ids.length,monitors.length,'Actual identify WebViews must exist for every detected screen');
+  for(let k=0;k<ids.length;k++){await ids[k].waitForFunction(()=>/^\d+$/.test(document.body.innerText.trim()));await ids[k].screenshot({path:path.join(out,`windows-identify-${k}.png`)});}
+  check('Find my screens draws numbered native windows and Rust IPC remains responsive');
   await p.screenshot({path:path.join(out,'windows-control-with-hall.png')});
   await h.screenshot({path:path.join(out,'windows-hall-page.png')});
   proof.screenshots=['windows-control-with-hall.png','windows-hall-page.png'];

@@ -17,6 +17,10 @@ use tauri::{
 };
 use tauri_plugin_dialog::DialogExt;
 
+// WebView2 windows sharing a profile must use identical browser arguments.
+#[cfg(any(windows, test))]
+const WINDOW_BROWSER_ARGS: &str = "--autoplay-policy=no-user-gesture-required";
+
 struct AppState {
     data: PathBuf,
     session: Mutex<Value>,
@@ -256,7 +260,7 @@ fn place_hall(app: &tauri::AppHandle, m: &Monitor) -> Result<(), String> {
                 .background_color(tauri::window::Color(0, 0, 0, 255))
                 .inner_size(m.width as f64 / m.scale, m.height as f64 / m.scale);
         #[cfg(windows)]
-        let builder = builder.additional_browser_args("--autoplay-policy=no-user-gesture-required");
+        let builder = builder.additional_browser_args(WINDOW_BROWSER_ARGS);
         builder.build().map_err(|e| e.to_string())?
     };
     hall.set_fullscreen(false).map_err(|e| e.to_string())?;
@@ -322,15 +326,16 @@ async fn identify_screens(app: tauri::AppHandle) -> Result<(), String> {
         let number = m.index + 1;
         // A local data page has no IPC, filesystem access, or external resources.
         let html=format!("data:text/html,<body style='margin:0;background:%23292925;color:%23f3f1ea;display:grid;place-items:center;height:100vh;font:80px sans-serif'>{number}</body>");
-        let w =
+        let builder =
             WebviewWindowBuilder::new(&app, &label, WebviewUrl::External(html.parse().unwrap()))
                 .title(format!("Screen {number}"))
                 .decorations(false)
                 .always_on_top(true)
                 .position((m.x as f64 / m.scale) + 40.0, (m.y as f64 / m.scale) + 40.0)
-                .inner_size(240.0, 160.0)
-                .build()
-                .map_err(|e| e.to_string())?;
+                .inner_size(240.0, 160.0);
+        #[cfg(windows)]
+        let builder = builder.additional_browser_args(WINDOW_BROWSER_ARGS);
+        let w = builder.build().map_err(|e| e.to_string())?;
         std::thread::spawn(move || {
             std::thread::sleep(Duration::from_secs(4));
             let _ = w.close();
@@ -499,6 +504,14 @@ fn same_display(a: &Monitor, b: &Monitor) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn all_windows_share_main_webview2_browser_arguments() {
+        let config: Value = serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
+        assert_eq!(
+            config["app"]["windows"][0]["additionalBrowserArgs"],
+            WINDOW_BROWSER_ARGS
+        );
+    }
     #[test]
     fn unplug_replug_identity_does_not_use_shifted_index() {
         let hall = Monitor {
