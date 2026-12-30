@@ -97,13 +97,6 @@ async fn choose_files(app: tauri::AppHandle) -> Vec<String> {
     tauri::async_runtime::spawn_blocking(move || {
         app.dialog()
             .file()
-            .add_filter(
-                "Presentation files",
-                &[
-                    "jpg", "jpeg", "png", "webp", "gif", "bmp", "heic", "heif", "mov", "mkv",
-                    "avi", "pdf", "pptx", "ppt", "mp4", "webm", "mp3", "wav",
-                ],
-            )
             .blocking_pick_files()
             .unwrap_or_default()
             .into_iter()

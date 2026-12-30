@@ -98,6 +98,20 @@ jobs:
       - name: Prepare licensed offline Windows converters
         shell: pwsh
         run: ./scripts/prepare-windows-resources.ps1
+      - name: Record bundled decoder and demuxer capabilities (not playback tests)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build-logs/windows | Out-Null
+          $ffmpeg = Get-ChildItem src-tauri/resources/windows -Recurse -Filter ffmpeg.exe | Select-Object -First 1
+          if (!$ffmpeg) { throw 'Bundled FFmpeg was not found.' }
+          & $ffmpeg.FullName -hide_banner -decoders 2>&1 | Out-File build-logs/windows/ffmpeg-decoders.txt
+          if ($LASTEXITCODE) { throw 'Cannot enumerate bundled decoders.' }
+          & $ffmpeg.FullName -hide_banner -demuxers 2>&1 | Out-File build-logs/windows/ffmpeg-demuxers.txt
+          if ($LASTEXITCODE) { throw 'Cannot enumerate bundled demuxers.' }
+          & $ffmpeg.FullName -hide_banner -encoders 2>&1 | Out-File build-logs/windows/ffmpeg-encoders.txt
+          if ($LASTEXITCODE) { throw 'Cannot enumerate bundled encoders.' }
+          Get-Content build-logs/windows/ffmpeg-decoders.txt | Select-String 'mjpeg|tiff|av1|avif|svg|ico|targa|psd|jxl|jpeg2000|hevc|raw|prores|mpeg|wmv|vp8|vp9|h264|png|webp|gif|bmp|flv|vc1'
+          Get-Content build-logs/windows/ffmpeg-demuxers.txt | Select-String 'heif|heic|avif|svg|image2|jpeg|jxl|mov|matroska|avi|mpeg|asf|flv|ogg' 
       - name: Release-mode unit and real-format tests, then build offline setup
         id: setup
         if: inputs.reuse_run == ''
@@ -190,7 +204,7 @@ jobs:
             cat > full-release-notes.txt <<'UNTESTED_NOTES'
           TEST BUILD — NOT TESTED. Prog requested the setup now and will test it himself.
 
-          Images and videos work in the same playlist as slides: click to preview, Show to send, Next/Back to move in order, Black to cover the hall. This build adds BMP and phone-photo orientation handling, prepares MOV/MKV/AVI and unsupported video codecs with the bundled LGPL converter, and gives a plain export-as-JPG message when a HEIC/HEIF photo cannot be converted. Very large still photos are bounded to an 8K prepared picture. Originals are not changed. Preparing a video can take time; it happens in the background.
+          Images and videos work in the same playlist as slides: click to preview, Show to send, Next/Back to move in order, Black to cover the hall. This build removes the media filename whitelist: choose or drop a file and the app inspects its content with its image libraries and bundled FFmpeg. Unsupported video containers/codecs are prepared in the background. Animated GIF, PNG and WebP stay animated. Extra image decoders cover TIFF, ICO, TGA and other still pictures; specialist formats depend on the bundled decoder. Simple SVG is rasterized only after a strict safety check; SVG scripts, styles and outside resources are rejected. A file without a usable decoder (including some HEIC and camera RAW files, and DRM) gives an export-as-JPG/PNG-or-H.264-MP4 message instead of replacing the hall picture. Normalized large still photos are bounded to an 8K prepared picture. Camera RAW import tries an embedded JPEG preview when available (files up to 256 MiB); it is not a full RAW developer. Originals are not changed. Preparing a video can take time; it happens in the background.
 
           Also changes PDF/PowerPoint raster sizing to avoid an extra light row at slide edges, including cached documents from the previous version. The first open after upgrading may re-prepare saved documents; keep the original files available.
 
@@ -204,4 +218,9 @@ jobs:
           echo "Build/validation: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> full-release-notes.txt
           echo "Bytes: $(stat -c %s "$setup")" >> full-release-notes.txt
           cat full-setup-SHA256.txt >> full-release-notes.txt
-          gh release create "full-offline-${{ github.run_number }}" "$setup" full-setup-SHA256.txt --target "${{ github.sha }}" --prerelease --title "Hall Presenter 0.1.1 — operator test build" --notes-file full-release-notes.txt
+          for kind in decoders demuxers encoders; do
+            inventory=$(find full-release -name "ffmpeg-$kind.txt" -type f | head -1)
+            test -n "$inventory"
+            cp "$inventory" "ffmpeg-$kind.txt"
+          done
+          gh release create "full-offline-${{ github.run_number }}" "$setup" full-setup-SHA256.txt ffmpeg-decoders.txt ffmpeg-demuxers.txt ffmpeg-encoders.txt --target "${{ github.sha }}" --prerelease --title "Hall Presenter 0.1.2 — broad media operator test build" --notes-file full-release-notes.txt

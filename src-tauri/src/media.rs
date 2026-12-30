@@ -106,6 +106,9 @@ fn run_tool(name: &str, args: &[String], dir: &Path, timeout: u64) -> Result<Str
     let out = dir.join(format!("{}.stdout", name));
     let err = dir.join(format!("{}.stderr", name));
     let mut cmd = Command::new(tool);
+    if matches!(name, "ffmpeg" | "ffprobe") {
+        cmd.args(["-protocol_whitelist", "file,pipe,data"]);
+    }
     cmd.args(args)
         .stdout(Stdio::from(
             fs::File::create(&out).map_err(|e| e.to_string())?,
@@ -148,7 +151,11 @@ fn s(p: &Path) -> String {
     p.to_string_lossy().into_owned()
 }
 fn thumbnail(path: &Path, dest: &Path) -> Result<(), String> {
-    image::open(path)
+    image::ImageReader::open(path)
+        .map_err(|e| e.to_string())?
+        .with_guessed_format()
+        .map_err(|e| e.to_string())?
+        .decode()
         .map_err(|e| format!("Broken or unsupported image: {e}"))?
         .thumbnail(480, 270)
         .to_rgb8()
@@ -158,7 +165,7 @@ fn thumbnail(path: &Path, dest: &Path) -> Result<(), String> {
 fn cache_dir(path: &Path, cache: &Path, quality: u32) -> Result<PathBuf, String> {
     let meta = path.metadata().map_err(|e| e.to_string())?;
     let mut hash = DefaultHasher::new();
-    "exact-page-bounds-v2".hash(&mut hash);
+    "content-detected-media-v3".hash(&mut hash);
     path.hash(&mut hash);
     meta.len().hash(&mut hash);
     quality.hash(&mut hash);
@@ -247,6 +254,227 @@ pub fn refresh_documents(session: &mut serde_json::Value, cache: &Path) -> bool 
     changed
 }
 
+fn safe_svg(source: &Path) -> Result<(), String> {
+    let bytes = fs::read(source).map_err(|e| e.to_string())?;
+    if bytes.len() > 20_000_000 {
+        return Err("SVG is too large. Export it as PNG.".into());
+    }
+    let text = std::str::from_utf8(&bytes).map_err(|_| "Export this SVG as PNG.")?;
+    // roxmltree rejects DTDs. This intentionally small SVG subset forbids
+    // scripts, styles, external resources, foreignObject and all hrefs.
+    let doc = roxmltree::Document::parse(text)
+        .map_err(|_| "SVG cannot be opened safely. Export it as PNG.")?;
+    let tags = [
+        "svg",
+        "g",
+        "defs",
+        "path",
+        "rect",
+        "circle",
+        "ellipse",
+        "line",
+        "polyline",
+        "polygon",
+        "text",
+        "tspan",
+        "linearGradient",
+        "radialGradient",
+        "stop",
+        "clipPath",
+        "mask",
+        "title",
+        "desc",
+    ];
+    let attrs = [
+        "id",
+        "version",
+        "viewBox",
+        "preserveAspectRatio",
+        "width",
+        "height",
+        "x",
+        "y",
+        "x1",
+        "x2",
+        "y1",
+        "y2",
+        "cx",
+        "cy",
+        "r",
+        "rx",
+        "ry",
+        "d",
+        "points",
+        "fill",
+        "fill-rule",
+        "fill-opacity",
+        "stroke",
+        "stroke-width",
+        "stroke-opacity",
+        "stroke-linecap",
+        "stroke-linejoin",
+        "stroke-dasharray",
+        "opacity",
+        "transform",
+        "gradientTransform",
+        "gradientUnits",
+        "offset",
+        "stop-color",
+        "stop-opacity",
+        "clip-path",
+        "clip-rule",
+        "mask",
+        "font-family",
+        "font-size",
+        "font-weight",
+        "text-anchor",
+        "dx",
+        "dy",
+    ];
+    for node in doc.descendants().filter(|n| n.is_element()) {
+        if !tags.contains(&node.tag_name().name()) {
+            return Err(
+                "This SVG uses unsupported active or embedded content. Export it as PNG.".into(),
+            );
+        }
+        for a in node.attributes() {
+            let v = a.value().trim();
+            let internal = v
+                .strip_prefix("url(#")
+                .and_then(|v| v.strip_suffix(')'))
+                .is_some_and(|v| {
+                    !v.is_empty()
+                        && v.chars()
+                            .all(|c| c.is_ascii_alphanumeric() || "-_.".contains(c))
+                });
+            if !attrs.contains(&a.name())
+                || (v.contains(char::from(92)) || v.contains(':'))
+                || (v.to_ascii_lowercase().contains("url") && !internal)
+            {
+                return Err(
+                    "This SVG refers to unsupported styles or outside files. Export it as PNG."
+                        .into(),
+                );
+            }
+        }
+    }
+    Ok(())
+}
+fn embedded_raw_preview(source: &Path, dir: &Path) -> Option<PathBuf> {
+    // Camera RAW files often contain a full-size JPEG preview. Do not install a
+    // heavyweight RAW engine just for this fallback; bound file and scan work.
+    if source.metadata().ok()?.len() > 256 * 1024 * 1024 {
+        return None;
+    }
+    let bytes = fs::read(source).ok()?;
+    let mut candidates = Vec::new();
+    for (start, _) in bytes
+        .windows(3)
+        .enumerate()
+        .filter(|(_, b)| *b == [255, 216, 255])
+        .take(64)
+    {
+        if let Some(end) = bytes[start + 3..].windows(2).position(|b| b == [255, 217]) {
+            candidates.push((start, start + 3 + end + 2));
+        }
+    }
+    candidates.sort_by_key(|(start, end)| std::cmp::Reverse(end - start));
+    for (start, end) in candidates.into_iter().take(8) {
+        if image::load_from_memory(&bytes[start..end]).is_ok() {
+            let path = dir.join("raw-preview.jpg");
+            fs::write(&path, &bytes[start..end]).ok()?;
+            return Some(path);
+        }
+    }
+    None
+}
+fn detect_kind(source: &Path, dir: &Path, extension: &str) -> Result<String, String> {
+    if matches!(extension, "pdf" | "ppt" | "pptx") {
+        return Ok(extension.into());
+    }
+    if matches!(
+        extension,
+        "cr2" | "cr3" | "nef" | "nrw" | "arw" | "dng" | "orf" | "rw2" | "raf" | "pef" | "srw"
+    ) && embedded_raw_preview(source, dir).is_some()
+    {
+        return Ok("raw_preview".into());
+    }
+    if extension == "svg" {
+        safe_svg(source)?;
+        return Ok("foreign_image".into());
+    }
+    let reader = image::ImageReader::open(source)
+        .map_err(|e| e.to_string())?
+        .with_guessed_format()
+        .map_err(|e| e.to_string())?;
+    if let Some(format) = reader.format() {
+        return Ok(match format {
+            image::ImageFormat::Gif => "gif",
+            image::ImageFormat::Png => "png",
+            image::ImageFormat::WebP => "webp",
+            image::ImageFormat::Avif => "foreign_image",
+            _ => "still_image",
+        }
+        .into());
+    }
+    // An extensionless SVG must pass the same safety gate as one named .svg.
+    let mut prefix = [0; 4096];
+    let n = fs::File::open(source)
+        .and_then(|mut f| f.read(&mut prefix))
+        .unwrap_or(0);
+    if String::from_utf8_lossy(&prefix[..n]).contains("<svg") {
+        safe_svg(source)?;
+        return Ok("foreign_image".into());
+    }
+    // FFprobe's demuxer/decoder inspection covers containers and codecs without
+    // trusting the filename. It does not execute the selected file.
+    let info = run_tool("ffprobe",&["-v".into(),"error".into(),"-show_entries".into(),"format=format_name:format_tags=major_brand:stream=codec_type,codec_name".into(),"-of".into(),"json".into(),s(source)],dir,30)
+        .map_err(|_| "This file cannot be opened by the bundled decoders (or is damaged/protected). Export a photo as JPG/PNG, or a video as H.264/AAC MP4.".to_owned())?;
+    let probe: serde_json::Value =
+        serde_json::from_str(&info).map_err(|_| "Cannot identify this media file.")?;
+    let streams = probe["streams"]
+        .as_array()
+        .ok_or("This file has no playable streams.")?;
+    let format = probe["format"]["format_name"].as_str().unwrap_or("");
+    let brand = probe["format"]["tags"]["major_brand"]
+        .as_str()
+        .unwrap_or("")
+        .trim();
+    if matches!(
+        brand,
+        "heic" | "heix" | "hevc" | "hevx" | "mif1" | "msf1" | "avif" | "avis"
+    ) {
+        return Ok("foreign_image".into());
+    }
+    if format.contains("svg") {
+        safe_svg(source)?;
+    }
+    if format
+        .split(',')
+        .any(|f| f.ends_with("_pipe") || matches!(f, "image2" | "ico" | "gif"))
+    {
+        return Ok("foreign_image".into());
+    }
+    if streams.iter().any(|s| s["codec_type"] == "video") {
+        return Ok(if matches!(extension, "mp4" | "webm") {
+            extension
+        } else {
+            "foreign_video"
+        }
+        .into());
+    }
+    if streams.iter().any(|s| s["codec_type"] == "audio") {
+        return Ok(if matches!(extension, "mp3" | "wav") {
+            extension
+        } else {
+            "foreign_audio"
+        }
+        .into());
+    }
+    // Keep an unsupported item out of the live path, with operator guidance.
+    Err("No picture or video decoder is available for this file. Export it as JPG/PNG or H.264/AAC MP4.".into())
+}
+
 #[cfg(test)]
 pub fn prepare(path: &str, cache: &Path, quality: u32, options: Options) -> MediaItem {
     prepare_with_converter(path, cache, quality, options, "auto")
@@ -327,17 +555,18 @@ fn prepare_inner(
             }
         }
     }
-    match ext.as_str() {
-        "jpg" | "jpeg" | "png" | "webp" | "gif" | "bmp" => {
+    let detected = detect_kind(&source, &dir, &ext)?;
+    match detected.as_str() {
+        "jpg" | "jpeg" | "png" | "webp" | "gif" | "bmp" | "still_image" => {
             let thumb = dir.join("thumb.jpg");
             thumbnail(&source, &thumb)?;
             // Browsers differ on BMP and EXIF orientation. Normalize still
             // photos once, off the UI thread, without touching the original.
-            if ext == "gif" {
+            if matches!(detected.as_str(), "gif" | "png" | "webp") {
                 item.pages.push(s(&source));
             } else {
                 let page = dir.join("photo.png");
-                let mut reader = image::ImageReader::open(&source).map_err(|e| e.to_string())?;
+                let mut reader = image::ImageReader::open(&source).map_err(|e| e.to_string())?.with_guessed_format().map_err(|e| e.to_string())?;
                 let mut limits = image::Limits::default();
                 limits.max_alloc = Some(512 * 1024 * 1024);
                 reader.limits(limits);
@@ -356,10 +585,16 @@ fn prepare_inner(
             item.page_thumbnails.push(s(&thumb));
             item.thumbnail = s(&thumb);
         }
-        "heic" | "heif" => {
+        "raw_preview" => {
+            let page = dir.join("raw-preview.jpg");
+            let thumb = dir.join("thumb.jpg");
+            thumbnail(&page,&thumb)?;
+            item.pages.push(s(&page)); item.page_thumbnails.push(s(&thumb)); item.thumbnail=s(&thumb);
+        }
+        "heic" | "heif" | "foreign_image" => {
             let page = dir.join("photo.png");
             run_tool("ffmpeg",&["-y".into(),"-v".into(),"error".into(),"-i".into(),s(&source),"-frames:v".into(),"1".into(),s(&page)],&dir,120)
-                .map_err(|_| "This HEIC/HEIF photo cannot be opened by the bundled converter. Export it from your phone as JPG or PNG, then add that file.".to_owned())?;
+                .map_err(|_| "This picture cannot be opened by the bundled converter. HEIC/HEIF, camera RAW and specialist formats may need exporting as JPG or PNG first. The current hall picture is unchanged.".to_owned())?;
             let thumb = dir.join("thumb.jpg"); thumbnail(&page,&thumb)?;
             item.pages.push(s(&page)); item.page_thumbnails.push(s(&thumb)); item.thumbnail=s(&thumb);
         }
@@ -497,8 +732,8 @@ fn prepare_inner(
             }
             item.thumbnail = item.page_thumbnails[0].clone();
         }
-        "mp4" | "webm" | "mov" | "mkv" | "avi" | "mp3" | "wav" => {
-            let is_video = matches!(ext.as_str(), "mp4" | "webm" | "mov" | "mkv" | "avi");
+        "mp4" | "webm" | "mov" | "mkv" | "avi" | "mp3" | "wav" | "foreign_video" | "foreign_audio" => {
+            let is_video = matches!(detected.as_str(), "mp4" | "webm" | "mov" | "mkv" | "avi" | "foreign_video");
             item.kind = if is_video { "video" } else { "audio" }.into();
             let info = run_tool(
                 "ffprobe",
@@ -647,6 +882,37 @@ fn powerpoint_pdf(source: &Path, dest: &Path, dir: &Path) -> Result<(), String> 
 mod tests {
     use super::*;
     #[test]
+    fn svg_rejects_scripts_styles_external_resources_and_dtds() {
+        let t = tempfile::tempdir().unwrap();
+        let p = t.path().join("drawing.svg");
+        for svg in [
+            "<svg><script>alert(1)</script></svg>",
+            "<svg><image href='file:///secret'/></svg>",
+            "<svg><rect style='fill:url(https://example.com)'/></svg>",
+            "<!DOCTYPE svg [<!ENTITY e SYSTEM 'file:///secret'>]><svg>&e;</svg>",
+        ] {
+            fs::write(&p, svg).unwrap();
+            assert!(safe_svg(&p).is_err());
+        }
+        fs::write(
+            &p,
+            "<svg width='20' height='20'><rect width='20' height='20' fill='red'/></svg>",
+        )
+        .unwrap();
+        assert!(safe_svg(&p).is_ok());
+    }
+    #[test]
+    fn filename_does_not_gate_real_picture_content() {
+        let t = tempfile::tempdir().unwrap();
+        let p = t.path().join("picture.anything");
+        image::RgbImage::new(10, 10)
+            .save_with_format(&p, image::ImageFormat::Png)
+            .unwrap();
+        let prepared = prepare(&s(&p), t.path(), 1280, Options::default());
+        assert!(prepared.error.is_none(), "{:?}", prepared.error);
+        assert_eq!(prepared.kind, "image");
+    }
+    #[test]
     fn mixed_page_bounds_round_and_rotate_without_an_extra_row() {
         let info = "Page 1 size: 959.981 x 540 pts\nPage 1 rot: 0\nPage 2 size: 540 x 959.981 pts\nPage 2 rot: 90\nPage 3 size: 540 x 959.981 pts\nPage 3 rot: 0";
         assert_eq!(
@@ -738,7 +1004,7 @@ mod tests {
         assert!(prepare(&s(&p), t.path(), 1920, Options::default())
             .error
             .unwrap()
-            .contains("Unsupported"));
+            .contains("Export"));
     }
     #[test]
     fn broken_image_is_operator_error() {
@@ -775,7 +1041,7 @@ mod tests {
         let a = prepare(&s(&p), &t.path().join("cache"), 1920, Options::default());
         assert!(a.error.is_none());
         assert_eq!(a.pages.len(), 1);
-        assert_ne!(a.pages[0], s(&p));
+        assert_eq!(a.pages[0], s(&p));
         assert!(Path::new(&a.thumbnail).is_file());
         let b = prepare(&s(&p), &t.path().join("cache"), 1920, Options::default());
         assert_eq!(a.pages, b.pages);

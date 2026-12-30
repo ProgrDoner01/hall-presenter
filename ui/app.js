@@ -201,10 +201,9 @@ async function operator(Stage, url) {
   const copyFiles = ids => ids.length && setItems(C.duplicate(items, ids, () => crypto.randomUUID()));
   const moveFiles = (ids, where) => { if (ids.length) { setItems(C.moveBy(items, ids, where)); seeRow(); } };
 
-  const KNOWN = /\.(jpe?g|png|webp|gif|bmp|heic|heif|mov|mkv|avi|pdf|pptx?|mp4|webm|mp3|wav)$/i;
   const baseName = p => p.split(/[\\/]/).pop();
   function addPaths(paths) {
-    for (const path of paths) ui.jobs.push({ id: crypto.randomUUID(), path, name: baseName(path), state: KNOWN.test(path) ? 'wait' : 'error', msg: KNOWN.test(path) ? '' : t('badType') });
+    for (const path of paths) ui.jobs.push({ id: crypto.randomUUID(), path, name: baseName(path), state: 'wait', msg: '' });
     if (paths.length) { ui.search = ''; render(); const l = $('.rows'); if (l) l.scrollTop = l.scrollHeight; }
     runJobs();
   }
