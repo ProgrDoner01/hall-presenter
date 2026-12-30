@@ -4,6 +4,15 @@ const b = await launch(); let bad = 0;
 const live = async x => { const s = await x.p.evaluate(() => 0).then(() => x.saved()); return s?.live; };
 const hallSrc = x => x.H.evaluate(() => { const l = document.querySelector('.st-c').lastElementChild, m = l?.querySelector('img,video'); return m ? m.src.split('/').pop() : null; });
 const tests = {
+  async 'repeated Show during hall startup shares one native creation'() {
+    const s=seed();s.settings.hallOn=false;
+    const x=await open(b,{state:s,hall:false});
+    await x.p.evaluate(()=>{window.__M.slowHall=600;window.__M.calls.length=0;
+      for(let n=0;n<8;n++)document.querySelector('[data-act=show]').click();});
+    await x.p.waitForTimeout(1400);
+    assert.equal(await x.p.evaluate(()=>window.__M.calls.filter(([n,a])=>n==='hall_window'&&a.open).length),1);
+    return x;
+  },
   async 'loading stays visible while native event subscriptions are delayed'() {
     let seen=false;
     const x=await open(b,{hall:false,listenDelay:1200,beforeReady:async p=>{

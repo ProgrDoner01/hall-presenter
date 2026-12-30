@@ -69,4 +69,6 @@ node --check ui/app.js
 
 Session/cache live under Tauri's `org.hallpresenter.desktop` app-data directory (on Windows under the user's AppData). Crash recovery restores playlist and live position. Exported playlists contain **paths, not copies of originals**; keep originals at those paths or copy them separately. Missing cached pages are re-prepared on import. Clear-unused-cache retains currently referenced pages. Disconnect watch polls every two seconds; real hardware/compositor behavior needs validation.
 
+The explicit developer-only command-line flag `--diagnostic-allow-control-screen` permits the native hall-window regression on a single-display Windows CI runner. Do not use it at an event: normal launch refuses to cover the control screen. The regression invokes the same Rust commands and real WebView2 windows; an overlapping-window test is not proof of extended-display placement.
+
 No account, telemetry, CDN or runtime network endpoint. Project source MIT. Bundled tools and fonts retain their upstream licences; see THIRD-PARTY-NOTICES. Physical screen unplug/reconnect, end-to-end sound, under-100ms prepared-page timing, exact Office fidelity, standard-user offline setup, unknown old hardware, and the four-hour running test must not be inferred from unit tests.

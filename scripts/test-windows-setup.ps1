@@ -58,6 +58,8 @@ try {
     }
     $preparedDocument = if ($WithoutLibreOffice) { "valid-forum-handout.pdf.json" } else { "valid-forum-slides.pptx.json" }
     & (Join-Path $SourceDir "tests\capture-windows-ui.ps1") -Executable $exe -PreparedPptx (Join-Path $logs $preparedDocument) -OutputDir (Join-Path $SourceDir "test-output\native-windows")
+    & node (Join-Path $SourceDir "tests\windows-hall-regression.mjs") $exe (Join-Path $logs $preparedDocument) (Join-Path $SourceDir "test-output\native-windows-hall")
+    if ($LASTEXITCODE) { throw "Native Windows hall-window regression failed." }
     Write-Host "Installed-layout media smoke passed. This does not prove a standard-user clean Windows PC, absent-WebView installation, PowerPoint COM, physical dual monitors, latency, or four-hour stability."
 } finally {
     if (Test-Path -LiteralPath $InstallDir) {

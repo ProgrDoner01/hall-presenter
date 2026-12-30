@@ -37,6 +37,7 @@ function fake({ state, mon, hall, listenDelay }) {
       if (M.fail[n]) throw M.fail[n];
       if (n === 'bootstrap') return { ...structuredClone(M.state), monitors: M.mon, dependencies: { libreoffice: true, pdftoppm: true, ffmpeg: false } };
       if (n === 'get_monitors') return M.mon;
+      if (n === 'hall_window' && M.slowHall) { await new Promise(r => setTimeout(r, M.slowHall)); return null; }
       if (n === 'save_session') { M.saved = structuredClone(a.session); return; }
       if (n === 'choose_files') return M.pick;
       if (n === 'import_files') { await new Promise(r => setTimeout(r, M.slow || 50)); const p = a.paths[0]; if (/bad/.test(p)) throw 'File is damaged'; return [{ id: 'n' + Math.random(), name: p.split('/').pop(), path: p, kind: 'image', pages: ['photo.jpg'], thumbnail: 'photo.jpg', options: {} }]; }

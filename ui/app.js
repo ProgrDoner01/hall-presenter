@@ -70,7 +70,13 @@ async function operator(Stage, url) {
   }
 
   // ---- the hall --------------------------------------------------------------------------------
-  async function openHall() {
+  let openingHall = null;
+  function openHall() {
+    // Repeated Show presses during startup share one native window creation.
+    if (!openingHall) openingHall = openHallOnce().finally(() => { openingHall = null; });
+    return openingHall;
+  }
+  async function openHallOnce() {
     const m = hallScreen();
     if (!m) { toast(t('connectHelp'), { bad: true }); return false; }
     try {

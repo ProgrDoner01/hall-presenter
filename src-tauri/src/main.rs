@@ -270,11 +270,11 @@ fn place_hall(app: &tauri::AppHandle, m: &Monitor) -> Result<(), String> {
     Ok(())
 }
 #[tauri::command]
-fn hall_window(
+async fn hall_window(
     monitor: usize,
     open: bool,
     app: tauri::AppHandle,
-    state: State<AppState>,
+    state: State<'_, AppState>,
 ) -> Result<(), String> {
     if !open {
         *state.target.lock().unwrap() = None;
@@ -288,20 +288,27 @@ fn hall_window(
         .into_iter()
         .find(|m| m.index == monitor)
         .ok_or("That screen is not connected.")?;
-    if let Some(main) = app.get_webview_window("main") {
-        if let Ok(Some(control)) = main.current_monitor() {
-            if m.x == control.position().x && m.y == control.position().y {
-                return Err("This is the control screen. Connect an extended second screen, then choose it here.".into());
+    // Explicit diagnostic mode lets the Windows single-display CI exercise the
+    // real hall command/builder. Normal operation still forbids the control screen.
+    let diagnostic_same_screen = std::env::args().any(|a| a == "--diagnostic-allow-control-screen");
+    if !diagnostic_same_screen {
+        if let Some(main) = app.get_webview_window("main") {
+            if let Ok(Some(control)) = main.current_monitor() {
+                if m.x == control.position().x && m.y == control.position().y {
+                    return Err("This is the control screen. Connect an extended second screen, then choose it here.".into());
+                }
             }
         }
     }
+    // Windows WebView creation waits on the UI loop: this command must remain
+    // async, and no application mutex may be held while building or placing it.
     place_hall(&app, &m)?;
     *state.target.lock().unwrap() = Some(m);
     *state.present.lock().unwrap() = true;
     Ok(())
 }
 #[tauri::command]
-fn identify_screens(app: tauri::AppHandle) -> Result<(), String> {
+async fn identify_screens(app: tauri::AppHandle) -> Result<(), String> {
     for m in monitors(&app) {
         let label = format!("identify-{}", m.index);
         if app.get_webview_window(&label).is_some() {
@@ -436,19 +443,19 @@ fn main() {
                 let Some(target) = target else { continue };
                 let all = monitors(&handle);
                 let found = all.iter().find(|m| same_display(m, &target));
-                let mut was = state.present.lock().unwrap();
-                if found.is_none() && *was {
+                let was = *state.present.lock().unwrap();
+                if found.is_none() && was {
                     // Hide BEFORE a disconnected output can expose hall content on operator's screen.
                     if let Some(w) = handle.get_webview_window("hall") {
                         let _ = w.hide();
                     }
                     let _ = handle.emit_to("main", "hall-disconnected", true);
-                    *was = false;
+                    *state.present.lock().unwrap() = false;
                 } else if let Some(m) = found {
                     let reconnect = state.session.lock().unwrap()["settings"]["reconnect"] != false;
-                    if !*was && reconnect && place_hall(&handle, m).is_ok() {
+                    if !was && reconnect && place_hall(&handle, m).is_ok() {
                         let _ = handle.emit_to("main", "hall-reconnected", true);
-                        *was = true;
+                        *state.present.lock().unwrap() = true;
                     }
                 }
             });
