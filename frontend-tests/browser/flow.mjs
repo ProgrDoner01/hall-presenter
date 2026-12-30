@@ -4,6 +4,13 @@ const b = await launch(); let bad = 0;
 const live = async x => { const s = await x.p.evaluate(() => 0).then(() => x.saved()); return s?.live; };
 const hallSrc = x => x.H.evaluate(() => { const l = document.querySelector('.st-c').lastElementChild, m = l?.querySelector('img,video'); return m ? m.src.split('/').pop() : null; });
 const tests = {
+  async 'identify screen page renders its real numeric label'() {
+    const x=await open(b);
+    const id=await x.cx.newPage();
+    await id.goto(new URL('identify.html?number=2',x.p.url()).href);
+    assert.equal((await id.locator('body').innerText()).trim(),'2');
+    await id.close();return x;
+  },
   async 'repeated Show during hall startup shares one native creation'() {
     const s=seed();s.settings.hallOn=false;
     const x=await open(b,{state:s,hall:false});

@@ -324,15 +324,17 @@ async fn identify_screens(app: tauri::AppHandle) -> Result<(), String> {
             continue;
         }
         let number = m.index + 1;
-        // A local data page has no IPC, filesystem access, or external resources.
-        let html=format!("data:text/html,<body style='margin:0;background:%23292925;color:%23f3f1ea;display:grid;place-items:center;height:100vh;font:80px sans-serif'>{number}</body>");
-        let builder =
-            WebviewWindowBuilder::new(&app, &label, WebviewUrl::External(html.parse().unwrap()))
-                .title(format!("Screen {number}"))
-                .decorations(false)
-                .always_on_top(true)
-                .position((m.x as f64 / m.scale) + 40.0, (m.y as f64 / m.scale) + 40.0)
-                .inner_size(240.0, 160.0);
+        // A bundled number page avoids data-URL/CSP rewriting differences on WebView2.
+        let builder = WebviewWindowBuilder::new(
+            &app,
+            &label,
+            WebviewUrl::App(format!("identify.html?number={number}").into()),
+        )
+        .title(format!("Screen {number}"))
+        .decorations(false)
+        .always_on_top(true)
+        .position((m.x as f64 / m.scale) + 40.0, (m.y as f64 / m.scale) + 40.0)
+        .inner_size(240.0, 160.0);
         #[cfg(windows)]
         let builder = builder.additional_browser_args(WINDOW_BROWSER_ARGS);
         let w = builder.build().map_err(|e| e.to_string())?;
